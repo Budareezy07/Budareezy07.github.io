@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Word Quest">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Lexend:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Lexend:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=Anton&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1f2756;--sky:#2f80ed;--gold:#f5b700;--cream:#fff8ec;--ink:#1d2433;--muted:#5b6478;--good:#1fa65a;--bad:#e5484d;
   --head:'Baloo 2','Nunito',system-ui,sans-serif}
@@ -849,6 +849,35 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .offbar{height:10px;border-radius:6px;background:#e8edf3;overflow:hidden;margin-top:6px}.offbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),#5fd38d);transition:width .4s}
 .inststeps li{margin:4px 0}
 @media print{body.is-offline:after{display:none}}
+.pill.shortpill{background:#fff4d6;color:#7a4f00}.shortnote{color:#8a5a00}
+/* What Do You Meme? */
+.cta.meme{background:linear-gradient(135deg,#f59e0b,#e5484d);box-shadow:0 5px 0 #9a3412}
+.tabs.t3{grid-template-columns:repeat(3,1fr)}
+.meme{position:relative;aspect-ratio:4/3;width:100%;border-radius:16px;overflow:hidden;background:#1b2230;box-shadow:0 4px 0 rgba(20,40,75,.12)}
+.meme img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.meme .mtx{position:absolute;left:3%;right:3%;text-align:center;color:#fff;font-family:Anton,Impact,'Arial Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;letter-spacing:.01em;overflow-wrap:normal;word-break:normal;pointer-events:none;
+  text-shadow:.055em .055em 0 #000,-.055em .055em 0 #000,.055em -.055em 0 #000,-.055em -.055em 0 #000,0 .07em 0 #000,0 -.07em 0 #000,.07em 0 0 #000,-.07em 0 0 #000}
+.meme .mt0{top:3%}.meme .mb0{bottom:5%}
+.meme.big{max-width:640px;margin:0 auto}
+.mintro{display:flex;gap:12px;align-items:center;padding:12px 16px}
+.mpicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.mpick{aspect-ratio:4/3;border-radius:12px;overflow:hidden;padding:0;background:#dfe6f0;box-shadow:0 3px 0 rgba(20,40,75,.1)}
+.mpick img{width:100%;height:100%;object-fit:cover;display:block}
+.mpick:active,.mcard:active{transform:scale(.97)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mcard{display:flex;flex-direction:column;gap:5px;background:#fff;border-radius:16px;padding:7px;text-align:left;color:var(--ink);box-shadow:0 3px 0 rgba(20,40,75,.08)}
+.mcard .meme{border-radius:11px;box-shadow:none}
+.mcard .mrow{gap:6px}.mcard .btn.small{padding:8px 6px;font-size:14px}
+.mlab{display:block;font-weight:800;color:var(--navy)}
+.mfield{display:block;width:100%;font:700 18px 'Nunito',sans-serif;padding:11px 13px;border-radius:14px;border:2px solid #cfd8e6;margin-top:4px;background:#fff;color:var(--ink)}
+.mfield:focus{outline:none;border-color:var(--sky)}
+.mch{padding:12px 14px}.mchic{font-size:28px;margin-right:6px}.mself{display:flex;gap:8px;align-items:center;font-weight:800}
+.mwarn{padding:9px 13px;border-radius:14px;font-weight:700;font-size:15px}.mwarn.bad{background:#fde2e2;color:#9b1c1c}.mwarn.warn{background:#fff4d6;color:#7a4f00}
+.tiny{font-size:12px}
+.mboard.dark{position:fixed;inset:0;z-index:50;background:#0d1420;color:#fff;padding:14px;overflow:auto}
+.mboard.dark .btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.mbstage .meme.big{max-width:min(100%,calc((100vh - 190px)*4/3))}
+.mbname{text-align:center;font-weight:800;font-size:20px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -3787,6 +3816,58 @@ const PIC = {
  w_swamp:['OkavangoDelta Flip666.jpg','Philipp Schäufele','CC BY-SA 1.0','Reeds and water in the Okavango Delta'],
  w_fall:['Howick Waterfall 01.JPG','Nicolette de Lange','CC BY-SA 4.0','Howick Falls in KwaZulu-Natal'],
  w_reeds:['River Canard after sunrise, Essex County, Ontario, 2025-06-01 03.jpg','Crisco 1492','CC BY-SA 4.0','Reeds against a pink morning sky'],
+ /* What Do You Meme? pictures */
+ m_cat_yawn:["Cat Yawning 2.jpg","Akira 001","CC BY-SA 4.0","A black cat yawning with its mouth wide open"],
+ m_cat_sofa:["Cyprus Cat Yawning.jpg","Panini!","CC BY-SA 4.0","A cat lying on a sofa with its mouth wide open"],
+ m_cat_peek:["Kotetsu the Ginger cat in a box 2012-08-05.jpg","yoppy","CC BY 2.0","A ginger cat peeking out of a hole in a cardboard box"],
+ m_cat_box:["Cat in a box 3.jpg","Catboy69","CC0","A black cat sitting in a cardboard box"],
+ m_cat_basket:["Cat in a box.jpg","Lenora","CC BY-SA 3.0","A cat squeezed into a small pink basket"],
+ m_kitten_grumpy:["SFL kitten (5467794010).jpg","Nickolas Titkov","CC BY-SA 2.0","A fluffy grey kitten staring with a grumpy face"],
+ m_dog_tongue:["Cocker Spaniel Joya with Tongue out.jpg","Gürkan Sengün","CC BY-SA 3.0","A spaniel with a very long tongue hanging out"],
+ m_dog_stand:["Fawn and white Welsh Corgi puppy standing on rear legs and sticking out the tongue.jpg","Huoadg5888","CC0","A corgi puppy standing on its back legs and smiling"],
+ m_dog_tilt:["Boss, prawie owczarek belgijski Malinois (2007-11-04) 1.jpg","Olgierd Rudak","CC BY-SA 4.0","A dog tilting its head to one side"],
+ m_puppies_sleep:["Sleeping Pups.jpg","Bev Sykes","CC BY 2.0","Two puppies fast asleep next to each other"],
+ m_dog_ball:["German Shepherd with ball in mouth.jpg","Artem Asanov","Public domain","A German shepherd holding a ball in its mouth"],
+ m_goat_kennel:["Goat on roof - geograph.org.uk - 3833280.jpg","Shazz","CC BY-SA 2.0","A goat standing on the roof of a dog kennel"],
+ m_goat_stare:["Mountain Goat in Winter Coat (b1046fd9-1dd8-b71b-0b0c-775ae3275d34).jpg","NPS","Public domain","A white mountain goat staring at the camera"],
+ m_meerkats:["Suricata suricatta -Auckland Zoo -group-8c.jpg","Ashleigh Thompson","CC BY 2.0","A family of meerkats standing up and looking the same way"],
+ m_baboons:["Chacma Baboons (Papio ursinus) (52746434561).jpg","Bernard Dupont","CC BY-SA 2.0","Three baboons sitting in a row"],
+ m_gorilla:["Gorilla Scratching Head.jpg","Steven Straiton","CC BY 2.0","A gorilla sitting on the grass and scratching its head"],
+ m_hippo_mouth:["Hippo (Hippopotamus amphibius) yawning ... (32787378093).jpg","Bernard Dupont","CC BY-SA 2.0","A hippo opening its huge mouth"],
+ m_hippo_heron:["Grey Heron (Ardea cinerea) standing on yawning Hippo (Hippopotamus amphibius) ... (52495680243).jpg","Bernard Dupont","CC BY-SA 2.0","A grey heron standing on a hippo in the water"],
+ m_warthog:["Warthog Face 001.jpg","Trisha M Shears","Public domain","A warthog with big tusks looking at the camera"],
+ m_dassie:["Dassie or rock hyrax near Cape Town.jpg","Dicklyon","CC BY-SA 4.0","A dassie standing on top of a wheelie bin"],
+ m_penguin_walk:["African Penguin (Spheniscus demersus) hurrying to the water ... (52672159677).jpg","Bernard Dupont","CC BY-SA 2.0","An African penguin waddling towards the camera"],
+ m_penguin_gang:["African Penguins Spheniscus demersus.jpg","freestock.ca","CC BY-SA 3.0","A group of African penguins walking together"],
+ m_sloth_smile:["Sloth Hanging and Curious (19537184135).jpg","Eric Kilby","CC BY-SA 2.0","A sloth hanging from a branch and looking down"],
+ m_sloth_upside:["Two-toed sloth hanging from tree close up - DPLA - 83690a5b5f0b582fc6225d70b3a76fa4.jpg","Warren Garst","CC BY-SA 4.0","A sloth hanging upside down from a branch"],
+ m_owl_stare:["Spotted owlet curiously staring at the camera.jpg","Adil Abid","CC BY-SA 4.0","A small owl staring with big yellow eyes"],
+ m_toad:["Frog calling sitting on a lotus leaf.JPG","Shil2000","CC BY-SA 3.0","A toad sitting on a leaf with its throat puffed out"],
+ m_chameleon:["Oustalet's chameleon (Furcifer oustaleti) male feeding Anja Community Reserve 2e.jpg","Charles J. Sharp","CC BY-SA 4.0","A chameleon on a branch with its eyes looking two ways"],
+ m_chameleon_eye:["Chameleon Eye (2252931518).jpg","David Dennis","CC BY-SA 2.0","A close-up of a chameleon's eye"],
+ m_squirrel_nut:["Black squirrel carrying a walnut in its mouth, close view.jpg","Grendelkhan","CC BY-SA 3.0","A black squirrel carrying a walnut in its mouth"],
+ m_lemur_sun:["Sitting Lemur, Naples Zoo, US (6897177996).jpg","Skeluszy","CC BY-SA 2.0","A ring-tailed lemur sitting up and sunbathing"],
+ m_otter_float:["Sea Otter 3.jpg","Mrkoww","CC BY-SA 3.0","A sea otter floating on its back with its paws together"],
+ m_seal_flop:["Seals and Sea Lions--St. Paul - DPLA - ce829a131e8b7c3a949c227e76030ea3.JPG","NOAA","Public domain","A seal lying flat on a rock"],
+ m_puffin_fish:["Puffin (Fratercula arctica) with lesser sand eels (Ammodytes tobianus).jpg","Charles J. Sharp","CC BY-SA 4.0","A puffin holding a beak full of fish"],
+ m_ostrich_beak:["Ostrich In The Eye (30631199).jpeg","Sriram Gullapalli","CC BY 3.0","An ostrich with its beak open"],
+ m_giraffe_tongue:["Giraffe animal head.jpg","Kat Spence","Public domain","A giraffe sticking out its long tongue"],
+ m_zebras:["Ngorongoro zebra in a defensive position.jpg","Erasmus Kamugisha","CC BY-SA 4.0","Two zebras standing back to back"],
+ m_panda_eat:["Mei Xiang Female Panda Eating Bamboo While Lying Down 33.jpg","Amaury Laporte","CC BY 2.0","A panda eating bamboo"],
+ m_koala_sleep:["Sleeping Koala (6730983867).jpg","Alex Proimos","CC BY 2.0","A koala asleep in the fork of a tree"],
+ m_ducklings:["Baby Ducks on a log (7419277238).jpg","Mike's Birds","CC BY-SA 2.0","A row of ducklings sitting on a log"],
+ m_rooster:["Head of chicken (DSCF6317).jpg","Benoit Brummer","CC BY 4.0","A rooster with a big red comb looking sideways"],
+ m_cow_face:["Cows at Eisenhower National Historic Site (4feb0692-04e5-456b-aeaf-8f9357c9b9e8).jpg","Mary O'Neill","Public domain","A black cow looking straight at the camera"],
+ m_honey_badger:["Mellivora capensis ssp. capensis.jpg","Tony Rebelo","CC BY-SA 4.0","A honey badger walking through dry grass"],
+ m_tortoise:["Desert tortoise walking in the Pinto Basin (29803471006).jpg","Joshua Tree National Park","Public domain","A tortoise walking across the sand"],
+ m_pelican_mouth:["Pelican-Gaping-Aruba.JPG","Bjørn Christian Tørrissen","CC BY-SA 3.0","A pelican with its beak wide open"],
+ m_flamingo:["Greater Flamingo sub adult standing on one leg, Pulicat Lake.jpg","Aranyaparva","CC BY-SA 4.0","A young flamingo standing on one leg in the water"],
+ m_parrot_upside:["Psittacus erithacus - adult hanging upside down on clothesline.jpg","Julie R","CC BY-SA 2.0","A grey parrot hanging upside down from a washing line"],
+ m_baby_elephant:["African Elephant (Loxodonta africana) young having a mud bath ... (46522266994).jpg","Bernard Dupont","CC BY-SA 2.0","A baby elephant lying in the mud next to its mother"],
+ m_lion_yawn:["Iblis the Yawning Lion at Chester Zoo - geograph.org.uk - 4010841.jpg","Jeff Buck","CC BY-SA 2.0","A lion yawning with its tongue out"],
+ m_cheetah_cub:["Cheetah cub (22389343016).jpg","Mathias Appel","CC0","A close-up of a cheetah cub's face"],
+ m_otter_eat:["018 Giant otter eating a fish in Encontro das Águas State Park Photo by Giles Laurent.jpg","Giles Laurent","CC BY-SA 4.0","An otter eating a fish"],
+ m_otter_shock:["Otter eating a fish.jpg","Steve Knight","CC BY 2.0","An otter standing up in the water with its mouth open"]
 };
 const PIC_FIT = new Set(['watercycle','heart','solarsystem','bean','matchday','crossing','heritageday','t_save_water','t_lost_dog_poster']);
 /* Where to aim the crop for tall pictures shown in a wide frame */
@@ -3794,6 +3875,7 @@ const PIC_POS = {pp_giraffe:'50% 10%', pp_lion:'50% 30%', pp_rocket:'50% 35%', b
 const WPIC = {nouns:'w_nest', verbs:'w_vlei', describe:'w_dunes', sentences:'w_bridge', punct:'w_pond', spelling:'w_swamp', wordplay:'w_fall', reading:'w_reeds'};
 const PIC_LABEL = {hero:'Start screen', w_nest:'Quest Map: Noun Nest', w_vlei:'Quest Map: Verb Vlei', w_dunes:'Quest Map: Describing Dunes', w_bridge:'Quest Map: Sentence Bridge',
   w_pond:'Quest Map: Punctuation Pond', w_swamp:'Quest Map: Spelling Swamp', w_fall:'Quest Map: Wordplay Waterfall', w_reeds:'Quest Map: Reading Reeds'};
+Object.keys(PIC).forEach(k=>{ if (k.startsWith('m_')) PIC_LABEL[k]='What Do You Meme? picture'; });
 /* A world's round photo (falls back to its emoji colour disc) */
 const worldPic = w => { const id=WPIC[w.id]; return id&&PIC[id]&&picsOn() ? id : ''; };
 const picPos = id => PIC_POS[id] ? ` style="object-position:${PIC_POS[id]}"` : '';
@@ -3836,7 +3918,7 @@ function screenPrivacy(back){
      <li><b>Voice recordings</b> (reading aloud and speaking tasks) are saved so the teacher can listen and give marks. Recordings are saved online only when a parent has said yes on the consent form. Old recordings are deleted automatically: once marked, only the newest 2 are kept, and never more than 6 of each kind.</li>
      <li>The class league compares whole classes, never single children.</li></ul>`)}
    ${sec('👀','Who can see it',`<ul class="privl"><li><b>Your child</b> sees their own work.</li><li><b>${T}</b> sees the work of the children in their classes.</li>
-     <li><b>A parent</b> with the 6-digit parent PIN sees only their own child, and only what the teacher shares.</li><li>Writing appears in the class magazine only if the teacher chooses to publish it.</li></ul>`)}
+     <li><b>A parent</b> with the 6-digit parent PIN sees only their own child, and only what the teacher shares.</li><li>Writing appears in the class magazine only if the teacher chooses to publish it.</li><li>Memes appear on the class meme wall, with the child's first name, only if the teacher chooses them.</li></ul>`)}
    ${sec('🚫','What the app never does',`<ul class="privl"><li>No adverts, and no selling or sharing of children's information.</li><li>No tracking, no analytics and no location.</li>
      <li>No chat or messages between children.</li><li>No photos or videos of children.</li></ul>
      <p class="small muted mt8">To work, the app loads its fonts from Google Fonts and its online saving from Google Firebase. Read-aloud voices come from the device itself.</p>`)}
@@ -5495,7 +5577,7 @@ function migrate(p){
   if (!Array.isArray(p.owned) || !p.owned.some(o=>String(o).includes(':'))) p.owned = [...START_OWNED];
   START_OWNED.forEach(o=>{ if (!p.owned.includes(o)) p.owned.push(o); });
   ['stats','best','bosses','learned','arcade','prefs','lvl','yr','drafts','spellTests','tests','mast','asg','cq','deep','peer','models','paraOrder','oralPlans','listen'].forEach(k=>{ if (!p[k] || typeof p[k]!=='object') p[k]={}; });
-  ['mistakes','writing','badges','books','fluency','orals','paras','qw'].forEach(k=>{ if (!Array.isArray(p[k])) p[k]=[]; });
+  ['mistakes','writing','badges','books','fluency','orals','paras','qw','memes'].forEach(k=>{ if (!Array.isArray(p[k])) p[k]=[]; });
   if (typeof pieceKey==='function') p.writing.forEach(pieceKey);
   if (!p.races) p.races={played:0,won:0,best:0};
   ['xp','coins','rounds','bestStreak','dayStreak','todayRounds','dailyCount','fixed'].forEach(k=>{ if (typeof p[k]!=='number') p[k]=0; });
@@ -5642,7 +5724,8 @@ const BADGES = [
  {id:'test1', icon:'📝', name:'Test Taker', desc:'Finish your first big test', t:p=>Object.keys(p.tests).length>=1},
  {id:'test80', icon:'🎓', name:'Top Marks', desc:'Score 80% or more on a big test', t:p=>Object.values(p.tests).some(r=>r.best.score/r.best.total>=.8)},
  {id:'quiz5', icon:'🧩', name:'Quiz Whiz', desc:'Complete 5 weekly quizzes', t:p=>Object.values(p.yr).filter(y=>y.quiz!=null).length>=5},
- {id:'stylish', icon:'🕶️', name:'Looking Sharp', desc:'Buy 3 things for your heron', t:p=>p.owned.length>=START_OWNED.length+3}
+ {id:'stylish', icon:'🕶️', name:'Looking Sharp', desc:'Buy 3 things for your heron', t:p=>p.owned.length>=START_OWNED.length+3},
+ {id:'meme5', icon:'😂', name:'Meme Machine', desc:'Make 5 memes in What Do You Meme?', t:p=>(p.memeMade||0)>=5}
 ];
 function checkBadges(){ const p=P(), fresh=[]; BADGES.forEach(b=>{ if (!p.badges.includes(b.id) && b.t(p)){ p.badges.push(b.id); fresh.push(b); } }); return fresh; }
 const badgeHTML = fresh => fresh.map(b=>`<div class="fb good fx-badge"><h3>${b.icon} New badge: ${b.name}</h3><p>${b.desc}</p></div>`).join('');
@@ -5801,6 +5884,7 @@ function screenHome(){
      ${featOn('games')?`<button class="cta race" id="race"><span class="ic">🏁</span><span><b>Heron Race</b>60 seconds. Beat the birds!</span></button>`:''}
      ${featOn('games')?`<button class="cta rain" id="rain"><span class="ic">🌧️</span><span><b>Word Rain</b>Arcade: catch the right words!</span></button>`:''}
      <button class="cta write" id="write"><span class="ic">✍️</span><span><b>Writer's Workshop</b>Build super sentences</span></button>
+     ${featOn('memes')?`<button class="cta meme" id="hmeme"><span class="ic">😂</span><span><b>What Do You Meme?</b>Write a funny caption for a photo</span></button>`:''}
      ${studioOn()?`<button class="cta studio" id="hstudio"><span class="ic">🎙️</span><span><b>Studio</b>Read aloud, speak, think deeper and write</span></button>`:''}
      ${featOn('books')?`<button class="cta books" id="hbooks"><span class="ic">📚</span><span><b>Reading Challenge</b>${(p.books||[]).filter(b=>b.ok).length} books checked · ${bookBadge(p).now||'start your first badge'}</span></button>`:''}
      ${featOn('quizzes')?`<button class="cta tquiz" id="hquiz"><span class="ic">✏️</span><span><b>${escH(teacherName())}'s quizzes</b>${(DB.quizzes||[]).length?`${(DB.quizzes||[]).filter(q=>!p.cq[q.id]).length} new to try`:'None yet'}</span></button>`:''}
@@ -5830,7 +5914,7 @@ function screenHome(){
   if ($('#review')) $('#review').onclick=()=>startReview();
   $('#daily').onclick=()=>{ if (dailyDone){ toast("You already did today's challenge! 🎉"); return; } startDaily(); };
   if ($('#race')) $('#race').onclick=()=>startRace(); if ($('#rain')) $('#rain').onclick=()=>screenArcade(); $('#write').onclick=()=>screenWorkshop();
-  if ($('#hbooks')) $('#hbooks').onclick=()=>screenBooks(); if ($('#hstudio')) $('#hstudio').onclick=()=>screenStudio(); if ($('#hquiz')) $('#hquiz').onclick=()=>screenMyQuizzes();
+  if ($('#hmeme')) $('#hmeme').onclick=()=>screenMemes(); if ($('#hbooks')) $('#hbooks').onclick=()=>screenBooks(); if ($('#hstudio')) $('#hstudio').onclick=()=>screenStudio(); if ($('#hquiz')) $('#hquiz').onclick=()=>screenMyQuizzes();
   $$('[data-asg]').forEach(b=>b.onclick=()=>{ const a=(DB.assign||[]).find(x=>x.id===b.dataset.asg); if (!a || !SK(a.sk)) return toast('That task is no longer set');
     if (!p.learned[a.sk]) { p.learned[a.sk]=true; save(); } startRound(a.sk, a.lv, ()=>screenHome()); R.asg=a.id; });
   $$('[data-w]').forEach(b=>b.onclick=()=>screenWorld(b.dataset.w));
@@ -7810,6 +7894,230 @@ async function removeListenAudio(id){
   const m=Object.assign({}, DB.listenAudio); delete m[id]; DB.listenAudio=m; save();
 }
 
+/* ================= WHAT DO YOU MEME? Learners write funny captions for animal photos =================
+   Pictures: free-licence photos from Wikimedia Commons (ids starting m_ in PIC). Memes are saved in the learner's profile (p.memes).
+   The teacher puts chosen memes on the class wall (marks 'mm:<id>': 1 on the wall, -1 checked and kept off). */
+const MEME_PICS = Object.keys(PIC).filter(k=>k.startsWith('m_'));
+const MEME_MAX = 40, MEME_LEN = 60, MEME_PAID = 3;
+let memeFresh = 0, memeKey = null;
+const rot13 = s => s.replace(/[a-z]/g, c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97));
+/* Words a class meme may not use (stored in ROT13 so the list is not on show in the code) */
+const MEME_BAD = new Set(rot13('shpx|shpxf|shpxre|shpxvat|fuvg|fuvgf|fuvggl|ovgpu|ovgpurf|onfgneq|onfgneqf|nff|nffrf|nffubyr|nefr|nefrubyr|penc|qnza|qvpx|qvpxf|cvff|cvffrq|phag|phagf|fyhg|fyhgf|juber|juberf|jnaxre|jnaxref|obyybpxf|ohttre|gjng|cevpx|cevpxf|cbrf|xnx|sbx|zbre|frk|frkl|cbea|ahqr|ahqrf|obbof|obbo|cravf|intvan|avttre|avttref|avttn|avttnf|xnssve|xnssvef|snt|sntf|snttbg|ergneq|ergneqf|ergneqrq|xlf|jgs|fgsh|szy|zvys').split('|'));
+const MEME_BADSTEM = rot13('shpx|fuvg|ovgpu|phag|cbea|juber|fyhg|jnax|xnssve|onfgneq|nffubyr|nefrubyr|obyybpx|snttbg').split('|');
+const MEME_UNKIND = new Set(['stupid','idiot','idiots','dumb','ugly','fat','loser','losers','hate','moron','morons','weirdo','freak','noob','useless','pathetic']);
+const memeWords = s => String(s||'').toLowerCase().replace(/[’‘]/g,"'").match(/[a-z']+/g)||[];
+function memeRude(text){
+  const n=String(text||'').toLowerCase().replace(/0/g,'o').replace(/[1|]/g,'i').replace(/3/g,'e').replace(/[4@]/g,'a').replace(/[5$]/g,'s').replace(/7/g,'t');
+  const bad=w=>[w, w.replace(/(.)\1{2,}/g,'$1'), w.replace(/(.)\1{2,}/g,'$1$1')].some(x=>MEME_BAD.has(x) || MEME_BADSTEM.some(st=>x.startsWith(st)));
+  const masked=w=>w.length>=3 && /[a-z]/.test(w) && [...MEME_BAD].some(b=>b.length===w.length && new RegExp('^'+w.replace(/[*#]/g,'.')+'$').test(b));
+  if ((n.match(/[a-z*#]+/g)||[]).some(w=>/[*#]/.test(w)?masked(w):bad(w))) return true;
+  return (n.match(/\b(?:[a-z][\s.\-_*]+){2,}[a-z]\b/g)||[]).some(r=>bad(r.replace(/[^a-z]/g,'')));
+}
+/* Names of other children on this device or in the class list */
+function memeNames(text){
+  const me=String((P()||{}).name||'').split(/\s+/)[0].toLowerCase(), t=' '+String(text||'').toLowerCase().replace(/[^a-z'\-]+/g,' ')+' ';
+  return uniq([...(DB.classList||[]), ...Object.keys(DB.profiles||{})].map(x=>String(x).split(/\s+/)[0])).filter(x=>x.length>=3 && x.toLowerCase()!==me && t.includes(' '+x.toLowerCase()+' '));
+}
+/* ----- Bonus challenges: English skills in a caption ----- */
+const MEME_SMALL = new Set(['a','an','the','and','of','to','is','in','on','it','i','my','me','at','be','so','or','for','are','was']);
+function memeAllit(s){ const c={}; memeWords(s).filter(w=>w.length>1 && !MEME_SMALL.has(w)).forEach(w=>{ const k=/^ph/.test(w)?'f':/^kn/.test(w)?'n':/^wr/.test(w)?'r':w[0]; c[k]=(c[k]||0)+1; }); return Object.values(c).some(x=>x>=3); }
+const MEME_SOUNDS = new Set('achoo bang boing boom bonk brr brrr buzz burp chomp clang clap click clink cluck crack crash creak crunch ding dong drip fizz gobble growl grr grrr gulp gurgle hiccup hiss honk hoot howl hum knock meow miaow moo munch neigh oink ouch ow plop pop purr quack ribbit roar rumble screech sizzle slam slurp smash snap snore snort splash splat squawk squeak squeal swish swoosh thud thump tick tock toot tweet vroom wham whack whizz whoosh woof yap yelp zap zip zoom'.split(' '));
+const memeOnom = s => memeWords(s).some(w=>MEME_SOUNDS.has(w) || /^z{3,}$/.test(w) || /^cock-?a-?doodle/.test(w));
+const MEME_ADJ = 'big small fast slow tall short happy sad funny silly angry hungry lazy crazy cute loud quiet old young smart clever strong weak cool hot cold warm nice mean brave scary sleepy grumpy fluffy long high low hard easy soft bright dark rich busy noisy tiny huge great wild weird dirty messy tidy fancy lucky early late fresh sweet sour salty spicy cheeky naughty kind fat thin slim heavy light fierce proud tough wise wet dry deep fit friendly lovely pretty bossy chubby hairy smelly fluffy'.split(' ');
+const memeForms = a => { let st=a; if (/[^aeiou]y$/.test(a)) st=a.slice(0,-1)+'i'; else if (a.endsWith('e')) st=a.slice(0,-1); else if (/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(a)) st=a+a.slice(-1); return [st+'er', st+'est']; };
+const MEME_CMP = new Set(['better','best','worse','worst','more','most','less','least', ...MEME_ADJ.flatMap(memeForms)]);
+const MEME_HOMO = [['bear','bare'],['bears','bares'],['sea','see'],['son','sun'],['their','there',"they're"],['to','too','two'],['eight','ate'],['hear','here'],['right','write'],['flower','flour'],['knight','night'],['know','no'],['knew','new'],['meet','meat'],['one','won'],['road','rode'],['blue','blew'],['pair','pear'],['pairs','pears'],['tail','tale'],['tails','tales'],['weak','week'],['wait','weight'],['dear','deer'],['hole','whole'],['mail','male'],['peace','piece'],['plain','plane'],['sail','sale'],['break','brake'],['fair','fare'],['hair','hare'],['hour','our'],['made','maid'],['way','weigh'],['which','witch'],['wood','would'],['for','four'],['by','buy','bye'],['be','bee'],['flea','flee'],['great','grate'],['nose','knows'],['heel','heal'],['tide','tied'],['stair','stare'],['steal','steel'],['wear','where'],['your',"you're"],['its',"it's"],['whose',"who's"],['allowed','aloud'],['groan','grown'],['bored','board'],['tea','tee'],['toe','tow'],['scene','seen'],['sent','scent','cent'],['cereal','serial'],['chews','choose'],['paws','pause'],['claws','clause'],['beach','beech'],['moose','mousse'],['mane','main'],['hay','hey'],['owe','oh'],['knot','not'],['whale','wail'],['prey','pray']];
+const memeHomo = s => { const w=new Set(memeWords(s)); return MEME_HOMO.some(g=>g.filter(x=>w.has(x)).length>=2); };
+function memeSpellList(){ try { const w=SPELL_WEEKS[curWeek()-1]; return w ? spellAll(w).map(x=>String(x[0]).toLowerCase()) : []; } catch(e){ return []; } }
+const memeSpell = s => { const L=memeSpellList(); return memeWords(s).some(w=>L.includes(w) || (w.endsWith('s') && L.includes(w.slice(0,-1)))); };
+function memeChallenges(all){
+  const sp=memeSpellList(), out=[
+   {id:'when', t:'Start your top line with "When"', h:'Like "When the teacher says there is a test…"', c:(a,b)=>/^\s*when\b/i.test(a)},
+   {id:'q', t:'Ask a question', h:'End a line with a question mark.', c:(a,b)=>/\?/.test(a+b)},
+   {id:'ex', t:'Use an exclamation mark', h:'Show a strong feeling!', c:(a,b)=>/!/.test(a+b)},
+   {id:'sim', t:'Use a simile', h:'Compare two things with "like" or "as … as": "as slow as a Monday".', c:(a,b)=>/\blike (a|an|the|my|your|his|her|their|our|me|you|him|them|us)\b|\bas [a-z']+ as\b/i.test(a+' '+b)},
+   {id:'all', t:'Use alliteration', h:'Three words that start with the same sound, like "silly sleepy sloth".', c:(a,b)=>memeAllit(a+' '+b)},
+   {id:'onom', t:'Use onomatopoeia', h:'A sound word, like "crunch", "splash" or "zzz".', c:(a,b)=>memeOnom(a+' '+b)},
+   {id:'speech', t:'Use direct speech', h:'Put the words someone says in inverted commas: "I am not a morning person."', c:(a,b)=>/["“].*[a-z].*["”]/i.test(a+' '+b)},
+   {id:'cmp', t:'Use a comparative or superlative', h:'Words like "bigger", "the fastest", "better" or "the best".', c:(a,b)=>memeWords(a+' '+b).some(w=>MEME_CMP.has(w))},
+   {id:'conj', t:'Join two ideas with a conjunction', h:'Use "because", "but", "so", "although" or "until".', c:(a,b)=>/\b(because|but|so|although|while|until|unless|if)\b/i.test(a+' '+b)},
+   {id:'hom', t:'Use two homophones', h:'Words that sound the same but are spelt differently, like "bear" and "bare".', c:(a,b)=>memeHomo(a+' '+b)},
+   {id:'pun', t:'Make a pun', h:'A joke with a word that has two meanings, like "This crab is a little shellfish."', self:true},
+   {id:'adj', t:'Use two strong adjectives', h:'Describing words, like "grumpy" and "fluffy".', self:true}];
+  if (sp.length || all) out.push({id:'spell', t:"Use one of this week's spelling words", h:sp.length?'This week: '+sp.slice(0,12).join(', '):'', c:(a,b)=>memeSpell(a+' '+b)});
+  return out;
+}
+/* ----- Where memes live ----- */
+function memeAll(){ const out=[]; Object.values(DB.profiles||{}).forEach(p=>(p.memes||[]).forEach(m=>{ if (m && PIC[m.pic]) out.push({m, p}); }));
+  return out.sort((a,b)=>String(b.m.d||'').localeCompare(String(a.m.d||'')) || String(b.m.id).localeCompare(String(a.m.id))); }
+function memeWall(){ if (isCloudLearner()) return (DB.memeWall||[]).filter(m=>m && PIC[m.pic]);
+  return memeAll().filter(x=>x.m.ok).map(x=>Object.assign({name:x.p.name}, x.m)); }
+const memeWallPush = () => memeAll().filter(x=>x.m.ok && x.p._uid).slice(0,60).map(x=>({id:x.m.id, pic:x.m.pic, top:x.m.top||'', bot:x.m.bot||'', name:x.p.name, d:x.m.d||''}));
+/* ----- Drawing a meme ----- */
+function memeHTML(m, cls){ const p=PIC[m.pic]; if (!p) return ''; const sm=/\bsm\b/.test(cls||'');
+  return `<div class="meme noemo ${cls||''}"><img src="${picLocal(m.pic, sm)}" alt="${escH(p[3])}" loading="lazy" decoding="async" onerror="${picErr(m.pic, sm?330:960, 'this.style.visibility=&quot;hidden&quot;')}"><b class="mtx mt0">${escH(m.top||'')}</b><b class="mtx mb0">${escH(m.bot||'')}</b></div>`; }
+function fitMeme(el){ const W=el.clientWidth; if (!W) return; const H=W*0.75;
+  el.querySelectorAll('.mtx').forEach(b=>{ if (!b.textContent.trim()){ b.style.display='none'; return; } b.style.display=''; let fs=W*0.11, g=0; b.style.fontSize=fs+'px';
+    while ((b.offsetHeight>H*0.36 || b.scrollWidth>b.clientWidth+1) && fs>W*0.035 && g++<40){ fs*=0.92; b.style.fontSize=fs+'px'; } }); }
+const fitMemes = root => (root||document).querySelectorAll('.meme').forEach(fitMeme);
+window.addEventListener('resize', ()=>{ clearTimeout(window._mft); window._mft=setTimeout(()=>{ if (app.querySelector('.meme')) fitMemes(app); }, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if (app.querySelector('.meme')) fitMemes(app); });
+/* A picture of the meme to download: same 4:3 crop, caption and photo credit */
+async function memePNG(m){
+  const p=PIC[m.pic], img=new Image(); img.crossOrigin='anonymous';
+  await new Promise((ok,no)=>{ img.onload=ok; img.onerror=()=>{ if (!img.dataset.f){ img.dataset.f=1; img.src=picURL(p[0],960); } else no(new Error('picture')); }; img.src=picLocal(m.pic); });
+  try { await document.fonts.load('80px Anton'); } catch(e){}
+  const W=960, H=720, c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const r=Math.max(W/img.naturalWidth, H/img.naturalHeight), iw=img.naturalWidth*r, ih=img.naturalHeight*r; x.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih);
+  const draw=(t, top)=>{ t=String(t||'').toUpperCase().trim(); if (!t) return; let fs=W*0.11, lines=[];
+    const wrap=()=>{ x.font=`${fs}px Anton, Impact, 'Arial Black', sans-serif`; const out=[]; let cur='';
+      t.split(/\s+/).forEach(w=>{ const tr=cur?cur+' '+w:w; if (cur && x.measureText(tr).width>W*0.94){ out.push(cur); cur=w; } else cur=tr; }); if (cur) out.push(cur); return out; };
+    for (let g=0; g<40; g++){ lines=wrap(); if ((lines.length*fs*1.08<=H*0.36 && lines.every(l=>x.measureText(l).width<=W*0.94)) || fs<W*0.035) break; fs*=0.92; }
+    x.textAlign='center'; x.textBaseline='top'; x.lineJoin='round'; x.lineWidth=Math.max(3, fs*0.14); x.strokeStyle='#000'; x.fillStyle='#fff';
+    const lh=fs*1.08, y0= top ? H*0.03 : H-H*0.05-lh*lines.length;
+    lines.forEach((l,i)=>{ x.strokeText(l, W/2, y0+i*lh); x.fillText(l, W/2, y0+i*lh); }); };
+  draw(m.top, true); draw(m.bot, false);
+  const cr=picCredit(p); x.font="600 15px Nunito, sans-serif"; const cw=x.measureText(cr).width+16;
+  x.fillStyle='rgba(0,0,0,.55)'; x.fillRect(W-cw, H-24, cw, 24); x.fillStyle='#fff'; x.textAlign='right'; x.textBaseline='middle'; x.fillText(cr, W-8, H-12);
+  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+}
+async function memeDownload(m){
+  try { const b=await memePNG(m), u=URL.createObjectURL(b), a=document.createElement('a');
+    a.href=u; a.download='meme-'+((m.top||m.bot||'heron').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'heron')+'.png';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 5000); toast('⬇️ Your meme picture is saved');
+  } catch(e){ toast('The picture could not be made. Check the internet and try again.'); }
+}
+/* ----- Learner: pick, make, view ----- */
+function screenMemes(tab){
+  stopTimers(); memeKeyOff(); const p=P(); if (!p) return screenProfiles(); if (!Array.isArray(p.memes)) p.memes=[]; tab=tab||'pick';
+  const wall=memeWall(), mine=p.memes.filter(m=>PIC[m.pic]);
+  let body;
+  if (tab==='pick') body=`<button class="btn gold w100" id="msur">🎲 Surprise me</button>
+     <div class="mpicks mt8">${MEME_PICS.map(id=>`<button class="mpick" data-mp="${id}" aria-label="${escH(PIC[id][3])}"><img src="${picLocal(id,true)}" alt="" loading="lazy" decoding="async" onerror="${picErr(id,330,'this.parentNode.remove()')}"></button>`).join('')}</div>
+     <p class="tiny muted center mt8">Photos from Wikimedia Commons, free to use. See Picture credits in the teacher tools.</p>`;
+  else if (tab==='mine') body = mine.length ? `<div class="mgrid">${mine.map(m=>`<button class="mcard" data-mm="${m.id}">${memeHTML(m,'sm')}<small class="b">${m.ok?'📌 On the class wall':'⏳ '+escH(teacherName())+' can see it'}</small></button>`).join('')}</div>`
+     : `<div class="card center muted">No memes yet. Pick a picture and write your first caption!</div>`;
+  else body = wall.length ? `<div class="mgrid">${wall.map((m,i)=>`<button class="mcard" data-mw="${i}">${memeHTML(m,'sm')}<small class="b">${escH(m.name||'')}</small></button>`).join('')}</div>`
+     : `<div class="card center muted">Nothing on the wall yet. ${escH(teacherName())} chooses the best memes to put here.</div>`;
+  app.innerHTML = backTitle('😂 What Do You Meme?')+`
+   <div class="card mintro">${PLUME('h48')}<p class="grow"><b>Pick a picture and write a caption that makes people laugh.</b><br><small class="muted">Keep it kind: a meme is about the picture, never about a real person.</small></p></div>
+   <div class="tabs t3">${[['pick','🖼️ Pictures'],['mine',`😂 Mine (${mine.length})`],['wall',`📌 Wall (${wall.length})`]].map(([k,t])=>`<button class="${k===tab?'on':''}" data-mt="${k}">${t}</button>`).join('')}</div>
+   ${body}`;
+  $('#bk').onclick=()=>screenHome();
+  $$('[data-mt]').forEach(b=>b.onclick=()=>screenMemes(b.dataset.mt));
+  if ($('#msur')) $('#msur').onclick=()=>screenMemeMake(rnd(MEME_PICS));
+  $$('[data-mp]').forEach(b=>b.onclick=()=>screenMemeMake(b.dataset.mp));
+  $$('[data-mm]').forEach(b=>b.onclick=()=>screenMemeView(b.dataset.mm));
+  $$('[data-mw]').forEach(b=>b.onclick=()=>screenMemeBoard(wall, +b.dataset.mw, ()=>screenMemes('wall')));
+  fitMemes(app);
+}
+function screenMemeMake(pic, editId){
+  stopTimers(); const p=P(); if (!p) return screenProfiles(); if (!Array.isArray(p.memes)) p.memes=[]; if (!PIC[pic]) pic=rnd(MEME_PICS);
+  const old=editId ? p.memes.find(m=>m.id===editId) : null, chs=memeChallenges();
+  let ch = old ? (old.ch && chs.find(c=>c.id===old.ch)) || null : rnd(chs), selfOk=!!(old&&old.chOk);
+  app.innerHTML = backTitle(old?'✏️ Change your caption':'😂 Make a meme')+`
+   ${memeHTML({pic, top:old?old.top:'', bot:old?old.bot:''},'big')}
+   <p class="tiny muted center mt8">${escH(picCredit(PIC[pic]))}</p>
+   <label class="mlab mt8">Top line <input id="mtop" class="mfield" maxlength="${MEME_LEN}" autocomplete="off" spellcheck="true" value="${escH(old?old.top:'')}" placeholder="When the bell rings for break…"></label>
+   <label class="mlab mt8">Bottom line <input id="mbot" class="mfield" maxlength="${MEME_LEN}" autocomplete="off" spellcheck="true" value="${escH(old?old.bot:'')}" placeholder="…and it starts to rain"></label>
+   <div class="card mt8 mch" id="mch"></div>
+   <div id="mwarn"></div>
+   <div class="row mt8">${old?'':'<button class="btn ghost" id="mnew">🔀 New picture</button>'}<button class="btn gold grow" id="msave" disabled>💾 Save meme</button></div>
+   <p class="small muted center mt8">💡 The funniest captions often say what the animal might be thinking.</p>`;
+  const el=$('.meme.big'), A=()=>$('#mtop').value, B=()=>$('#mbot').value;
+  const chOk=()=>ch ? (ch.self ? selfOk : ch.c(A(),B())) : false;
+  const drawCh=()=>{
+    $('#mch').innerHTML = ch ? `<div class="row"><span class="mchic" id="mchic">${chOk()?'✅':'🎯'}</span><span class="grow"><small class="up b muted">Bonus challenge · +5 coins</small><br><b>${escH(ch.t)}</b>${ch.h?`<br><small class="muted">${escH(ch.h)}</small>`:''}</span></div>
+      ${ch.self?`<label class="mself mt8"><input type="checkbox" id="mself" ${selfOk?'checked':''}> I did it!</label>`:''}
+      <div class="row mt8"><button class="btn small ghost grow" id="mchn">🔀 Another challenge</button><button class="btn small ghost" id="mchx">No challenge</button></div>`
+      : `<div class="row"><span class="grow small muted">No bonus challenge this time.</span><button class="btn small ghost" id="mchn">🎯 Give me one</button></div>`;
+    $('#mchn').onclick=()=>{ const rest=chs.filter(c=>!ch||c.id!==ch.id); ch=rnd(rest); selfOk=false; drawCh(); };
+    if ($('#mchx')) $('#mchx').onclick=()=>{ ch=null; selfOk=false; drawCh(); };
+    if ($('#mself')) $('#mself').onchange=e=>{ selfOk=e.target.checked; $('#mchic').textContent=selfOk?'✅':'🎯'; };
+  };
+  const check=()=>{ const t=A()+' '+B(), w=[];
+    if (memeRude(t)) w.push(['bad','🚫 That word is not OK in a class meme. Please change it.']);
+    else { if (memeWords(t).some(x=>MEME_UNKIND.has(x))) w.push(['warn','💛 Is it kind? Memes should make people laugh, not feel bad.']);
+      const nm=memeNames(t); if (nm.length) w.push(['warn',`💛 Is this about ${escH(nm[0])}? Memes are about the picture, not about people in your class.`]); }
+    $('#mwarn').innerHTML=w.map(([k,s])=>`<div class="mwarn ${k} mt8">${s}</div>`).join('');
+    $('#msave').disabled = w.some(x=>x[0]==='bad') || memeWords(t).length<2; };
+  const upd=()=>{ el.querySelector('.mt0').textContent=A(); el.querySelector('.mb0').textContent=B(); fitMeme(el); check(); if ($('#mchic')) $('#mchic').textContent=chOk()?'✅':'🎯'; };
+  $('#mtop').oninput=upd; $('#mbot').oninput=upd;
+  $('#bk').onclick=()=>old ? screenMemeView(old.id) : screenMemes('pick');
+  if ($('#mnew')) $('#mnew').onclick=()=>screenMemeMake(rnd(MEME_PICS.filter(x=>x!==pic)));
+  $('#msave').onclick=()=>{
+    const top=A().trim().replace(/\s+/g,' '), bot=B().trim().replace(/\s+/g,' ');
+    if (memeRude(top+' '+bot)) return toast('🚫 Please change the word that is not OK.');
+    if (memeWords(top+' '+bot).length<2) return toast('✏️ Write a caption of at least two words.');
+    if (!old && p.memes.length>=MEME_MAX) return toast(`📦 You have ${MEME_MAX} memes. Delete one in "Mine" to make space.`);
+    const ok=chOk(), nm={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), pic, top, bot, d:today(), ch:ch?ch.id:null, chOk:ok};
+    let msg;
+    if (old){ p.memes[p.memes.indexOf(old)]=nm; msg='✏️ Caption changed.'+(old.ok?` ${teacherName()} will check it again before it goes back on the wall.`:''); }
+    else { p.memes.unshift(nm); p.memeMade=(p.memeMade||0)+1; if (p.memeDay!==today()){ p.memeDay=today(); p.memeN=0; }
+      if ((p.memeN||0)<MEME_PAID){ p.memeN=(p.memeN||0)+1; const c=5+(ok?5:0); p.coins+=c; p.xp+=10; markDay(); msg=`😂 Meme saved! +${c} coins${ok?' (challenge done!)':''}`; }
+      else msg='😂 Meme saved! Coins are for your first 3 memes each day.'; }
+    const fresh=checkBadges(); save(); try { sfx.good(); } catch(e){} toast(msg);
+    if (fresh.length) setTimeout(()=>toast(`🏅 New badge: ${fresh[0].name}`), 2200);
+    screenMemeView(nm.id);
+  };
+  drawCh(); upd();
+}
+function screenMemeView(id){
+  stopTimers(); const p=P(); if (!p) return screenProfiles(); const m=(p.memes||[]).find(x=>x.id===id); if (!m) return screenMemes('mine');
+  const ch=m.ch && memeChallenges(true).find(c=>c.id===m.ch);
+  app.innerHTML = backTitle('😂 My meme')+`${memeHTML(m,'big')}
+   <p class="tiny muted center mt8">${escH(picCredit(PIC[m.pic]))}</p>
+   <div class="card mt8 small">${m.ok?`📌 <b>On the class wall!</b> ${escH(teacherName())} chose this one.`:`⏳ ${escH(teacherName())} can see your meme and may put it on the class wall.`}${ch?`<br>🎯 ${escH(ch.t)} ${m.chOk?'✅':''}`:''}</div>
+   <div class="row mt8"><button class="btn ghost grow" id="medit">✏️ Change caption</button><button class="btn ghost grow" id="mdl">⬇️ Save picture</button></div>
+   <div class="row mt8"><button class="btn ghost grow" id="mdel">🗑️ Delete</button><button class="btn gold grow" id="mmore">😂 Make another</button></div>`;
+  $('#bk').onclick=()=>screenMemes('mine');
+  $('#medit').onclick=()=>screenMemeMake(m.pic, m.id); $('#mdl').onclick=()=>memeDownload(m); $('#mmore').onclick=()=>screenMemes('pick');
+  $('#mdel').onclick=()=>{ const b=$('#mdel'); if (!b.dataset.sure){ b.dataset.sure=1; b.textContent='Tap again to delete'; return; }
+    p.memes=p.memes.filter(x=>x.id!==id); save(); toast('🗑️ Meme deleted'); screenMemes('mine'); };
+  fitMemes(app);
+}
+/* Big view, one meme at a time: the class wall for learners, and the board for the teacher */
+function memeKeyOff(){ if (memeKey){ document.removeEventListener('keydown', memeKey); memeKey=null; } }
+function screenMemeBoard(list, i, back, opt){
+  stopTimers(); opt=opt||{}; if (!list.length) return back();
+  i=Math.max(0, Math.min(i||0, list.length-1)); const m=list[i], names=opt.names!==false;
+  app.innerHTML=`<div class="mboard${opt.board?' dark':''}" id="mboard">
+    <div class="row"><button class="btn small ghost" id="mbx">✖ Close</button><span class="grow center b">${i+1} of ${list.length}</span>${opt.board?`<button class="btn small ghost" id="mbn">${names?'🙈 Hide names':'👀 Show names'}</button>`:''}</div>
+    <div class="mbstage mt8">${memeHTML(m,'big')}</div>
+    <p class="mbname">${names&&m.name?'by '+escH(m.name):'&nbsp;'}</p>
+    <div class="row mt8"><button class="btn navy grow" id="mbp" ${i?'':'disabled'}>◀ Back</button><button class="btn gold grow" id="mbf" ${i<list.length-1?'':'disabled'}>Next ▶</button></div></div>`;
+  const go=j=>screenMemeBoard(list, j, back, Object.assign({}, opt, {names}));
+  const close=()=>{ memeKeyOff(); back(); };
+  $('#mbx').onclick=close; $('#mbp').onclick=()=>go(i-1); $('#mbf').onclick=()=>go(i+1);
+  if ($('#mbn')) $('#mbn').onclick=()=>screenMemeBoard(list, i, back, Object.assign({}, opt, {names:!names}));
+  memeKeyOff(); memeKey=e=>{ if (!$('#mboard')) return memeKeyOff(); if (e.key==='ArrowRight' && i<list.length-1) go(i+1); else if (e.key==='ArrowLeft' && i) go(i-1); else if (e.key==='Escape') close(); };
+  document.addEventListener('keydown', memeKey); fitMemes(app);
+}
+/* ----- Teacher: check memes and choose the class wall ----- */
+function screenMemeTeacher(f){
+  stopTimers(); memeKeyOff(); f=f||'new';
+  const all=memeAll(), cnt={new:all.filter(x=>!x.m.rv).length, wall:all.filter(x=>x.m.ok).length, all:all.length};
+  const list=f==='new'?all.filter(x=>!x.m.rv):f==='wall'?all.filter(x=>x.m.ok):all, chs=memeChallenges(true);
+  app.innerHTML=backTitle('😂 Meme wall')+`
+   <p class="small muted">Learners' memes arrive here. Put the best ones on the class wall: learners see the wall, with first names, on their meme screen. Only the memes you choose are shown to the class.</p>
+   ${featOn('memes')?'':'<div class="card mt8 small">🎛️ What Do You Meme? is switched off in the Switchboard, so learners cannot make memes at the moment.</div>'}
+   <div class="tabs t3">${[['new','To check'],['wall','On the wall'],['all','All']].map(([k,t])=>`<button class="${f===k?'on':''}" data-mf="${k}">${t} (${cnt[k]})</button>`).join('')}</div>
+   <button class="btn gold w100" id="mshow" ${cnt.wall?'':'disabled'}>📽️ Show the wall on the board</button>
+   ${list.length?`<div class="mgrid mt8">${list.map((x,j)=>{ const ch=x.m.ch&&chs.find(c=>c.id===x.m.ch); return `<div class="mcard">${memeHTML(x.m,'sm')}
+      <small><b>${escH(x.p.name)}</b>${x.m.d?' · '+dMon(dParse(x.m.d)):''}</small>${ch?`<small class="muted">🎯 ${escH(ch.t)}: ${x.m.chOk?'✅ done':'not done'}</small>`:''}
+      <div class="row mrow">${x.m.ok?`<button class="btn small ghost grow" data-moff="${j}">Take off wall</button>`:`<button class="btn small gold grow" data-mon="${j}">📌 Wall</button>${x.m.rv?'':`<button class="btn small ghost grow" data-mno="${j}">Not this one</button>`}`}</div></div>`; }).join('')}</div>`
+     :`<div class="card mt8 center muted">${f==='new'?'Nothing new to check. 🎉':'No memes here yet.'}</div>`}
+   ${isCloudTeacher()?'<p class="tiny muted center mt8">New memes arrive when you open this class or refresh it.</p>':''}`;
+  $('#bk').onclick=()=>screenTeacher();
+  $$('[data-mf]').forEach(b=>b.onclick=()=>screenMemeTeacher(b.dataset.mf));
+  const set=(j, ok)=>{ const x=list[j]; if (!x) return; x.m.rv=1; x.m.ok=ok; save(); toast(ok?'📌 On the class wall':'Kept off the wall'); screenMemeTeacher(f); };
+  $$('[data-mon]').forEach(b=>b.onclick=()=>set(+b.dataset.mon, true));
+  $$('[data-moff]').forEach(b=>b.onclick=()=>set(+b.dataset.moff, false));
+  $$('[data-mno]').forEach(b=>b.onclick=()=>set(+b.dataset.mno, false));
+  $('#mshow').onclick=()=>screenMemeBoard(memeAll().filter(x=>x.m.ok).map(x=>Object.assign({name:x.p.name}, x.m)), 0, ()=>screenMemeTeacher(f), {board:true});
+  fitMemes(app);
+}
+
 /* ================= SWITCHBOARD: what each class sees ================= */
 const FEATURES = [
  {k:'read',    g:'mark', icon:'🎙️', name:'Read aloud',         desc:'Learners record the week\'s passage. You mark accuracy and expression.', per:1,    mins:1.5},
@@ -7823,7 +8131,8 @@ const FEATURES = [
  {k:'models',  g:'auto', icon:'⭐', name:'Model texts',         desc:'Annotated examples with a feature quiz, scored automatically.'},
  {k:'quizzes', g:'auto', icon:'✏️', name:'Your quizzes',        desc:'The quizzes you write, scored automatically.'},
  {k:'league',  g:'home', icon:'🏆', name:'Class league',        desc:'Weekly points table for your classes, on the home screen.'},
- {k:'games',   g:'home', icon:'🏁', name:'Heron Race and Word Rain', desc:'The timed race and the arcade game on the home screen.'}
+ {k:'games',   g:'home', icon:'🏁', name:'Heron Race and Word Rain', desc:'The timed race and the arcade game on the home screen.'},
+ {k:'memes',   g:'home', icon:'😂', name:'What Do You Meme?', desc:'Learners write funny captions for animal photos. You choose which memes the class sees.'}
 ];
 const STUDIO_KEYS=['read','deep','listen','orals','paras','qw','models','peer'];
 const featOn = k => !(DB.features && DB.features[k]===false);
@@ -7884,7 +8193,8 @@ function screenRedraft(idx){
 /* ================= WEEKLY PLAN, YEAR PLAN, SPELLING TESTS, WRITING TASKS ================= */
 /* ----- School calendar: the app works out the week from the date ----- */
 const SCHOOL_CAL = {
-  2027: {opens:['2027-01-13','2027-05-04','2027-09-06'], closes:['2027-04-09','2027-08-06','2027-12-03'], skip:['2027-06-28']}   // skip: full half-term weeks
+  2027: {opens:['2027-01-13','2027-05-04','2027-09-06'], closes:['2027-04-09','2027-08-06','2027-12-03'], skip:['2027-06-28'],   // skip: full half-term weeks
+         off:{'2027-02-19':'No school', '2027-02-22':'No school', '2027-03-22':'Public holiday', '2027-03-26':'Good Friday', '2027-03-29':'Family Day'}}   // off: single days with no school (Term 1 at a glance)
 };
 const dISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dParse = x => { const [y,m,d]=x.split('-').map(Number); return new Date(y,m-1,d); };
@@ -7907,6 +8217,10 @@ function schoolNow(now=new Date()){
   return {w:Math.max(1, Math.min(YEAR.length, i+1)), yr, holiday:i<0||closed, next:i<0?dParse(c.opens[0]):closed&&c.opens[t+1]?dParse(c.opens[t+1]):null};
 }
 const weekDate = w => { const yr=calYear(), x=yr&&calWeeks(yr)[w-1]; return x ? dMon(x.mon) : ''; };
+function weekSchool(w){ const yr=calYear(), x=yr&&calWeeks(yr)[w-1]; if (!x) return null; const c=SCHOOL_CAL[yr], t=x.term-1, o=dParse(c.opens[t]), e=dParse(c.closes[t]), off=c.off||{}, days=[], offs=[];
+  for (let i=0;i<5;i++){ const d=new Date(x.mon); d.setDate(d.getDate()+i); if (d<o || d>e) continue; const k=dISO(d); if (off[k]) offs.push([d, off[k]]); else days.push(d); }
+  return {days, offs}; }
+const weekNote = w => { const s=weekSchool(w); if (!s || s.days.length>=5) return ''; return `${s.days.length}-day week`+(s.offs.length?': '+s.offs.map(([d,l])=>`${l==='No school'?'no school':l} ${dShort(d)}`).join(', '):''); };
 const autoWeekOn = () => DB.week==null || DB.week==='auto';
 const curWeek = () => { const n=autoWeekOn()?schoolNow():null; return Math.min(YEAR.length, Math.max(1, n?n.w:(+DB.week||1))); };
 const weekOpen = w => DB.openAll || w <= curWeek();
@@ -8014,7 +8328,7 @@ function screenYear(){
    ${testsCardHTML(p)}
    ${[1,2,3].map(t=>`<h3 class="mt">Term ${t} <small class="muted">· ${novelOf(t).icon} ${escH(novelOf(t).title)}</small></h3><p class="small muted">Theme: ${escH(TERM_THEMES[t-1])}</p><div class="list mt8">${YEAR.filter(y=>y.term===t).map(y=>{ const st=weekStatus(p,y.w), open=weekOpen(y.w);
      return `<button class="item yrow ${y.w===cw?'now':''} ${open?'':'locked'}" data-yw="${y.w}" ${open?'':'disabled'}><span class="em">${open?y.icon:'🔒'}</span>
-       <span class="grow"><small class="muted b">Week ${y.tw}${weekDate(y.w)?' · '+weekDate(y.w):''}${y.w===cw?' · THIS WEEK':''}</small>${testForWeek(y.w)?` <span class="pill testpill">📝 ${testForWeek(y.w).kind} test</span>`:''}<br><b>${escH(y.theme)}</b><br><small class="muted">${escH(SPELL_WEEKS[y.w-1].pat)} · ${y.skills.map(s=>escH(SK(s).name)).join(' · ')}</small>${y.lang?`<br><small class="muted">📋 ${escH(y.lang)}</small>`:''}</span>
+       <span class="grow"><small class="muted b">Week ${y.tw}${weekDate(y.w)?' · '+weekDate(y.w):''}${y.w===cw?' · THIS WEEK':''}</small>${weekNote(y.w)?` <span class="pill shortpill">🗓️ ${weekNote(y.w)}</span>`:''}${testForWeek(y.w)?` <span class="pill testpill">📝 ${testForWeek(y.w).kind} test</span>`:''}<br><b>${escH(y.theme)}</b><br><small class="muted">${escH(SPELL_WEEKS[y.w-1].pat)} · ${y.skills.map(s=>escH(SK(s).name)).join(' · ')}</small>${y.lang?`<br><small class="muted">📋 ${escH(y.lang)}</small>`:''}</span>
        <span class="wkpct sm">${st.done}/${st.total}</span></button>`; }).join('')}</div>`).join('')}`;
   addPrintBtn(()=>openDoc(pYearPlanner()), 'Print the year planner');
   $('#bk').onclick=()=>screenHome();
@@ -9349,8 +9663,7 @@ const pPaper = h => String(h).replace(/Tap a word, then tap its group\.?/g,'Writ
 const pLt = i => String.fromCharCode(97+i);
 const pCap = s => String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
 const pLines = (n, tall) => `<div class="plines ${tall?'tall':''}">${'<i></i>'.repeat(n)}</div>`;
-function pWkDays(w){ const yr=calYear(), x=yr&&calWeeks(yr)[w-1]; if (!x) return null; const c=SCHOOL_CAL[yr], t=x.term-1, o=dParse(c.opens[t]), e=dParse(c.closes[t]);
-  const a=new Date(Math.max(x.mon.getTime(), o.getTime())), b=new Date(x.mon); b.setDate(b.getDate()+4); return [a, b>e?e:b]; }
+function pWkDays(w){ const s=weekSchool(w); return s && s.days.length ? [s.days[0], s.days[s.days.length-1]] : null; }
 const pRange = w => { const r=pWkDays(w); if (!r) return ''; const [a,b]=r; return a.getMonth()===b.getMonth()?`${a.getDate()} to ${b.getDate()} ${CAL_M[b.getMonth()]}`:`${dMon(a)} to ${dMon(b)}`; };
 const pWk = w => { const y=YEAR[w-1]; return `Term ${y.term} · Week ${y.tw}${pRange(w)?' · '+pRange(w):''}`; };
 const pHead = (kind, info) => `<div class="phead">${BADGE?`<img class="pcrest" src="${BADGE}" alt="">`:''}<div class="pschool"><b>${SCHOOL}</b><span>Primary School · Grade 5 English</span></div><div class="pkind"><b>${pE(kind)}</b><span>${pE(info||'')}</span></div></div>`;
@@ -9751,7 +10064,7 @@ function teacherWeekHTML(){
   const t=testForWeek(w) || (w<=3?CHECKS[0]:w>=CHECKS[1].week?CHECKS[1]:null), tDone=t?ps.filter(p=>p.tests[t.id]).length:0;
   const outs=ALLSKILLS.map(k=>{ const v=ps.map(p=>mastery(p,k.id)).filter(v=>v!=null); return {k, n:v.length, avg:avgN(v)}; }).filter(o=>o.n>=Math.max(2, Math.ceil(ps.length/3))).sort((a,b)=>a.avg-b.avg);
   const weak=outs[0];
-  return `<div class="card tweek mt"><div class="row"><span class="f40">${y.icon}</span><span class="grow"><small class="up b muted">This week · Term ${y.term}, Week ${y.tw}${weekDate(w)?' · '+weekDate(w):''}</small><br><b class="f19">${escH(y.theme)}</b></span></div>
+  return `<div class="card tweek mt"><div class="row"><span class="f40">${y.icon}</span><span class="grow"><small class="up b muted">This week · Term ${y.term}, Week ${y.tw}${weekDate(w)?' · '+weekDate(w):''}</small><br><b class="f19">${escH(y.theme)}</b>${weekNote(w)?`<br><small class="b shortnote">🗓️ ${weekNote(w)}</small>`:''}</span></div>
     <div class="tw3 mt8"><div><b>${all.length}/${ps.length}</b><small>finished the week</small></div><div><b>${ps.length-none.length}/${ps.length}</b><small>started</small></div>
       ${t?`<div><b>${tDone}/${ps.length}</b><small>${t.check?(t.id==='base'?'Starting Point':'End of Year'):'Term '+t.term+' test'} done</small></div>`:''}</div>
     ${none.length?`<p class="small mt8"><b>Not started yet:</b></p><div class="nslist">${none.slice(0,16).map(x=>`<button class="nschip" data-d="${escH(x.p.name)}">${escH(x.p.name)}</button>`).join('')}${none.length>16?`<small class="muted">and ${none.length-16} more</small>`:''}</div>`:'<p class="small mt8">✅ Everyone has started this week\'s work.</p>'}
@@ -9823,6 +10136,7 @@ function screenTeacher(){
      <button class="tool" id="mmap"><span>🗺️</span><b>Mastery map</b><small>Every learner, every skill, at a glance</small></button>
      <button class="tool" id="winbox"><span>📥</span><b>Writing to mark${unmarkedWriting().length?` (${unmarkedWriting().length})`:''}</b><small>Rubric, comments and redraft requests</small></button>
      <button class="tool" id="shared"><span>📰</span><b>Shared writing</b><small>What parents and the class magazine can see</small></button>
+     <button class="tool" id="tmeme"><span>😂</span><b>Meme wall${(n=>n?` (${n})`:'')(memeAll().filter(x=>!x.m.rv).length)}</b><small>Choose the memes the class sees, and show them on the board</small></button>
      <button class="tool" id="tswitch"><span>🎛️</span><b>Switchboard</b><small>Choose what this class sees, and your marking time</small></button>
      <button class="tool" id="tstudio"><span>🎧</span><b>Studio marking${(q=>{ const n=Object.values(q).reduce((a,b)=>a+b.length,0); return n?` (${n})`:''; })(studioQueue())}</b><small>Read-alouds, orals, deeper reading, paragraphs</small></button>
      <button class="tool" id="tasg"><span>📌</span><b>Set work</b><small>Give a skill to one learner, a group or the class</small></button>
@@ -9870,7 +10184,7 @@ function screenTeacher(){
      <li>Set a focus world each week to match what you are teaching.</li>
      <li>Use Class Starter at the start of a lesson for a quick 5-question warm-up.</li></ul></div>`;
   $('#bk').onclick=()=>teacherBack();
-  wireCloudBar(); $('#starter').onclick=()=>screenStarterSetup(); $('#picker').onclick=()=>screenPicker(); $('#tres').onclick=()=>screenTestResults(); $('#tprog').onclick=()=>screenProgressTeacher(); $('#mmap').onclick=()=>screenMasteryMap(); $('#winbox').onclick=()=>screenWritingInbox(); $('#shared').onclick=()=>screenSharedWriting();
+  wireCloudBar(); $('#starter').onclick=()=>screenStarterSetup(); $('#picker').onclick=()=>screenPicker(); $('#tres').onclick=()=>screenTestResults(); $('#tprog').onclick=()=>screenProgressTeacher(); $('#mmap').onclick=()=>screenMasteryMap(); $('#winbox').onclick=()=>screenWritingInbox(); $('#shared').onclick=()=>screenSharedWriting(); $('#tmeme').onclick=()=>screenMemeTeacher();
   $('#tasg').onclick=()=>screenSetWork(); $('#tstudio').onclick=()=>screenMarkHub(); $('#tswitch').onclick=()=>screenSwitchboard(); $('#tbooks').onclick=()=>screenBooksTeacher(); $('#tquiz').onclick=()=>screenQuizMaker(); $('#tleague').onclick=()=>screenLeague(); $('#ttrack').onclick=()=>screenTrackerExport();
   $('#csv').onclick=()=>copyText(classCSV(),'Class report copied. Paste it into a spreadsheet');
   $$('[data-d]').forEach(b=>b.onclick=()=>screenPlayerDetail(b.dataset.d));
@@ -10201,6 +10515,7 @@ function applyTeacherFields(p, d){
   [['f:',p.fluency],['o:',p.orals],['p:',p.paras],['q:',p.qw]].forEach(([pre,arr])=>(arr||[]).forEach(x=>ap(x, marks[pre+x.id])));
   Object.entries(p.deep||{}).forEach(([k,x])=>ap(x, marks['d:'+k])); Object.entries(p.peer||{}).forEach(([k,x])=>ap(x, marks['r:'+k]));
   Object.entries(p.qmake||{}).forEach(([k,x])=>{ if (x){ if (marks['qm:'+k] && !x.star) fresh++; x.star=!!marks['qm:'+k]; } });
+  (p.memes||[]).forEach(m=>{ const v=marks['mm:'+m.id]; if (v===1 || v===-1){ if (v===1 && !m.ok) memeFresh++; m.ok=v===1; m.rv=1; } });
   if (d && d.published && typeof d.published==='object'){ const pub=d.published;
     (p.writing||[]).forEach(w=>{ const s=pub[pieceKey(w)]; if (s && (s.par || s.mag)) w.pub=s; else delete w.pub; }); }
   if (d && d.teacher){ p.reader=!!d.teacher.reader; if (p.reader) p.prefs.autoRead=true;
@@ -10211,7 +10526,7 @@ function applyClassSettings(c){
   if (!c) return; const s=c.settings||{};
   ['week','startLv','kbd','openAll','classSound','recConsent'].forEach(k=>{ if (s[k]!==undefined && s[k]!==null) DB[k]=s[k]; }); DB.consent=(c.consent&&typeof c.consent==='object')?c.consent:{}; DB.live=(c.live&&typeof c.live==='object')?c.live:null;
   DB.features=(s.features && typeof s.features==='object')?s.features:{};
-  DB.assign=Array.isArray(c.assign)?c.assign:[]; DB.peerItems=Array.isArray(c.peer)?c.peer:[]; DB.listenAudio=(c.listenAudio&&typeof c.listenAudio==='object')?c.listenAudio:{}; DB.quizzes=Array.isArray(c.quizzes)?c.quizzes:(DB.quizzes||[]); DB.league=c.league||null;
+  DB.assign=Array.isArray(c.assign)?c.assign:[]; DB.peerItems=Array.isArray(c.peer)?c.peer:[]; DB.listenAudio=(c.listenAudio&&typeof c.listenAudio==='object')?c.listenAudio:{}; DB.quizzes=Array.isArray(c.quizzes)?c.quizzes:(DB.quizzes||[]); DB.league=c.league||null; DB.memeWall=Array.isArray(c.memeWall)?c.memeWall:[];
   if (c.teacherName) DB.teacher=c.teacherName;
 }
 
@@ -10361,7 +10676,7 @@ function learnerListen(){
   CL.unsubs.forEach(u=>{ try{u();}catch(e){} }); CL.unsubs=[]; if (!isCloudLearner()) return;
   const {code, uid, name}=DB.cloud;
   CL.unsubs.push(CL.db.doc(`classes/${code}/learners/${uid}`).onSnapshot(s=>{ const p=DB.profiles[name]; if (!p || !s.exists) return;
-    const n=applyTeacherFields(p, s.data()); if (n){ save(); toast(`📝 ${teacherName()} has marked your writing! Look in your Writing Book.`); } }, ()=>{}));
+    memeFresh=0; const n=applyTeacherFields(p, s.data()), mf=memeFresh; memeFresh=0; if (n||mf){ save(); toast(n?`📝 ${teacherName()} has marked your writing! Look in your Writing Book.`:`📌 ${teacherName()} put your meme on the class wall!`); } }, ()=>{}));
   CL.unsubs.push(CL.db.doc(`classes/${code}`).onSnapshot(s=>{ if (s.exists){ applyClassSettings(s.data()); save(); liveTick(); } }, ()=>{}));
 }
 async function cloudResume(){
@@ -10449,6 +10764,7 @@ const teacherSigOf = p => { const marks={}, published={}; (p.writing||[]).forEac
   Object.entries(p.deep||{}).forEach(([k,x])=>{ if (x.tm) marks['d:'+k]=x.tm; }); Object.entries(p.peer||{}).forEach(([k,x])=>{ if (x.tm) marks['r:'+k]=x.tm; });
   (p.writing||[]).forEach(w=>{ if (w.pf && w.pf.length) marks['pf:'+pieceKey(w)]=w.pf; });
   Object.entries(p.qmake||{}).forEach(([k,x])=>{ if (x&&x.star) marks['qm:'+k]=1; });
+  (p.memes||[]).forEach(m=>{ if (m && m.rv) marks['mm:'+m.id]=m.ok?1:-1; });
   return {marks, teacher:{reader:!!p.reader, books}, published}; };
 /* ---------- Sharing: parent view and class magazine ---------- */
 const magId = (uid, key) => `${uid}_${key}`;
@@ -10460,7 +10776,7 @@ async function teacherPull(){
   const code=DB.cloud.code;
   await teacherPush();
   const [cd, qs]=await Promise.all([CL.db.doc(`classes/${code}`).get({source:'server'}), CL.db.collection(`classes/${code}/learners`).get({source:'server'})]);
-  const c=cd.data(); CL.cls=c; const out={}, pushed={_s:settingsSig()};
+  const c=cd.data(); CL.cls=c; const out={}, pushed={_s:settingsSig(), _mw:JSON.stringify(Array.isArray(c.memeWall)?c.memeWall:[])};
   qs.forEach(doc=>{ const d=doc.data(), info=(c.learners||{})[doc.id]; if (!info) return;
     let p; try { p=migrate(JSON.parse(d.profile||'null')||newProfile(info.name, info.col||'grey')); } catch(e){ p=newProfile(info.name, info.col||'grey'); }
     p.name=info.name; p._uid=doc.id; (p.writing||[]).forEach(w=>{ delete w.pub; }); applyTeacherFields(p, d); out[info.name]=p; pushed[doc.id]=JSON.stringify(teacherSigOf(p)); });
@@ -10480,7 +10796,9 @@ async function teacherPush(){
   Object.values(DB.profiles).filter(p=>p._uid).forEach(p=>{ const sig=teacherSigOf(p), js=JSON.stringify(sig);
     if (CL.pushed[p._uid]!==js){ const ref=CL.db.doc(`classes/${code}/learners/${p._uid}`);
       batch.set(ref, {marks:sig.marks, teacher:sig.teacher}, {merge:true}); batch.set(ref, {published:sig.published}, {mergeFields:['published']}); CL.pushed[p._uid]=js; n++; } });
-  const ss=settingsSig(); if (CL.pushed._s!==ss){ batch.update(CL.db.doc(`classes/${code}`), {settings:{week:DB.week||'auto', startLv:DB.startLv||2, kbd:DB.kbd||'auto', openAll:!!DB.openAll, classSound:DB.classSound||'on', recConsent:DB.recConsent!==false, features:DB.features||{}}, teacherName:teacherName(), assign:DB.assign||[], peer:DB.peerItems||[]}); CL.pushed._s=ss; n++; }
+  const ss=settingsSig(), cu={}; if (CL.pushed._s!==ss){ Object.assign(cu, {settings:{week:DB.week||'auto', startLv:DB.startLv||2, kbd:DB.kbd||'auto', openAll:!!DB.openAll, classSound:DB.classSound||'on', recConsent:DB.recConsent!==false, features:DB.features||{}}, teacherName:teacherName(), assign:DB.assign||[], peer:DB.peerItems||[]}); CL.pushed._s=ss; }
+  const mw=memeWallPush(), mws=JSON.stringify(mw); if (CL.pushed._mw!==undefined && CL.pushed._mw!==mws){ cu.memeWall=mw; CL.pushed._mw=mws; }
+  if (Object.keys(cu).length){ batch.update(CL.db.doc(`classes/${code}`), cu); n++; }
   if (n){ setSync('busy'); await batch.commit(); setSync('ok'); }
   await magazinePush(); await familyPush();
 }
@@ -11074,7 +11392,7 @@ function screenInstall(back){
 }
 /* ---------- Icons: Microsoft Fluent Emoji (MIT licence), in emoji/. Emoji in the app are shown as these pictures so they look the same
    on every tablet, phone and laptop. The emoji character stays in the text (for reading aloud, copying and printing). ---------- */
-const EMO_KEYS = new Set(["1f195","1f1ff-1f1e6","1f305","1f308","1f309","1f30a","1f30b","1f311","1f315","1f319","1f31f","1f324","1f326","1f327","1f331","1f333","1f338","1f33e","1f33f","1f34e","1f353","1f372","1f382","1f388","1f389","1f392","1f393","1f397","1f399","1f39b","1f3a4","1f3a7","1f3a8","1f3ad","1f3af","1f3b2","1f3b5","1f3c1","1f3c3","1f3c5","1f3c6","1f3ca","1f3cf","1f3d6","1f3da","1f3de","1f3e0","1f3eb","1f3f3","1f406","1f407","1f408","1f409","1f40a","1f40d","1f415","1f418","1f419","1f41d","1f422","1f423","1f424","1f426","1f427","1f42d","1f436","1f438","1f440","1f441","1f442","1f443","1f445","1f447","1f449","1f44b","1f44d","1f44e","1f44f","1f451","1f465","1f466","1f468-200d-1f469-200d-1f467-200d-1f466","1f46a","1f46b","1f475","1f47b","1f48e","1f494","1f4a1","1f4a5","1f4a6","1f4a7","1f4a8","1f4ac","1f4ad","1f4af","1f4bb","1f4be","1f4c4","1f4c5","1f4c8","1f4ca","1f4cb","1f4cc","1f4cd","1f4d0","1f4d2","1f4d4","1f4d6","1f4d8","1f4da","1f4dc","1f4dd","1f4e1","1f4e2","1f4e3","1f4e4","1f4e5","1f4e6","1f4f0","1f4f1","1f4fd","1f500","1f501","1f504","1f506","1f507","1f508","1f50a","1f50d","1f50e","1f510","1f512","1f514","1f520","1f522","1f524","1f525","1f527","1f528","1f52c","1f52d","1f54a","1f56f","1f575","1f576","1f590","1f5a8","1f5bc","1f5d1","1f5d3","1f5e3","1f5fa","1f603","1f60e","1f631","1f634","1f642","1f648","1f64b","1f680","1f682","1f68c","1f6a2","1f6aa","1f6cd","1f6e0","1f7e2","1f7f0","1f90d","1f914","1f916","1f91d","1f929","1f92b","1f941","1f945","1f947","1f948","1f949","1f957","1f977","1f978","1f981","1f982","1f987","1f989","1f98a","1f98b","1f98f","1f992","1f99f","1f9a4","1f9a9","1f9b4","1f9b8","1f9ba","1f9cc","1f9cd","1f9d9","1f9e0","1f9e5","1f9e9","1f9ed","1f9f0","1f9f1","1fa79","1fa84","1fa99","1fa9e","1fab6","1faba","1fae7","2194","21a9","23e9","23ea","23f0","23f1","23f3","23f8","23f9","25b6","25c0","2600","2601","2614","2620","267b","2694","2696","2699","26a0","26a1","26aa","26bd","26c8","26f0","2705","2709","270b","270d","270f","2728","274c","2753","2764","2795","27a1","2b07","2b1c","2b50","2b55"]);
+const EMO_KEYS = new Set(["1f195","1f602","1f1ff-1f1e6","1f305","1f308","1f309","1f30a","1f30b","1f311","1f315","1f319","1f31f","1f324","1f326","1f327","1f331","1f333","1f338","1f33e","1f33f","1f34e","1f353","1f372","1f382","1f388","1f389","1f392","1f393","1f397","1f399","1f39b","1f3a4","1f3a7","1f3a8","1f3ad","1f3af","1f3b2","1f3b5","1f3c1","1f3c3","1f3c5","1f3c6","1f3ca","1f3cf","1f3d6","1f3da","1f3de","1f3e0","1f3eb","1f3f3","1f406","1f407","1f408","1f409","1f40a","1f40d","1f415","1f418","1f419","1f41d","1f422","1f423","1f424","1f426","1f427","1f42d","1f436","1f438","1f440","1f441","1f442","1f443","1f445","1f447","1f449","1f44b","1f44d","1f44e","1f44f","1f451","1f465","1f466","1f468-200d-1f469-200d-1f467-200d-1f466","1f46a","1f46b","1f475","1f47b","1f48e","1f494","1f4a1","1f4a5","1f4a6","1f4a7","1f4a8","1f4ac","1f4ad","1f4af","1f4bb","1f4be","1f4c4","1f4c5","1f4c8","1f4ca","1f4cb","1f4cc","1f4cd","1f4d0","1f4d2","1f4d4","1f4d6","1f4d8","1f4da","1f4dc","1f4dd","1f4e1","1f4e2","1f4e3","1f4e4","1f4e5","1f4e6","1f4f0","1f4f1","1f4fd","1f500","1f501","1f504","1f506","1f507","1f508","1f50a","1f50d","1f50e","1f510","1f512","1f514","1f520","1f522","1f524","1f525","1f527","1f528","1f52c","1f52d","1f54a","1f56f","1f575","1f576","1f590","1f5a8","1f5bc","1f5d1","1f5d3","1f5e3","1f5fa","1f603","1f60e","1f631","1f634","1f642","1f648","1f64b","1f680","1f682","1f68c","1f6a2","1f6aa","1f6cd","1f6e0","1f7e2","1f7f0","1f90d","1f914","1f916","1f91d","1f929","1f92b","1f941","1f945","1f947","1f948","1f949","1f957","1f977","1f978","1f981","1f982","1f987","1f989","1f98a","1f98b","1f98f","1f992","1f99f","1f9a4","1f9a9","1f9b4","1f9b8","1f9ba","1f9cc","1f9cd","1f9d9","1f9e0","1f9e5","1f9e9","1f9ed","1f9f0","1f9f1","1fa79","1fa84","1fa99","1fa9e","1fab6","1faba","1fae7","2194","21a9","23e9","23ea","23f0","23f1","23f3","23f8","23f9","25b6","25c0","2600","2601","2614","2620","267b","2694","2696","2699","26a0","26a1","26aa","26bd","26c8","26f0","2705","2709","270b","270d","270f","2728","274c","2753","2764","2795","27a1","2b07","2b1c","2b50","2b55"]);
 const EMO_RE = /\p{RI}\p{RI}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)[\u{1F3FB}-\u{1F3FF}]?(?:\u200D(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F?)[\u{1F3FB}-\u{1F3FF}]?)*/gu;
 const EMO_ANY = /\p{RI}|\p{Emoji_Presentation}|\uFE0F/u;
 const emoKey = e => [...e].filter(ch=>ch!=='\uFE0F').map(ch=>ch.codePointAt(0).toString(16).padStart(4,'0')).join('-');
