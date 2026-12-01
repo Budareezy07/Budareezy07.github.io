@@ -862,7 +862,10 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .mintro{display:flex;gap:12px;align-items:center;padding:12px 16px}
 .mpicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .mpick{aspect-ratio:4/3;border-radius:12px;overflow:hidden;padding:0;background:#dfe6f0;box-shadow:0 3px 0 rgba(20,40,75,.1)}
-.mpick img{width:100%;height:100%;object-fit:cover;display:block}
+.mpick{position:relative}.mpick img{width:100%;height:100%;object-fit:cover;display:block}
+.mpick.used img{opacity:.6}.mpick i{position:absolute;top:5px;right:5px;background:var(--good);color:#fff;border-radius:99px;width:24px;height:24px;font:900 14px/24px 'Nunito',sans-serif;font-style:normal;text-align:center}
+.mchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.mchips::-webkit-scrollbar{display:none}
+.mchip{flex:none;background:#fff;border-radius:99px;padding:8px 13px;font-weight:800;font-size:14px;color:var(--navy);box-shadow:0 3px 0 rgba(20,40,75,.08)}.mchip.on{background:var(--navy);color:#fff}
 .mpick:active,.mcard:active{transform:scale(.97)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .mcard{display:flex;flex-direction:column;gap:5px;background:#fff;border-radius:16px;padding:7px;text-align:left;color:var(--ink);box-shadow:0 3px 0 rgba(20,40,75,.08)}
@@ -3867,7 +3870,118 @@ const PIC = {
  m_lion_yawn:["Iblis the Yawning Lion at Chester Zoo - geograph.org.uk - 4010841.jpg","Jeff Buck","CC BY-SA 2.0","A lion yawning with its tongue out"],
  m_cheetah_cub:["Cheetah cub (22389343016).jpg","Mathias Appel","CC0","A close-up of a cheetah cub's face"],
  m_otter_eat:["018 Giant otter eating a fish in Encontro das Águas State Park Photo by Giles Laurent.jpg","Giles Laurent","CC BY-SA 4.0","An otter eating a fish"],
- m_otter_shock:["Otter eating a fish.jpg","Steve Knight","CC BY 2.0","An otter standing up in the water with its mouth open"]
+ m_otter_shock:["Otter eating a fish.jpg","Steve Knight","CC BY 2.0","An otter standing up in the water with its mouth open"],
+ m_icecream_drop:["Fallen-ice cream-cone.JPG","Tamorlan","CC BY 3.0","An ice cream cone dropped upside down on the road"],
+ m_burnt_toast:["Two pieces of burnt toast.jpg","Sheep purple","CC BY 2.0","Two slices of burnt toast on a plate"],
+ m_pizza:["Whole cheese pizza sliced into eight pieces inside a cardboard delivery box.jpg","Oleg Yunakov","CC BY-SA 4.0","A whole cheese pizza in its box"],
+ m_romanesco:["Romanesco broccoli (Brassica oleracea).jpg","Ivar Leidus","CC BY-SA 4.0","A green romanesco vegetable with pointy spirals"],
+ m_birthday_cake:["Italy - birthday cake with candles 5.jpg","Francesca Cesa Bianchi","CC BY-SA 3.0 it","A birthday cake covered in lit candles"],
+ m_doughnuts:["Doughnuts 6.jpg","대경라이프","CC BY-SA 4.0","A box full of iced doughnuts"],
+ m_bunny_chow:["Durban's Famous Mutton Bunny Chow.jpg","Djreddy1985","CC BY-SA 4.0","A bunny chow: a hollowed-out loaf filled with curry"],
+ m_boerewors:["Boerewors braai.jpg","Ossewa","CC BY-SA 4.0","Coils of boerewors cooking on a braai"],
+ m_koeksisters:["Koeksisters.JPG","User DO'Neil on en.wikipedia","CC BY-SA 3.0","A plate of koeksisters"],
+ m_watermelon:["Slice of Watermelon from Wilson Farm, Lexington MA.jpg","John Phelan","CC BY-SA 3.0","A slice of watermelon on a white plate"],
+ m_chillies:["Capsicum annuum-Red Chilli Pepper 02.jpg","Sabina Bajracharya","CC BY-SA 4.0","Three dried red chillies"],
+ m_red_onion:["Red onion cut.jpg","Amada44","Public domain","A red onion cut in half"],
+ m_popcorn:["Palomitas de Maíz.jpg","Armando Olivo Martín del Campo","CC BY-SA 4.0","A close-up of popcorn"],
+ m_cupcakes:["Cheshire cupcakes.jpg","Katjaskupcakes katja Seaton","CC BY 3.0","Cupcakes with flower icing on a glass stand"],
+ m_hamburger:["Burger Giant au Restaurant Quick à Massy le 9 avril 2017 - 5.jpg","Lionel Allorge","CC BY-SA 3.0","A hamburger with lettuce"],
+ m_fried_eggs:["Two fried eggs.jpg","Balise42","CC BY-SA 4.0","Two fried eggs in a pan"],
+ m_book_shelves:["Stack of Books in Nilkhet Market.jpg","S.M.M.Musabbir Uddin","CC BY-SA 4.0","Shelves and piles of books up to the ceiling"],
+ m_book_stack:["Stack of school books on top of a table.jpg","mycurrency.com","CC BY-SA 4.0","A tall stack of books on a table"],
+ m_school_bus:["Parked yellow Collins Industries school bus with doors open, rear.jpg","deandisalvo","CC BY-SA 2.0","A yellow school bus"],
+ m_classroom:["Blackboards – UNM Astrophysics.JPG","Anthony J. Bentley","Public domain","An empty classroom with chalkboards"],
+ m_alarm_clock:["2023 Budzik Perfect.jpg","Jacek Halicki","CC BY-SA 4.0","A red alarm clock"],
+ m_alarm_clock2:["Alarm Clocks.jpg","Nefrit Lazurit","CC BY-SA 4.0","A black alarm clock on a bed"],
+ m_laundry:["Clean clothes.jpg","Ejdowning00","CC BY-SA 4.0","A basket piled with laundry"],
+ m_socks:["BLW Pair of socks.jpg","David Jackson","CC BY-SA 2.0 uk","A pair of old red socks"],
+ m_remote:["JVC RM-C1100 TV remote control, Hillegersberg, Rotterdam (2020) 01.jpg","Donald Trung Quoc Don","CC BY-SA 4.0","A close-up of a TV remote control"],
+ m_kettle:["Alessi Tea Kettle.jpg","Didriks","CC BY 2.0","A shiny kettle with a bird on its spout"],
+ m_dishes:["Dirty dishes in the sink.jpg","Shixart1985","CC BY 2.0","A sink full of dirty dishes"],
+ m_toilet_roll:["Toilet paper roll.jpg","Cmann999","CC BY-SA 4.0","A roll of toilet paper"],
+ m_toilet_roll2:["Toilet roll positions.jpg","S.J. de Waard","CC BY-SA 3.0","A toilet roll hanging on its holder"],
+ m_trolley:["Mini grocery toy pushcart.jpg","Me (Elsa Versailles)","Public domain","A small shopping trolley against a blue sky"],
+ m_trolley_field:["Abandoned shopping trolley - geograph.org.uk - 5997077.jpg","John Winder","CC BY-SA 2.0","A shopping trolley left alone in a field"],
+ m_gnome_relax:["German garden gnome.jpg","Colibri1968","Public domain","A garden gnome lying back and relaxing"],
+ m_gnome_bike:["Garden gnome on a motorcycle.jpg","Rocketknight","CC BY-SA 4.0","A garden gnome in sunglasses riding a motorbike"],
+ m_rubber_ducks:["Rubber duck collection.jpg","Weetjesman","CC BY-SA 4.0","Shelves of rubber ducks dressed as different characters"],
+ m_giant_duck:["RUBBER DUCK IN SHENZHEN LYCHEE PARK (2).jpg","Dinkun Chen","CC BY-SA 4.0","A giant rubber duck floating on a lake"],
+ m_dino_laptop:["Toy dinosaurs make Dinovember Wikipedia page.jpg","Xanthopan","CC BY-SA 4.0","A toy dinosaur looking at a laptop screen"],
+ m_toy_dino:["Dinosaur with a glass of grappa.jpg","SWT666","CC BY-SA 4.0","A toy dinosaur next to a wine glass"],
+ m_paper_plane:["White paper airplane.jpg","Arthurfan828","CC BY 3.0","A paper aeroplane on a table"],
+ m_calculator:["Aurora electronic calculator DT210 08.jpg","Coyau","CC BY-SA 3.0","A calculator screen showing 12345678"],
+ m_calculator_zero:["Aurora electronic calculator DT210 09.jpg","Coyau","CC BY-SA 3.0","A calculator screen showing an error and 0"],
+ m_whiteboard:["Blank whiteboard.JPG","BrokenSphere","CC BY-SA 3.0","An empty whiteboard"],
+ m_candles:["Four candles in dark.jpg","Aditijuneja2023","CC BY-SA 4.0","Three candles burning in the dark"],
+ m_traffic_jam:["Trafficjamdelhi.jpg","NOMAD","CC BY 2.0","A long traffic jam of cars, buses and scooters"],
+ m_flat_tyre:["Tayar Goodyear pancit.jpg","Encik Tekateki","CC BY-SA 4.0","A flat car tyre"],
+ m_rain_window:["Rain on a window pane.jpg","Theactivistuk","CC BY-SA 4.0","Raindrops on a window"],
+ m_broken_umbrella:["Broken umbrella after Sandy.JPG","AshokaJegroo","CC BY-SA 3.0","A broken umbrella blown over on a wet street"],
+ m_puddle:["Muddy Puddle on a Bridleway - geograph.org.uk - 4021058.jpg","J.Hannan-Briggs","CC BY-SA 2.0","A muddy puddle on a farm road"],
+ m_storm:["Sheet Lightning over Mt Wellington.jpg","JJ Harrison","CC BY-SA 3.0","Storm clouds and lightning over a lake at night"],
+ m_snow_car:["Car covered snow January 2026.jpg","Wil540 art","CC BY 4.0","A car buried in snow"],
+ m_robot:["LED traffic light on red.jpg","Kevin Payravi","CC BY-SA 4.0","A traffic light showing red"],
+ m_pothole:["Pothole in an asphalt pavement.jpg","Frankie Fouganthin","CC BY-SA 4.0","A big pothole in the road"],
+ m_fallen_tree:["Judy Woods fallen tree - geograph.org.uk - 7750650.jpg","yorkshirelad","CC BY-SA 2.0","A tree blown over with its roots in the air"],
+ m_scarecrow:["Baddesley Clinton Scarecrow 2.jpg","DeFacto","CC BY-SA 4.0","A scarecrow in a vegetable garden"],
+ m_snowman:["Bonhomme de neige 2.jpg","Sphiiix","CC BY-SA 4.0","A snowman waving its arms"],
+ m_cactus:["Mammillaria longimamma 001.JPG","H. Zell","CC BY-SA 3.0","A round, prickly cactus"],
+ m_sunflowers:["Sunflower field - panoramio (11).jpg","Björn S.","CC BY-SA 3.0","A field of sunflowers all facing the same way"],
+ m_rocket:["Space Shuttle Columbia launching.jpg","NASA","Public domain","A space shuttle blasting off"],
+ m_moon:["Full Moon Luc Viatour.jpg","Luc Viatour","CC BY-SA 3.0","The full moon"],
+ m_volcano:["Stromboli Eruption.jpg","Wolfgang Beyer","CC BY-SA 3.0","A volcano erupting with red lava"],
+ m_spiral_stairs:["Hyogo Prefectural Museum of Art spiral staircase Kobe 2026 dllu.jpg","Daniel Lu (User:dllu)","CC BY-SA 4.0","A spiral staircase seen from above"],
+ m_roller_coaster:["The drop of the roller coaster Orion, at Kings Island.png","Airtime Thrills Raw Footage","CC BY 4.0","A tall blue roller coaster"],
+ m_swing:["Swing seat.jpg","Mschel","Public domain","An empty swing on the grass"],
+ m_slide:["Playground slide close-up.jpg","DocteurCosmos","CC BY 3.0","An orange playground slide"],
+ m_sandcastle:["Замок из песка.jpg","Deeneris","CC BY-SA 4.0","A sandcastle on the beach next to the waves"],
+ m_sunken_bike:["Bicycle in the Meuse River Maastricht.jpg","Palauenc05","CC BY-SA 4.0","A bicycle lying at the bottom of a river"],
+ m_old_bike:["00 8327 Historisches Fahrrad.jpg","W. Bulach","CC BY-SA 4.0","An old black bicycle"],
+ m_rugby_balls:["2007 Rugby World Cup balls.jpg","gepiblu","CC BY-SA 2.0","Rugby balls on the grass"],
+ m_cricket_bat:["Cricket bat at Fenner's Field ground, Cambridge University Cricket Club, England 01.jpg","Acabashi","CC BY-SA 4.0","A cricket bat lying on the grass"],
+ m_trophy:["The trophy of the Spanish Super Cup 1998, won by RCD Mallorca against FC Barcelona.png","Vincenzo.togni","CC BY-SA 4.0","A silver trophy next to an old football"],
+ m_medal:["1980 Summer Olympics – Dainis Kūla gold medal.jpg","Edgars Košovojs","CC BY-SA 3.0","A gold medal in its box"],
+ m_pug:["DOG-PUG in San Francisco's Marina District.jpg","Nancy Wong","CC BY-SA 4.0","A pug looking sad"],
+ m_pug_bandana:["Pug dog.JPG","Dubyahill","CC BY-SA 3.0","A pug wearing a bandana and smiling"],
+ m_bulldog:["CH Buck and Sons Evita Peron.jpg","Buckandsons","CC BY-SA 3.0","A bulldog looking up proudly"],
+ m_dachshund:["Teckel - 39.jpg","William Crochot","CC BY-SA 4.0","A dachshund puppy sitting on the sand"],
+ m_retriever_pup:["Golden Retriever Puppy.JPG","Johannnes89","CC BY-SA 4.0","A fluffy white puppy sitting on the grass"],
+ m_pup_bed:["Golden Retriever Puppy 2012 03.jpg","Johannnes89","CC BY-SA 4.0","A golden retriever puppy lying on a blanket"],
+ m_cat_keyboard:["Cat keyboard.jpg","slava","CC BY 2.0","A kitten walking across a computer keyboard"],
+ m_cat_sink:["Cat in Sink.jpg","Ken Bosma","CC BY 2.0","A black and white cat lying in a bathroom sink"],
+ m_cat_tap:["A drop, another drop, sink, Waldhotel Hohberg in Schaffhausen, Switzerland.jpg","Albarubescens","CC BY-SA 4.0","A cat drinking water from a tap"],
+ m_hedgehog:["Hedgehog among leaves.jpg","Matteo.Valerio","CC BY-SA 4.0","A hedgehog in dry leaves"],
+ m_alpaca:["Alpaca, Lama pacos, Chrupek in Zabrze, Silesian Voivodeship, Poland, October 2023.jpg","MichalPL","CC BY-SA 4.0","An alpaca with a fluffy face"],
+ m_donkey:["Jielbeaumadier ane des pyrenees vda 2010.jpeg","Jiel Beaumadier","CC BY-SA 4.0","A donkey standing in long grass"],
+ m_pig_mud:["Domesticated farm pig lying in the mud head covered in dry earth under the sun in Don Det Laos.jpg","Basile Morin","CC BY-SA 4.0","A pig asleep in the mud"],
+ m_hornbill:["Great Hornbill (Buceros bicornis).jpg","Malyasri Bhattacharya","CC BY-SA 4.0","A hornbill with a big yellow beak"],
+ m_vervet:["Vervet monkey (Chlorocebus pygerythrus rufoviridis) juvenile, Semliki Wildlife Reserve.jpg","Charles J. Sharp","CC BY-SA 4.0","A vervet monkey sitting on a mound"],
+ m_rhino:["Indian rhinoceros (Rhinoceros unicornis) 1.jpg","Charles J. Sharp","CC BY-SA 4.0","A rhino walking towards the camera"],
+ m_crocodile:["Nile crocodile head.jpg","Leigh Bedford","CC BY 2.0","A crocodile resting with its mouth closed"],
+ m_mantis:["European praying mantis (Mantis religiosa) green female Dobruja.jpg","Charles J. Sharp","CC BY-SA 4.0","A praying mantis standing tall"],
+ m_snail:["Snail, Paithalmala 2.jpg","Nativeplants garden","CC BY-SA 4.0","A snail stretching out on a rock"],
+ m_pufferfish:["Cleaner wrasse yellow pufferfish Ofu 2023.png","NOAA Fisheries/Nate Hayes","Public domain","A yellow pufferfish"],
+ m_puffer_white:["Observando un pez globo.png","AlexCan-am","CC BY-SA 4.0","A white pufferfish in an aquarium"],
+ m_octopus:["Octopus in the New England Aquarium.jpg","Betty Wills (Atsme)","CC BY-SA 4.0","A red octopus with its arms curled"],
+ m_turtle_face:["Chelonia mydas albino p1440273.jpg","David Monniaux","CC BY-SA 3.0","A close-up of a sea turtle's face"],
+ m_polar_leap:["Polar Bear AdF.jpg","Arturo de Frias Marques","CC BY-SA 4.0","A polar bear leaping between ice"],
+ m_polar_roar:["Polar bear after unlucky hunt for a seal.jpg","Andreas Weith","CC BY-SA 4.0","A polar bear roaring on the ice"],
+ m_raccoon:["Raccoon (Procyon lotor) 2.jpg","Darkone","CC BY-SA 2.5","A close-up of a raccoon's face"],
+ m_raccoon_bin:["Raccoon in a garbage can in Prospect Park (72564).jpg","Rhododendrites","CC BY-SA 4.0","A raccoon peeking out of a rubbish bin"],
+ m_fox:["Red fox (Vulpes vulpes crucigera) Skalnate Pleso 2.jpg","Charles J. Sharp","CC BY-SA 4.0","A young fox in the grass"],
+ m_kangaroo:["Kangaroo Island Western grey kangaroo (Macropus fuliginosus fuliginosus) male.jpg","Charles J. Sharp","CC BY-SA 4.0","A kangaroo sitting up in a field"],
+ m_capybara_bird:["Yellow-headed caracara (Milvago chimachima) on capybara (Hydrochoeris hydrochaeris).JPG","Charles J. Sharp","CC BY-SA 4.0","A capybara with a bird sitting on its head"],
+ m_quokka:["Quokka Wilhelma.jpg","Josefma","CC BY-SA 4.0","A quokka standing on its back legs"],
+ m_orangutan:["Orangutan Kalimantan.jpg","Ridwan0810","CC BY-SA 4.0","A close-up of an orangutan's face"],
+ m_chimp:["077 Alpha male chimpanzee checking his arm at Kibale forest National Park Photo by Giles Laurent.jpg","Giles Laurent","CC BY-SA 4.0","A chimpanzee sitting and reaching out"],
+ m_mongoose:["Indian grey mongoose in Rabindra Sarobar June 2024 by Tisha Mukherjee 03.jpg","Tisha Mukherjee","CC BY-SA 4.0","A mongoose climbing out of a pond"],
+ m_springbok:["174 Male Springbok in Etosha National Park Photo by Giles Laurent.jpg","Giles Laurent","CC BY-SA 4.0","A springbok standing in dry grass"],
+ m_secretary_bird:["Sagittarius serpentarius (Tierpark Berlin, 2008).jpg","Jochen Teufel","CC BY-SA 3.0","A secretary bird with an orange face"],
+ m_secretary_kick:["Secretario (Sagittarius serpentarius), parque nacional de Amboseli, Kenia, 2024-05-23, DD 13.jpg","Diego Delso","CC BY-SA 4.0","A secretary bird kicking out a leg"],
+ m_shoebill:["Balaeniceps rex (Schuhschnabel - Shoebill) - Weltvogelpark Walsrode 2010-10.jpg","Olaf Oliviero Riemer","CC BY-SA 3.0","A shoebill staring straight ahead"],
+ m_guineafowl:["Helmeted guineafowl (Numida meleagris damarensis) head.jpg","Charles J. Sharp","CC BY-SA 4.0","A helmeted guineafowl with a blue face"],
+ m_gecko:["Northern House Gecko Hemidactylus flaviviridis by Dr. Raju Kasambe DSCN8741 (1) 01.jpg","Dr. Raju Kasambe","CC BY-SA 4.0","A gecko climbing a wall"],
+ m_bat:["Bat Upside Down (29711133).jpeg","Christian Schuster","CC BY 3.0","A bat hanging upside down"]
 };
 const PIC_FIT = new Set(['watercycle','heart','solarsystem','bean','matchday','crossing','heritageday','t_save_water','t_lost_dog_poster']);
 /* Where to aim the crop for tall pictures shown in a wide frame */
@@ -7899,6 +8013,10 @@ async function removeListenAudio(id){
    The teacher puts chosen memes on the class wall (marks 'mm:<id>': 1 on the wall, -1 checked and kept off). */
 const MEME_PICS = Object.keys(PIC).filter(k=>k.startsWith('m_'));
 const MEME_MAX = 40, MEME_LEN = 60, MEME_PAID = 3;
+const MEME_GRP = {"f": ["m_icecream_drop", "m_burnt_toast", "m_pizza", "m_romanesco", "m_birthday_cake", "m_doughnuts", "m_bunny_chow", "m_boerewors", "m_koeksisters", "m_watermelon", "m_chillies", "m_red_onion", "m_popcorn", "m_cupcakes", "m_hamburger", "m_fried_eggs"], "h": ["m_book_shelves", "m_book_stack", "m_school_bus", "m_classroom", "m_alarm_clock", "m_alarm_clock2", "m_laundry", "m_socks", "m_remote", "m_kettle", "m_dishes", "m_toilet_roll", "m_toilet_roll2", "m_trolley", "m_trolley_field", "m_gnome_relax", "m_gnome_bike", "m_rubber_ducks", "m_giant_duck", "m_dino_laptop", "m_toy_dino", "m_paper_plane", "m_calculator", "m_calculator_zero", "m_whiteboard", "m_candles"], "o": ["m_traffic_jam", "m_flat_tyre", "m_rain_window", "m_broken_umbrella", "m_puddle", "m_storm", "m_snow_car", "m_robot", "m_pothole", "m_fallen_tree", "m_scarecrow", "m_snowman", "m_cactus", "m_sunflowers", "m_rocket", "m_moon", "m_volcano", "m_spiral_stairs", "m_roller_coaster", "m_swing", "m_slide", "m_sandcastle", "m_sunken_bike", "m_old_bike"], "s": ["m_rugby_balls", "m_cricket_bat", "m_trophy", "m_medal"]};   // picture groups; everything else is an animal
+const MEME_GROUPS = [['all','All'],['a','🐾 Animals'],['f','🍔 Food'],['h','🏠 Home and school'],['o','🌦️ Out and about'],['s','🏉 Sport']];
+const memeGroupOf = id => Object.keys(MEME_GRP).find(g=>MEME_GRP[g].includes(id)) || 'a';
+let memeGrp = 'all';
 let memeFresh = 0, memeKey = null;
 const rot13 = s => s.replace(/[a-z]/g, c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97));
 /* Words a class meme may not use (stored in ROT13 so the list is not on show in the code) */
@@ -7992,8 +8110,11 @@ function screenMemes(tab){
   stopTimers(); memeKeyOff(); const p=P(); if (!p) return screenProfiles(); if (!Array.isArray(p.memes)) p.memes=[]; tab=tab||'pick';
   const wall=memeWall(), mine=p.memes.filter(m=>PIC[m.pic]);
   let body;
+  const used=new Set(p.memes.map(m=>m.pic)), list=MEME_PICS.filter(id=>memeGrp==='all' || memeGroupOf(id)===memeGrp);
   if (tab==='pick') body=`<button class="btn gold w100" id="msur">🎲 Surprise me</button>
-     <div class="mpicks mt8">${MEME_PICS.map(id=>`<button class="mpick" data-mp="${id}" aria-label="${escH(PIC[id][3])}"><img src="${picLocal(id,true)}" alt="" loading="lazy" decoding="async" onerror="${picErr(id,330,'this.parentNode.remove()')}"></button>`).join('')}</div>
+     <div class="mchips mt8">${MEME_GROUPS.map(([k,t])=>`<button class="mchip ${k===memeGrp?'on':''}" data-mg="${k}">${t}</button>`).join('')}</div>
+     <p class="tiny muted mt8">${list.length} pictures${list.some(id=>used.has(id))?' · ✓ means you have made a meme with it':''}</p>
+     <div class="mpicks mt8">${list.map(id=>`<button class="mpick${used.has(id)?' used':''}" data-mp="${id}" aria-label="${escH(PIC[id][3])}"><img src="${picLocal(id,true)}" alt="" loading="lazy" decoding="async" onerror="${picErr(id,330,'this.parentNode.remove()')}">${used.has(id)?'<i>✓</i>':''}</button>`).join('')}</div>
      <p class="tiny muted center mt8">Photos from Wikimedia Commons, free to use. See Picture credits in the teacher tools.</p>`;
   else if (tab==='mine') body = mine.length ? `<div class="mgrid">${mine.map(m=>`<button class="mcard" data-mm="${m.id}">${memeHTML(m,'sm')}<small class="b">${m.ok?'📌 On the class wall':'⏳ '+escH(teacherName())+' can see it'}</small></button>`).join('')}</div>`
      : `<div class="card center muted">No memes yet. Pick a picture and write your first caption!</div>`;
@@ -8005,7 +8126,8 @@ function screenMemes(tab){
    ${body}`;
   $('#bk').onclick=()=>screenHome();
   $$('[data-mt]').forEach(b=>b.onclick=()=>screenMemes(b.dataset.mt));
-  if ($('#msur')) $('#msur').onclick=()=>screenMemeMake(rnd(MEME_PICS));
+  if ($('#msur')) $('#msur').onclick=()=>{ const fresh=list.filter(x=>!used.has(x)); screenMemeMake(rnd(fresh.length?fresh:list)); };
+  $$('[data-mg]').forEach(b=>b.onclick=()=>{ memeGrp=b.dataset.mg; screenMemes('pick'); });
   $$('[data-mp]').forEach(b=>b.onclick=()=>screenMemeMake(b.dataset.mp));
   $$('[data-mm]').forEach(b=>b.onclick=()=>screenMemeView(b.dataset.mm));
   $$('[data-mw]').forEach(b=>b.onclick=()=>screenMemeBoard(wall, +b.dataset.mw, ()=>screenMemes('wall')));
@@ -8044,7 +8166,7 @@ function screenMemeMake(pic, editId){
   const upd=()=>{ el.querySelector('.mt0').textContent=A(); el.querySelector('.mb0').textContent=B(); fitMeme(el); check(); if ($('#mchic')) $('#mchic').textContent=chOk()?'✅':'🎯'; };
   $('#mtop').oninput=upd; $('#mbot').oninput=upd;
   $('#bk').onclick=()=>old ? screenMemeView(old.id) : screenMemes('pick');
-  if ($('#mnew')) $('#mnew').onclick=()=>screenMemeMake(rnd(MEME_PICS.filter(x=>x!==pic)));
+  if ($('#mnew')) $('#mnew').onclick=()=>{ const used=new Set(p.memes.map(m=>m.pic)), pool=MEME_PICS.filter(x=>x!==pic && (memeGrp==='all' || memeGroupOf(x)===memeGrp)), fresh=pool.filter(x=>!used.has(x)); screenMemeMake(rnd(fresh.length?fresh:pool.length?pool:MEME_PICS)); };
   $('#msave').onclick=()=>{
     const top=A().trim().replace(/\s+/g,' '), bot=B().trim().replace(/\s+/g,' ');
     if (memeRude(top+' '+bot)) return toast('🚫 Please change the word that is not OK.');
@@ -8132,7 +8254,7 @@ const FEATURES = [
  {k:'quizzes', g:'auto', icon:'✏️', name:'Your quizzes',        desc:'The quizzes you write, scored automatically.'},
  {k:'league',  g:'home', icon:'🏆', name:'Class league',        desc:'Weekly points table for your classes, on the home screen.'},
  {k:'games',   g:'home', icon:'🏁', name:'Heron Race and Word Rain', desc:'The timed race and the arcade game on the home screen.'},
- {k:'memes',   g:'home', icon:'😂', name:'What Do You Meme?', desc:'Learners write funny captions for animal photos. You choose which memes the class sees.'}
+ {k:'memes',   g:'home', icon:'😂', name:'What Do You Meme?', desc:'Learners write funny captions for photos. You choose which memes the class sees.'}
 ];
 const STUDIO_KEYS=['read','deep','listen','orals','paras','qw','models','peer'];
 const featOn = k => !(DB.features && DB.features[k]===false);
