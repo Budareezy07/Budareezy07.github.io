@@ -850,6 +850,11 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .inststeps li{margin:4px 0}
 @media print{body.is-offline:after{display:none}}
 .pill.shortpill{background:#fff4d6;color:#7a4f00}.shortnote{color:#8a5a00}
+/* Workbooks and novel study books */
+.pbookcover .pxtitle{font-size:30pt;text-align:center;margin:14mm 0 4mm;line-height:1.18}.pbookcover .pxtitle small{font-size:15pt;color:#a4924c;font-family:'Lexend',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pbookcover .psub{text-align:center;font-size:11.5pt;margin-bottom:8mm}
+.pbookname{display:flex;gap:8mm;margin:4mm 0 8mm;font-size:12pt;font-weight:700;color:#1f2756}.pbookname span{display:flex;align-items:flex-end;gap:3mm;flex:2}.pbookname span:last-child{flex:1}.pbookname i{flex:1;border-bottom:1.4px solid #1d2433;height:7mm}
+.pbooktoc td,.pbooktoc th{font-size:8.8pt;padding:1.2mm 1.8mm}
 /* What Do You Meme? */
 .cta.meme{background:linear-gradient(135deg,#f59e0b,#e5484d);box-shadow:0 5px 0 #9a3412}
 .tabs.t3{grid-template-columns:repeat(3,1fr)}
@@ -8254,13 +8259,15 @@ const FEATURES = [
  {k:'quizzes', g:'auto', icon:'✏️', name:'Your quizzes',        desc:'The quizzes you write, scored automatically.'},
  {k:'league',  g:'home', icon:'🏆', name:'Class league',        desc:'Weekly points table for your classes, on the home screen.'},
  {k:'games',   g:'home', icon:'🏁', name:'Heron Race and Word Rain', desc:'The timed race and the arcade game on the home screen.'},
- {k:'memes',   g:'home', icon:'😂', name:'What Do You Meme?', desc:'Learners write funny captions for photos. You choose which memes the class sees.'}
+ {k:'memes',   g:'home', icon:'😂', name:'What Do You Meme?', desc:'Learners write funny captions for photos. You choose which memes the class sees.'},
+ {k:'novel',   g:'novel', icon:'📚', name:'Class novels', desc:'The three class novels in the weekly work: chapter quizzes, novel thinking maps and novel writing tasks. When this is off, those weeks use the reading texts and the term theme instead.', off:true}
 ];
 const STUDIO_KEYS=['read','deep','listen','orals','paras','qw','models','peer'];
-const featOn = k => !(DB.features && DB.features[k]===false);
+const featDef = k => !(FEATURES.find(x=>x.k===k)||{}).off;   // most switches start on; the class novels start off
+const featOn = k => { const f=DB.features||{}; return k in f ? f[k]!==false : featDef(k); };
 const studioOn = () => STUDIO_KEYS.some(featOn);
 const PRESETS = {
-  all:   {label:'Everything on', f:{}},
+  all:   {label:'Everything on', f:{novel:true}},
   light: {label:'Light marking', f:{read:false, deep:false, peer:false}},
   auto:  {label:'Practice only', f:{read:false, deep:false, orals:false, paras:false, qw:false, peer:false, books:false}}
 };
@@ -8270,7 +8277,7 @@ function screenSwitchboard(){
   stopTimers(); const f=Object.assign({}, DB.features||{}), n=switchLearners()||28, cloud=isCloudTeacher();
   const draw=()=>{
     const load=markLoad(f, n), hrs=m=>m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`;
-    const row=x=>`<label class="toggle"><span class="grow"><b>${x.icon} ${escH(x.name)}</b><br><small class="muted">${escH(x.desc)}</small></span><input type="checkbox" data-f="${x.k}" ${f[x.k]!==false?'checked':''}><i></i></label>`;
+    const row=x=>`<label class="toggle"><span class="grow"><b>${x.icon} ${escH(x.name)}</b><br><small class="muted">${escH(x.desc)}</small></span><input type="checkbox" data-f="${x.k}" ${(x.k in f ? f[x.k]!==false : featDef(x.k))?'checked':''}><i></i></label>`;
     app.innerHTML = backTitle('🎛️ Switchboard')+`
      <p class="small muted">${cloud?`These switches are for <b>${escH(DB.cloud.name)}</b>. Each class has its own, so you can rotate the heavier tasks between classes.`:'These switches are for this device.'} Switched-off activities disappear from learners' screens. Nothing they have done is lost.</p>
      <div class="card loadcard ${load.mins>120?'heavy':load.mins>60?'mid':''}"><small class="b up">Your marking for this class</small>
@@ -8280,11 +8287,12 @@ function screenSwitchboard(){
      <div class="card mt"><b>Marked by you</b>${FEATURES.filter(x=>x.g==='mark').map(row).join('')}</div>
      <div class="card mt"><b>Scored automatically (no marking)</b>${FEATURES.filter(x=>x.g==='auto').map(row).join('')}</div>
      <div class="card mt"><b>Home screen extras</b>${FEATURES.filter(x=>x.g==='home').map(row).join('')}</div>
+     <div class="card mt"><b>Class novels (on standby)</b>${FEATURES.filter(x=>x.g==='novel').map(row).join('')}<p class="small muted mt8">The novel study books are in the Print centre either way.</p></div>
      <p class="small muted mt8">💡 Tip: switch Read aloud and Think deeper on for one class a week, and rotate. Over four weeks every learner gets a turn, and you mark a quarter as much.</p>
      <button class="btn gold w100 mt8" id="sv">💾 Save for ${cloud?escH(DB.cloud.name):'this device'}</button>
      ${cloud?'<button class="btn ghost w100 mt8" id="svall">Copy these switches to all my classes</button>':''}`;
     $('#bk').onclick=()=>screenTeacher();
-    $$('[data-f]').forEach(c=>c.onchange=()=>{ if (c.checked) delete f[c.dataset.f]; else f[c.dataset.f]=false; draw(); });
+    $$('[data-f]').forEach(c=>c.onchange=()=>{ const k=c.dataset.f; if (c.checked===featDef(k)) delete f[k]; else f[k]=c.checked; draw(); });
     $$('[data-pre]').forEach(b=>b.onclick=()=>{ Object.keys(f).forEach(k=>delete f[k]); Object.assign(f, PRESETS[b.dataset.pre].f); draw(); });
     $('#sv').onclick=()=>{ DB.features=Object.assign({}, f); save(); toast('✅ Saved. Learners see the change next time they open the app.'); screenTeacher(); };
     if ($('#svall')) $('#svall').onclick=async()=>{ DB.features=Object.assign({}, f); save(); busy('Copying to all your classes…');
@@ -8448,7 +8456,7 @@ function screenYear(){
   stopTimers(); const p=P(), cw=curWeek();
   app.innerHTML = backTitle('📅 The Year Plan')+`<p class="muted">Three terms of ${WEEKS_PER_TERM} weeks${calYear()?`, following the Heronbridge ${calYear()} calendar`:''}. Every week has a spelling list, a reading text, the week's grammar skills, a writing task and a quiz, following the Grade 5 English planning. Week ${TEST_WEEK} of each term has the term test.</p>
    ${testsCardHTML(p)}
-   ${[1,2,3].map(t=>`<h3 class="mt">Term ${t} <small class="muted">· ${novelOf(t).icon} ${escH(novelOf(t).title)}</small></h3><p class="small muted">Theme: ${escH(TERM_THEMES[t-1])}</p><div class="list mt8">${YEAR.filter(y=>y.term===t).map(y=>{ const st=weekStatus(p,y.w), open=weekOpen(y.w);
+   ${[1,2,3].map(t=>`<h3 class="mt">Term ${t}${featOn('novel')?` <small class="muted">· ${novelOf(t).icon} ${escH(novelOf(t).title)}</small>`:''}</h3><p class="small muted">Theme: ${escH(TERM_THEMES[t-1])}</p><div class="list mt8">${YEAR.filter(y=>y.term===t).map(y=>{ const st=weekStatus(p,y.w), open=weekOpen(y.w);
      return `<button class="item yrow ${y.w===cw?'now':''} ${open?'':'locked'}" data-yw="${y.w}" ${open?'':'disabled'}><span class="em">${open?y.icon:'🔒'}</span>
        <span class="grow"><small class="muted b">Week ${y.tw}${weekDate(y.w)?' · '+weekDate(y.w):''}${y.w===cw?' · THIS WEEK':''}</small>${weekNote(y.w)?` <span class="pill shortpill">🗓️ ${weekNote(y.w)}</span>`:''}${testForWeek(y.w)?` <span class="pill testpill">📝 ${testForWeek(y.w).kind} test</span>`:''}<br><b>${escH(y.theme)}</b><br><small class="muted">${escH(SPELL_WEEKS[y.w-1].pat)} · ${y.skills.map(s=>escH(SK(s).name)).join(' · ')}</small>${y.lang?`<br><small class="muted">📋 ${escH(y.lang)}</small>`:''}</span>
        <span class="wkpct sm">${st.done}/${st.total}</span></button>`; }).join('')}</div>`).join('')}`;
@@ -9279,8 +9287,50 @@ const NOVEL_PROMPTS = [
  "Write a letter to next year's Grade 5 class with advice for a great year. Tell them which of this year's three books they will love most, and why."
 ];
 YEAR.forEach((y,i)=>{ if (NOVEL_PROMPTS[i]) y.prompt=NOVEL_PROMPTS[i]; });
+/* ----- Class novels on standby: when the novel switch is off, these weeks use theme and reading tasks instead ----- */
+const NO_NOVEL = {
+ 1:{prompt:"Introduce yourself to your new class. Tell us about your family, what you love doing, and one thing you want to get better at this year."},
+ 2:{map:{m:'bubble', t:'Describe a grey heron', c:'A grey heron', src:'read'}},
+ 3:{map:{m:'double', t:'Compare the city and the countryside', a:'The city', b:'The countryside'}},
+ 4:{map:{m:'flow', t:"An evacuee's journey, in order", n:5}},
+ 5:{map:{m:'tree', t:"Sort what an evacuee packed", c:'The suitcase', cats:['Things to wear','Things to use','Things to remember home by']}},
+ 6:{prompt:"Write a short story about an evacuee who finds a secret room in the big old house where they are staying. What is inside, and what happens next?", map:{m:'multi', t:'Why were children evacuated, and what happened next?', c:'Children are evacuated'}},
+ 7:{prompt:"Write a folktale that explains why the robin has a red breast.", map:{m:'brace', t:'The parts of a folktale', c:'A folktale', n:4}},
+ 8:{prompt:"Write a poem about a cold winter's day. Use at least one simile, one metaphor and some alliteration.", map:{m:'bubble', t:'Describe a lion', c:'A lion'}},
+ 9:{map:{m:'multi', t:'A war ends: causes and effects', c:'The war ends'}},
+ 10:{map:{m:'circle', t:'What is the water cycle?', c:'The water cycle', src:'read'}},
+ 11:{prompt:"Write a short story about a child who looks after an injured animal during a war. Show how the child feels.", map:{m:'flow', t:"This week's story, in order", n:5, src:'read'}},
+ 12:{prompt:"Write a poem about winter turning into spring. Use onomatopoeia, assonance and rhyme.", map:{m:'double', t:'Compare winter and spring', a:'Winter', b:'Spring'}},
+ 13:{prompt:"Write an acrostic poem using the word WINTER or PEACE.", map:{m:'bridge', t:'Word analogies', ex:['hot','cold','day','night'], rel:'is the opposite of'}},
+ 14:{map:{m:'bubble', t:'Describe an everyday hero', c:'An everyday hero'}},
+ 16:{map:{m:'flow', t:"An everyday hero's day, in order", n:5}},
+ 17:{prompt:"Describe your favourite place at home, using all five senses.", map:{m:'tree', t:'Sort your senses', c:'My favourite place', cats:['I see','I hear','I smell','I feel']}},
+ 18:{map:{m:'double', t:'Compare an old invention and a new one', a:'An old invention', b:'A new invention'}},
+ 19:{prompt:"Write a dialogue between two neighbours on the night one of them helps put out a fire in their street.", map:{m:'multi', t:'Someone does something brave: causes and effects', c:'A brave act'}},
+ 20:{prompt:"Create an advert for a small business in your community, such as a car wash, a bakery or a garage.", map:{m:'brace', t:'The parts of an advert', c:'An advert', n:4}},
+ 21:{prompt:"Write a folktale in which a small, ordinary animal outsmarts a bigger and more powerful one.", map:{m:'bubble', t:'Describe a trickster animal', c:'A trickster animal'}},
+ 22:{prompt:"Write instructions for making and flying a kite.", map:{m:'flow', t:'Making a kite, in order', n:5}},
+ 23:{theme:'Diary entries', prompt:"Write a diary entry about a day when you, or someone you know, did something brave. Include one thing someone said, in direct speech."},
+ 24:{map:{m:'multi', t:'A big storm: causes and effects', c:'A big storm'}},
+ 25:{prompt:"Write a weather report for the weekend of your school's sports day. Will it rain on the big day?", map:{m:'double', t:'Compare a sunny day and a rainy day', a:'A sunny day', b:'A rainy day'}},
+ 26:{prompt:"Write a review of a book you read this term. Would you recommend it to a friend? Give reasons.", map:{m:'bridge', t:'Word analogies', ex:['author','book','artist','painting'], rel:'makes a'}},
+ 28:{map:{m:'bubble', t:'Describe a rhino', c:'A rhino'}},
+ 29:{map:{m:'double', t:'Compare a wild animal and a zoo animal', a:'In the wild', b:'In a zoo'}},
+ 30:{theme:'Descriptive writing', prompt:"Describe the bush at night in a game reserve. Use your five senses.", map:{m:'flow', t:'A day at a game reserve, in order', n:5}},
+ 31:{theme:'Friendly letters', prompt:"Write a letter to a family member about your first days at a wildlife camp in a game reserve.", map:{m:'tree', t:'Sort the animals', c:'Animals', cats:['Hunted by poachers','Safe in the wild','Not sure yet']}},
+ 32:{theme:'Information reports', map:{m:'multi', t:'Rhino poaching: causes and effects', c:'Rhino poaching'}},
+ 33:{theme:'Advertisements'},
+ 35:{theme:'Book reviews', prompt:"Write a review of a book about animals or nature. Who would you recommend it to, and why?", map:{m:'multi', t:'Plastic in the sea: causes and effects', c:'Plastic in the sea'}},
+ 37:{map:{m:'flow', t:'How to give a persuasive speech, in order', n:5}},
+ 38:{map:{m:'double', t:'Compare a game ranger and a zookeeper', a:'A game ranger', b:'A zookeeper'}},
+ 39:{prompt:"Write a letter to next year's Grade 5 class with advice for a great year. Tell them about the best things you learnt and did."}
+};
+YEAR.forEach(y=>{ const np=y.prompt, th=y.theme, o=NO_NOVEL[y.w]||{};
+  Object.defineProperty(y, 'prompt', {configurable:true, enumerable:true, get(){ return !featOn('novel') && o.prompt ? o.prompt : np; }});
+  Object.defineProperty(y, 'theme',  {configurable:true, enumerable:true, get(){ return !featOn('novel') && o.theme ? o.theme : th; }}); });
+
 const novelOf = term => NOVELS.find(n=>n.term===term);
-const novelWeek = w => { const y=YEAR[w-1], n=y&&novelOf(y.term); return n && n.wk[y.tw-1] ? {n, k:n.wk[y.tw-1], y} : null; };
+const novelWeek = w => { if (!featOn('novel')) return null; const y=YEAR[w-1], n=y&&novelOf(y.term); return n && n.wk[y.tw-1] ? {n, k:n.wk[y.tw-1], y} : null; };
 const fsKeysQ = (q, a, keys) => sentQ(null, [q, a, null, ''], {keys, skill:'r-comp', lv:2});
 function startNovelQuiz(w, back){
   stopTimers(); const nw=novelWeek(w); if (!nw || !nw.k) return screenHome();
@@ -9405,7 +9455,7 @@ const NOVEL_MAPS = [
   {m:'bubble', t:'Describe the bush at night', c:'The bush at night'},{m:'multi', t:'The boy saves Vusi', c:'The boy saves Vusi'},{m:'circle', t:'What does trust mean?', c:'Trust'},
   {m:'flow', t:'How Billy and Surina find the horn, in order', n:5},{m:'double', t:'Compare Karel and Schalk', a:'Karel', b:'Schalk'},{m:'bridge', t:'Animals and what poachers want', ex:['rhino','horn','elephant','tusks'], rel:'is hunted for its'}]
 ];
-const novelMap = w => { const y=YEAR[w-1], s=y&&NOVEL_MAPS[y.term-1]; return s ? s[y.tw-1] : null; };
+const novelMap = w => { const y=YEAR[w-1], s=y&&NOVEL_MAPS[y.term-1], m=s?s[y.tw-1]:null; return !featOn('novel') && m && m.alt ? m.alt : m; };
 /* ----- Pace the class novels to the HeronBridge reading plan -----
    Term 1: The Lion, the Witch and the Wardrobe all term. Term 2: Danny from week 4 (whole book in week 12).
    Term 3: The Boy and the Poacher's Moon in weeks 4 to 9. Weeks without the novel get a thinking map on the weekly reading. */
@@ -9424,6 +9474,8 @@ NOVELS.forEach((n,ti)=>{ const P=NOVEL_PACE[ti]; if (!P) return; const old=n.wk,
   if (P.whole) wk[P.from-1+P.groups.length]=old[12];
   n.wk=wk; n.theme=TERM_THEMES[ti]; });
 NOVELS[0].theme=TERM_THEMES[0];
+/* replacement maps ride on the novel map they replace, so they follow it when the novel weeks are re-paced here */
+Object.entries(NO_NOVEL).forEach(([w,o])=>{ if (!o.map) return; const y=YEAR[w-1], m=NOVEL_MAPS[y.term-1][y.tw-1]; if (m) m.alt=o.map; });
 (()=>{ const t2=NOVEL_MAPS[1].slice(), t3=NOVEL_MAPS[2].slice(), R=o=>Object.assign(o,{src:'read'});
   NOVEL_MAPS[1]=[R({m:'flow', t:'How Naledi made the chakalaka, in order', n:4}), R({m:'bubble', t:'Describe Nelson Mandela', c:'Nelson Mandela'}), R({m:'circle', t:'What makes someone an everyday hero?', c:'An everyday hero'}),
     t2[0], t2[3], t2[5], t2[6], t2[8], t2[9], t2[10], t2[11], t2[12], R({m:'multi', t:'The Reading Rocket challenge', c:'Learners read 10 000 books'})];
@@ -9469,10 +9521,11 @@ const mapDone = (p, w) => !!(p.maps && p.maps['w'+w] && p.maps['w'+w].done);
 
 /* ----- Question maker: learners write their own comprehension questions, one at each level ----- */
 const QM_STARTS = {
- find: {re:/^(who|what|where|when|which|how many|how much|name|list)\b/i, tip:'Find it questions often start with Who, What, Where, When or Which. The answer is right there in the text.', ex:'Where did Lucy find the lamp-post?'},
- infer:{re:/^(why|how|what does|what do|what did .* (show|suggest|tell)|what might|what would|how do you know|how can you tell)\b/i, tip:'Work it out questions often start with Why or How do you know. The answer needs clues from the text.', ex:'Why do you think Edmund lied to the others?'},
- judge:{re:/^(do you|should|was it|is it|would you|which is (better|worse)|if you were|did .* (deserve|right))/i, tip:'Judge it questions ask for an opinion with a reason: Do you think…? Should…? Was it right…?', ex:'Was it right for the Professor to believe Lucy?'}
+ find: {re:/^(who|what|where|when|which|how many|how much|name|list)\b/i, tip:'Find it questions often start with Who, What, Where, When or Which. The answer is right there in the text.', ex:'Where did Lucy find the lamp-post?', ex2:'Where does the story take place?'},
+ infer:{re:/^(why|how|what does|what do|what did .* (show|suggest|tell)|what might|what would|how do you know|how can you tell)\b/i, tip:'Work it out questions often start with Why or How do you know. The answer needs clues from the text.', ex:'Why do you think Edmund lied to the others?', ex2:'Why do you think the main character felt nervous?'},
+ judge:{re:/^(do you|should|was it|is it|would you|which is (better|worse)|if you were|did .* (deserve|right))/i, tip:'Judge it questions ask for an opinion with a reason: Do you think…? Should…? Was it right…?', ex:'Was it right for the Professor to believe Lucy?', ex2:'Was it right for the main character to do that? Why?'}
 };
+const qmEx = k => featOn('novel') ? QM_STARTS[k].ex : QM_STARTS[k].ex2;
 function qmCheck(lv, q, a){
   const t=String(q||'').trim(), ans=String(a||'').trim(), msgs=[];
   if (!/^[A-Z]/.test(t)) msgs.push('Start your question with a capital letter.');
@@ -9490,7 +9543,7 @@ function screenQuestionMaker(w, src, back){
    <p class="muted small">Be the teacher! Write three questions about <b>${escH(what)}</b>, one at each thinking level, and give the answer to each.</p>
    <details class="dgmore" id="qmbloom"><summary>📐 What do the levels mean?</summary>${bloomFig()}</details>
    ${vals.map((x,i)=>{ const L=TL(x.lv), S=QM_STARTS[x.lv]; return `<div class="card mt qmcard" style="--c:${L.c}"><div class="row"><span class="tlchip" style="--c:${L.c}">${L.ic} ${L.n}</span><small class="muted grow right">${L.bloom}</small></div>
-     <p class="small muted mt4">${escH(S.tip)}<br><i>Example: ${escH(S.ex)}</i></p>
+     <p class="small muted mt4">${escH(S.tip)}<br><i>Example: ${escH(qmEx(x.lv))}</i></p>
      <label class="lbl">My question</label><input class="name qmq" data-i="${i}" value="${escH(x.q)}" placeholder="Type your question…" autocomplete="off">
      <label class="lbl">The answer</label><input class="name qma" data-i="${i}" value="${escH(x.a)}" placeholder="Type the answer…" autocomplete="off">
      <div class="qmfb" id="qmfb${i}"></div></div>`; }).join('')}
@@ -9625,7 +9678,7 @@ const WRITE_DIAG = {
    {y:130, lines:2, note:'Details: what, where, when and price', ny:132},{y:158, x:20, w:88, box:true, h:24, boxText:'Only R50!', fill:DG.goldL, stroke:DG.gold, btc:'#8a5a00', note:'Persuasive words', ny:168, mh:12},
    {y:192, box:true, h:26, boxText:'Book now!', fill:DG.navy, stroke:DG.navy, btc:'#fff', note:'Call to action: tell the reader what to do', ny:200, mh:13},{y:228, text:'www.splashzone.co.za', s:10, a:'middle', bold:false, tc:DG.grey, note:'Contact details', ny:232}], 'Advert layout', 252), 'Adverts persuade. Keep it short, bold and easy to read from far away.'),
  review:()=>dgFig('The shape of a review', dgPage([
-   {y:20, text:'Danny, the Champion…', s:12.5, note:'Title and author', ny:22, nc:DG.purple},{y:40, lines:3, note:'What it is about, with no spoilers!', ny:44},
+   {y:20, text:featOn('novel')?'Danny, the Champion…':'The Book Title…', s:12.5, note:'Title and author', ny:22, nc:DG.purple},{y:40, lines:3, note:'What it is about, with no spoilers!', ny:44},
    {y:84, text:'👍 What I liked', s:12, tc:DG.green},{y:96, lines:2},{y:124, text:'👎 What could be better', s:12, tc:DG.red, note:'Your opinion, with reasons', ny:118, nc:DG.pink},{y:136, lines:2},
    {y:166, text:'★★★★☆', s:18, tc:DG.gold, note:'A star rating', ny:162, nc:'#8a5a00'},{y:186, lines:2, c:DG.gold, note:'Who would enjoy it?', ny:190}], 'Review layout', 214), 'A review is your opinion. Back it up with examples from the book or film.'),
  poem:()=>dgFig('The parts of a poem', dgPoem()),
@@ -9905,11 +9958,11 @@ function pMapSVG(s){
     return svg(250,b); }
   return '';
 }
-function pMapSheet(w){ const s=novelMap(w); if (!s) return null; const M=MAPS[s.m], src=s.src==='read'?`About this week's reading: ${pE(PS(YEAR[w-1].passage).title)}`:(novelWeek(w)?`About the class novel: ${pE(novelWeek(w).n.title)}, ${pE(novelWeek(w).k.ch)}`:'About the class novel');
+function pMapSheet(w){ const s=novelMap(w); if (!s) return null; const M=MAPS[s.m], src=s.src==='read'?`About this week's reading: ${pE(PS(YEAR[w-1].passage).title)}`:(novelWeek(w)?`About the class novel: ${pE(novelWeek(w).n.title)}, ${pE(novelWeek(w).k.ch)}`:featOn('novel')?'About the class novel':`Term ${YEAR[w-1].term} theme: ${pE(TERM_THEMES[YEAR[w-1].term-1])}`);
   return pSheet({kind:'Thinking Map', info:pWk(w), sec:'map', learner:true, title:`${M.n}: ${pE(s.t)}`, sub:`${pE(M.does)} · ${src}`, body:`<p class="pinst">${pE(M.how)}</p>${pMapSVG(s)}`}); }
 function pQMakerHTML(w){ const nw=novelWeek(w), src=nw?`${pE(nw.n.title)}, ${pE(nw.k.ch)}`:pE(PS(YEAR[w-1].passage).title);
   const lv=[['Find it','find','The answer is right there in the text.'],['Work it out','infer','Use clues from the text to work out the answer.'],['Judge it','judge','Give your opinion, with a reason.']];
-  return `<div class="pkeep">`+pSec('Make your own questions', `About: ${src}`)+`<p class="pinst">Write one question at each level, and its answer.</p>`+lv.map(([n,k,d])=>`<div class="pqm"><div class="pqmh"><b>${n}</b><span>${d} Try: <i>${pE(QM_STARTS[k].ex)}</i></span></div><div class="pqmr"><span>My question</span>${pLines(1)}</div><div class="pqmr"><span>My answer</span>${pLines(1)}</div></div>`).join('')+'</div>'; }
+  return `<div class="pkeep">`+pSec('Make your own questions', `About: ${src}`)+`<p class="pinst">Write one question at each level, and its answer.</p>`+lv.map(([n,k,d])=>`<div class="pqm"><div class="pqmh"><b>${n}</b><span>${d} Try: <i>${pE(qmEx(k))}</i></span></div><div class="pqmr"><span>My question</span>${pLines(1)}</div><div class="pqmr"><span>My answer</span>${pLines(1)}</div></div>`).join('')+'</div>'; }
 const pQMakerSheet = w => pSheet({kind:'Question maker', info:pWk(w), learner:true, title:'Make your own questions', body:pQMakerHTML(w)});
 function pWritingSheets(id, w, sec='write'){
   const t=WT(id), prompt=(w&&YEAR[w-1].prompt)||t.prompt, info=w?pWk(w):t.type; let checks=[];
@@ -9971,15 +10024,38 @@ function pListenDoc(id){ const x=LISTEN.find(l=>l.id===id);
     pSheet({kind:'Listening', info:`Term ${x.term} · ${x.kind}`, learner:true, marks:qs.length, title:`Listening: ${pE(x.title)}`, sub:'Your teacher will read the text twice. You will not see the words. Make notes while you listen.', body:pSec('My notes')+pLines(6)+pSec('Questions')+r.h}),
     pSheet({kind:'Teacher script', info:`Term ${x.term} · ${x.kind}`, key:true, title:`Listening script: ${pE(x.title)}`, sub:'Read the text aloud twice, at a steady pace. Pause between readings.', body:`<div class="ppsg"><p>${pE(x.text)}</p></div>`+pKeyBlock('Answers', r.k)})]};
 }
-/* ----- Class novel booklets ----- */
-function pNovelDoc(ti){ const n=NOVELS[ti], keys=[]; let num=1;
-  const weeks=n.wk.map((k,i)=>k?{k, w:ti*WEEKS_PER_TERM+i+1}:null).filter(Boolean);
-  const plan=`<table class="ptab"><tr><th>Week</th><th>Dates</th><th>Read</th><th class="n">✓</th></tr>${weeks.map(({k,w})=>`<tr><td>Week ${YEAR[w-1].tw}</td><td>${pRange(w)||'&nbsp;'}</td><td>${pE(k.ch)}</td><td></td></tr>`).join('')}</table>`;
-  const body=weeks.map(({k,w})=>{ const qs=[...k.q.map(([q,a,o,e])=>mc(q,a,o,e)), fsKeysQ(k.fs[0],k.fs[1],k.fs[2])], r=pQs(qs, num); num+=qs.length; keys.push(pKeyBlock(`Week ${YEAR[w-1].tw}: ${pE(k.ch)}`, r.k)); return `<div class="pblock">${pSec(`Week ${YEAR[w-1].tw}: ${pE(k.ch)}`, pRange(w))}${r.h}</div>`; }).join('');
-  return {title:n.title, regen:()=>pNovelDoc(ti), sheets:[
-    pSheet({kind:'Class novel', info:`Term ${n.term} · ${pE(n.theme)}`, learner:true, title:pE(n.title), sub:`by ${pE(n.by)} · Term ${n.term} theme: ${pE(n.theme)}`, body:pSec('My reading plan')+plan}),
-    pSheet({kind:'Class novel', info:`Term ${n.term}`, title:`${pE(n.title)}: chapter questions`, body}),
-    pSheet({kind:'Memo', info:`Term ${n.term}`, key:true, title:`Answer key: ${pE(n.title)}`, body:keys.join('')})]};
+/* ----- Term workbooks: every week of a term in one booklet, with the memo pages for the teacher ----- */
+function pTermDoc(t){
+  const ws=YEAR.filter(y=>y.term===t), docs=ws.map(y=>pWeekDoc(y.w)), NV=featOn('novel'), n=NOVELS[t-1];
+  const rows=ws.map(y=>{ const ps=PS(y.passage), sw=SPELL_WEEKS[y.w-1], ts=TESTS.find(x=>x.week===y.w);
+    return `<tr><td class="n"><b>${y.tw}</b></td><td><small>${pRange(y.w)}</small></td><td><b>${pE(y.theme)}</b>${ts?' <span class="ptag">Test</span>':''}</td><td>${pE(ps.title)}</td><td>${pE(WT(y.write).title)}</td><td><small>${pE(sw.pat)}</small></td></tr>`; }).join('');
+  const cover=pSheet({kind:`Term ${t} workbook`, info:pTermDates(t), sec:'cover', cls:'pbookcover', title:`Grade 5 English<br>Term ${t} Workbook`, sub:`Theme: ${pE(TERM_THEMES[t-1])}${NV&&n?` · Class novel: <i>${pE(n.title)}</i>`:''}`,
+    body:`<div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>
+      ${pSec('What is in this workbook')}<table class="ptab pbooktoc"><tr><th class="n">Wk</th><th>Dates</th><th>Theme</th><th>Reading</th><th>Writing</th><th>Spelling</th></tr>${rows}</table>
+      <p class="pinst">Each week has spelling, a reading text with questions, language practice, a thinking map, a writing task, a weekly quiz and a spelling test. Keep your workbook neat, and bring it to every English lesson.</p>`});
+  const secs=[['cover','Cover and contents'], ...WEEK_SECS.filter(([k])=>docs.some(d=>(d.secs||[]).some(s=>s[0]===k)))];
+  return {title:`Term ${t} workbook`, sheets:[cover, ...docs.flatMap(d=>d.sheets)], secs, regen:()=>pTermDoc(t)};
+}
+/* ----- Class novel study books: stand-alone, so they can be used in any term ----- */
+const NOVEL_RX = /Narnia|Lucy|Edmund|Aslan|Witch|Tumnus|Pevensie|wardrobe|Danny|Hazell|Lancaster|Clipstone|Spencer|Sleeping Beauty|Horse-hair|Sticky Hat|pheasant|Billy|Vusi|Jabu|Surina|Thandi|Karel|Piet|Schalk|Bokkie|Moamba|Lebadi|Hornblower|the boy\b|kings and queens|Father Christmas|Deeper Magic|Stone Table|the battle|the plan|game drive|the characters|three books/i;
+function pNovelDoc(ti){ const n=NOVELS[ti], keys=[], T=n.term-1; let num=1;
+  const parts=n.wk.map((k,i)=>k?{k, i, w:T*WEEKS_PER_TERM+i+1}:null).filter(Boolean);
+  const plan=`<table class="ptab pnplan"><tr><th class="n">Part</th><th>Read</th><th>Date started</th><th>Date finished</th><th class="n">✓</th></tr>${parts.map((x,j)=>`<tr><td class="n">${j+1}</td><td>${pE(x.k.ch)}</td><td></td><td></td><td></td></tr>`).join('')}</table>`;
+  const words=`<table class="ptab"><tr><th>Word</th><th>What it means</th></tr>${(n.words||[]).map(([wd,m])=>`<tr><td><b>${pE(wd)}</b></td><td>${pE(m)}</td></tr>`).join('')}</table>`;
+  const info=`Novel study · ${pE(n.title)}`, sheets=[];
+  sheets.push(pSheet({kind:'Novel study', info:`by ${pE(n.by)}`, cls:'pbookcover', title:`${pE(n.title)}<br><small>Novel study</small>`, sub:`by ${pE(n.by)} · Grade 5 English · Theme: ${pE(n.theme)}`,
+    body:`<div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>${n.why?`<div class="pxprompt"><b>About the book</b>${pE(n.why)}</div>`:''}${pSec('My reading plan')}${plan}${pSec('Words to know')}${words}`}));
+  parts.forEach((x,j)=>{ const k=x.k, qs=[...k.q.map(([q,a,o,e])=>mc(q,a,o,e)), fsKeysQ(k.fs[0],k.fs[1],k.fs[2])], r=pQs(qs, num); num+=qs.length;
+    keys.push(pKeyBlock(`Part ${j+1}: ${pE(k.ch)}`, r.k));
+    const m=(NOVEL_MAPS[T]||[])[x.i], M=m&&MAPS[m.m];
+    sheets.push(pSheet({kind:'Novel study', info, learner:false, title:`Part ${j+1}: ${pE(k.ch)}`, sub:'Read the chapters, then answer the questions.', body:r.h}));
+    if (M && m.src!=='read') sheets.push(pSheet({kind:'Thinking Map', info, title:`${M.n}: ${pE(m.t)}`, sub:`${pE(M.does)} · After ${pE(k.ch)}`, body:`<p class="pinst">${pE(M.how)}</p>${pMapSVG(m)}`}));
+  });
+  const tasks=NOVEL_PROMPTS.slice(T*WEEKS_PER_TERM, (T+1)*WEEKS_PER_TERM).filter(p=>NOVEL_RX.test(p) && !/three books/i.test(p));
+  tasks.forEach((p,j)=>sheets.push(pSheet({kind:'Novel study', info, title:`Writing about the book ${j+1}`, body:`<div class="pxprompt"><b>Your task</b>${pE(p)}</div>${pSec('Plan it')}${pLines(4)}${pSec('Write it')}${pLines(16, true)}`})));
+  sheets.push(pSheet({kind:'Novel study', info, title:'My review of the book', body:`<table class="ptab pplan"><tr><th>My rating</th><td>☆ ☆ ☆ ☆ ☆</td></tr><tr><th>My favourite character, and why</th><td></td></tr><tr><th>The best part</th><td></td></tr><tr><th>A part I did not like</th><td></td></tr><tr><th>Who should read it?</th><td></td></tr></table>${pSec('A new ending')}<p class="pinst">Write a different ending for the book.</p>${pLines(12, true)}`}));
+  sheets.push(pSheet({kind:'Memo', info, key:true, title:`Answer key: ${pE(n.title)}`, sub:`${num-1} questions`, body:keys.join('')+pKeyBlock('Writing about the book: marking rubric', pRubric())}));
+  return {title:`${n.title}: novel study`, regen:()=>pNovelDoc(ti), sheets};
 }
 /* ----- Skill lessons and practice ----- */
 function pSkillDoc(sid){ const k=SK(sid), r=pQs(pSkillQs(sid, 4));
@@ -10031,7 +10107,7 @@ function pYearPlanner(){
   const glance=`<table class="ptab pyear"><tr><th></th>${terms.map(t=>`<th>Term ${t}</th>`).join('')}</tr>
     ${row('Dates', t=>`${pTermDates(t)}<br><small>13 teaching weeks${t===2?' · half-term break in the week of 28 June':''}</small>`)}
     ${row('Theme', t=>`<b>${pE(TERM_THEMES[t-1])}</b>`)}
-    ${row('Class novel', t=>{ const n=NOVELS[t-1]; return `<i>${pE(n.title)}</i>, ${pE(n.by)}<br><small>${pNovelWeeks(t-1)}</small>`; })}
+    ${featOn('novel')?row('Class novel', t=>{ const n=NOVELS[t-1]; return `<i>${pE(n.title)}</i>, ${pE(n.by)}<br><small>${pNovelWeeks(t-1)}</small>`; }):''}
     ${row('Formal assessment', t=>[t===1?'Starting Point Check (week 1)':'', `${TESTS[t-1].title} (week 8${pRange(TESTS[t-1].week)?', '+pRange(TESTS[t-1].week):''})`, t===3?`End of Year Check (week ${YEAR[CHECKS[1].week-1].tw})`:''].filter(Boolean).join('<br>'))}
     ${row('Text types', t=>uq(TW(t).map(y=>y.theme)).map(pE).join(' · '))}
     ${row('Writing tasks', t=>uq(TW(t).map(y=>WT(y.write).title)).map(pE).join(' · '))}
@@ -10046,16 +10122,16 @@ function pYearPlanner(){
 function pTermPlanner(t){
   const ws=YEAR.filter(y=>y.term===t), n=NOVELS[t-1];
   const rows=ws.map(y=>{ const w=y.w, ps=PS(y.passage), nw=novelWeek(w), sw=SPELL_WEEKS[w-1], li=pListenWeek(w), o=pOralWeek(w);
-    return `<tr><td class="n"><b>${y.tw}</b><br><small>${pRange(w)}</small></td><td><b>${pE(y.theme)}</b><br><small>${pE(ps.title)}</small></td><td>${nw?pE(nw.k.ch):'<small>No novel this week</small>'}</td>
+    return `<tr><td class="n"><b>${y.tw}</b><br><small>${pRange(w)}</small></td><td><b>${pE(y.theme)}</b><br><small>${pE(ps.title)}</small></td><td>${nw?pE(nw.k.ch):(s=>!featOn('novel')&&s?`<small>${MAPS[s.m].n}: ${pE(s.t)}</small>`:'<small>No novel this week</small>')(novelMap(w))}</td>
       <td>${y.skills.map(s=>pSN(s)).join('<br>')}${y.lang?`<br><small class="pnote">${pE(y.lang)}</small>`:''}</td><td>${pE(sw.pat)}</td><td>${pE(WT(y.write).title)}</td>
       <td><small>${li?'Listening: '+pE(li.title):''}${li&&o?'<br>':''}${o?'Oral: '+pE(o.title):''}</small></td><td><small>${pAssess(w).join('<br>')}</small></td></tr>`; }).join('');
-  return {title:`Term ${t} planner`, sheets:[pSheet({kind:'Term planner', info:`Term ${t} · ${pTermDates(t)}`, land:true, title:`Term ${t} Planner`, sub:`Theme: <b>${pE(TERM_THEMES[t-1])}</b> · Class novel: <i>${pE(n.title)}</i> (${pNovelWeeks(t-1).toLowerCase()}) · ${pE(TESTS[t-1].title)} in week 8`,
-    body:`<table class="ptab pterm"><tr><th class="n">Week</th><th>Text type and reading</th><th>Class novel</th><th>Language</th><th>Spelling</th><th>Writing</th><th>Listening and speaking</th><th>Assessment</th></tr>${rows}</table>`})]};
+  return {title:`Term ${t} planner`, sheets:[pSheet({kind:'Term planner', info:`Term ${t} · ${pTermDates(t)}`, land:true, title:`Term ${t} Planner`, sub:`Theme: <b>${pE(TERM_THEMES[t-1])}</b>${featOn('novel')?` · Class novel: <i>${pE(n.title)}</i> (${pNovelWeeks(t-1).toLowerCase()})`:''} · ${pE(TESTS[t-1].title)} in week 8`,
+    body:`<table class="ptab pterm"><tr><th class="n">Week</th><th>Text type and reading</th><th>${featOn('novel')?'Class novel':'Thinking map'}</th><th>Language</th><th>Spelling</th><th>Writing</th><th>Listening and speaking</th><th>Assessment</th></tr>${rows}</table>`})]};
 }
 function pWeekPlanSheet(w){
   const y=YEAR[w-1], ps=PS(y.passage), nw=novelWeek(w), sw=SPELL_WEEKS[w-1], t=WT(y.write), s=novelMap(w), li=pListenWeek(w), o=pOralWeek(w), lang=y.skills.filter(k=>!/^r-/.test(k)), read=y.skills.filter(k=>/^r-/.test(k));
   const outs=[...y.skills.map(k=>SK(k).out), `I can write ${/^[aeiou]/i.test(t.type)?'an':'a'} ${t.type.toLowerCase()}, using the right structure and features.`, `I can read and answer questions about ${/^[aeiou]/i.test(ps.type)?'an':'a'} ${ps.type}.`];
-  const caps=[['Listening and speaking', [li?`Listening comprehension: <b>${pE(li.title)}</b> (${pE(li.kind.toLowerCase())}). Text read twice, then 6 questions.`:'Class discussion of the reading text and the novel.', o?`Oral: <b>${pE(o.title)}</b>. ${pE(o.brief)}`:''].filter(Boolean)],
+  const caps=[['Listening and speaking', [li?`Listening comprehension: <b>${pE(li.title)}</b> (${pE(li.kind.toLowerCase())}). Text read twice, then 6 questions.`:(featOn('novel')?'Class discussion of the reading text and the novel.':'Class discussion of the reading text.'), o?`Oral: <b>${pE(o.title)}</b>. ${pE(o.brief)}`:''].filter(Boolean)],
     ['Reading and viewing', [`Text: <b>${pE(ps.title)}</b> (${pE(ps.type)}). Comprehension: 8 questions, a full-sentence answer and a Judge it question.`, nw?`Class novel: <i>${pE(nw.n.title)}</i>, ${pE(nw.k.ch)}. Novel quiz.`:'', s?`Thinking map: ${MAPS[s.m].n}, “${pE(s.t)}”.`:'', read.length?`Reading skills: ${read.map(k=>pSN(k)).join(', ')}.`:''].filter(Boolean)],
     ['Writing and presenting', [`<b>${pE(t.title)}</b>: ${pE(y.prompt||t.prompt)}`, 'Process: plan, draft, check against the checklist, edit and publish.']],
     ['Language structures and conventions', [`${lang.map(k=>`<b>${pSN(k)}</b>`).join(', ')||'Revision'}.${y.lang?` <small class="pnote">(${pE(y.lang)})</small>`:''}`, `Spelling: <b>${pE(sw.pat)}</b>. ${spellAll(sw).map(x=>pE(x[0])).join(', ')}.`]]];
@@ -10066,7 +10142,7 @@ function pWeekPlanSheet(w){
     ['Writing', `Plan and draft: ${pE(t.title)}. Spelling test and weekly quiz.`]];
   const app=['Spelling list and test','Reading text and questions',...y.skills.map(k=>pNoEmoji(SK(k).name)),nw?'Class novel quiz':null,s?'Thinking map':null,'Writing task','Weekly quiz'].filter(Boolean);
   return pSheet({kind:'Week plan', info:pWk(w), sec:'w'+w, cls:'pcompact', title:`Week ${y.tw}: ${pE(y.theme)}`, sub:`Term ${y.term} · ${pRange(w)||'dates to be confirmed'} · Theme: ${pE(TERM_THEMES[y.term-1])}`,
-    body:`<table class="ptab pwinfo"><tr><th>Reading text</th><td>${pE(ps.title)}</td><th>Writing</th><td>${pE(t.title)}</td></tr><tr><th>Class novel</th><td>${nw?`${pE(nw.k.ch)}`:'No novel this week'}</td><th>Assessment</th><td>${pAssess(w).join(', ')}</td></tr><tr><th>Resources</th><td colspan="3"><small>Heron Word Quest: ${app.map(pE).join(' · ')}. Worksheets for this week are in the Print centre.</small></td></tr></table>
+    body:`<table class="ptab pwinfo"><tr><th>Reading text</th><td>${pE(ps.title)}</td><th>Writing</th><td>${pE(t.title)}</td></tr><tr><th>${featOn('novel')?'Class novel':'Thinking map'}</th><td>${nw?`${pE(nw.k.ch)}`:featOn('novel')?'No novel this week':(s?`${MAPS[s.m].n}: ${pE(s.t)}`:'None this week')}</td><th>Assessment</th><td>${pAssess(w).join(', ')}</td></tr><tr><th>Resources</th><td colspan="3"><small>Heron Word Quest: ${app.map(pE).join(' · ')}. Worksheets for this week are in the Print centre.</small></td></tr></table>
       ${pSec('Learning outcomes')}<ul class="pouts">${outs.map(x=>`<li>${pE(x)}</li>`).join('')}</ul>
       ${pSec('CAPS skills')}<table class="ptab pcaps">${caps.map(([h,xs])=>`<tr><th>${h}</th><td>${xs.map(x=>`<p>${x}</p>`).join('')}</td></tr>`).join('')}</table>
       ${pSec('Suggested lesson sequence')}<table class="ptab pdays">${day.map(([h,x],i)=>`<tr><th class="n">Day ${i+1}</th><td><b>${h}</b> · ${x}</td></tr>`).join('')}</table>
@@ -10124,7 +10200,8 @@ function screenPrintCentre(back){
      <select class="name" id="pcw">${YEAR.map(y=>opt(y.w, `T${y.term} W${y.tw} · ${y.theme}`, y.w===w)).join('')}</select>
      <div class="pbtns mt8"><button class="btn gold" id="pcweek">Open the week's worksheets</button><button class="btn ghost" id="pcwp">Week plan</button></div></div>
    <div class="card mt"><b>📝 Tests and checks</b><p class="small muted">Question paper and memorandum, 30 marks each.</p><div class="pbtns">${[CHECKS[0], ...TESTS, CHECKS[1]].map(t=>`<button class="btn ghost" data-pt="${t.id}">${pE(t.title)}</button>`).join('')}</div></div>
-   <div class="card mt"><b>📚 Class novels</b><p class="small muted">Reading plan, every week's chapter questions and an answer key.</p><div class="pbtns">${NOVELS.map((n,i)=>`<button class="btn ghost" data-pn="${i}">${n.icon} ${pE(n.title)}</button>`).join('')}</div></div>
+   <div class="card mt"><b>📘 Term workbooks</b><p class="small muted">Every week of the term in one booklet: spelling, reading, language, thinking maps, writing, quizzes and spelling tests. “Print for learners” leaves out the answers; “Print the memo” prints only the answers.</p><div class="pbtns">${[1,2,3].map(t=>`<button class="btn gold" data-ptb="${t}">📘 Term ${t}</button>`).join('')}</div></div>
+   <div class="card mt"><b>📚 Class novel study books</b><p class="small muted">${featOn('novel')?'':'On standby: the novels are switched off in the Switchboard, but you can still print these. '}Reading plan, words to know, questions for every part, thinking maps, writing tasks, a review and an answer key.</p><div class="pbtns">${NOVELS.map((n,i)=>`<button class="btn ghost" data-pn="${i}">${n.icon} ${pE(n.title)}</button>`).join('')}</div></div>
    <div class="card mt"><b>👂 Listening</b><p class="small muted">Learner answer sheet, plus your script and memo.</p><select class="name" id="pcl">${[1,2,3].map(t=>`<optgroup label="Term ${t}">${LISTEN.filter(x=>x.term===t).map(x=>opt(x.id, `${x.title} (${x.kind})`)).join('')}</optgroup>`).join('')}</select><button class="btn ghost w100 mt8" id="pclgo">Open</button></div>
    <div class="card mt"><b>🎤 Orals</b><p class="small muted">Task cards and a marking sheet with your class list.</p><div class="pbtns">${[1,2,3].map(t=>`<button class="btn ghost" data-po="${t}">Term ${t}</button>`).join('')}</div></div>
    <div class="card mt"><b>🧩 Language lessons</b><p class="small muted">Any skill: the lesson, 12 practice questions and answers.</p><select class="name" id="pcs">${WORLDS.map(wd=>`<optgroup label="${pE(wd.name)}">${wd.skills.map(k=>opt(k.id, k.name)).join('')}</optgroup>`).join('')}</select>
@@ -10139,6 +10216,7 @@ function screenPrintCentre(back){
   $('#pcweek').onclick=()=>openDoc(pWeekDoc(+$('#pcw').value)); $('#pcwp').onclick=()=>{ const w=+$('#pcw').value; openDoc({title:`Week ${YEAR[w-1].tw} plan`, sheets:[pWeekPlanSheet(w)]}); };
   $$('[data-pt]').forEach(b=>b.onclick=()=>openDoc(pTestDoc(TBY(b.dataset.pt))));
   $$('[data-pn]').forEach(b=>b.onclick=()=>openDoc(pNovelDoc(+b.dataset.pn)));
+  $$('[data-ptb]').forEach(b=>b.onclick=()=>{ busy('Making the workbook…'); setTimeout(()=>{ try { openDoc(pTermDoc(+b.dataset.ptb)); } finally { busy(); } }, 60); });
   $('#pclgo').onclick=()=>openDoc(pListenDoc($('#pcl').value));
   $$('[data-po]').forEach(b=>b.onclick=()=>openDoc(pOralDoc(+b.dataset.po)));
   $('#pcsgo').onclick=()=>openDoc(pSkillDoc($('#pcs').value)); $('#pchb').onclick=()=>openDoc(pHandbookDoc());
