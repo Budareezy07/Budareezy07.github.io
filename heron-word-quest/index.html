@@ -855,6 +855,65 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .pbookcover .psub{text-align:center;font-size:11.5pt;margin-bottom:8mm}
 .pbookname{display:flex;gap:8mm;margin:4mm 0 8mm;font-size:12pt;font-weight:700;color:#1f2756}.pbookname span{display:flex;align-items:flex-end;gap:3mm;flex:2}.pbookname span:last-child{flex:1}.pbookname i{flex:1;border-bottom:1.4px solid #1d2433;height:7mm}
 .pbooktoc td,.pbooktoc th{font-size:8.8pt;padding:1.2mm 1.8mm}
+/* Learner books and teacher's guides */
+.bbook{font-size:10.2pt}.bbook *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bic{width:1.3em;height:1.3em;vertical-align:-.3em;object-fit:contain;display:inline-block}
+.bsh{display:flex;align-items:center;gap:2.4mm;margin:5mm 0 2.4mm;padding:1.5mm 3.2mm;border-radius:3mm;background:var(--t);border-left:5px solid var(--c);break-after:avoid;break-inside:avoid}
+.bsh b{flex:1;color:var(--c);font-size:11.6pt;font-weight:800;font-family:'Baloo 2','Lexend',sans-serif;letter-spacing:.01em}.bsh span{font-size:8.6pt;color:#4b5563;font-weight:600;text-align:right}.bsh span b{color:#1d2433;font-size:9.4pt;font-family:'Lexend',sans-serif}
+.bsh .bic{width:6.5mm;height:6.5mm}
+.b-spell{--c:#2563eb;--t:#e8f0fe}.b-read{--c:#15803d;--t:#e7f6ec}.b-deep{--c:#0f766e;--t:#e3f5f3}.b-qm{--c:#4f46e5;--t:#eceafd}.b-lang{--c:#7c3aed;--t:#f1eafe}
+.b-map{--c:#0891b2;--t:#e2f5fa}.b-listen{--c:#db2777;--t:#fde8f2}.b-draw{--c:#ea580c;--t:#fff0e6}.b-write{--c:#b45309;--t:#fff5e0}.b-model{--c:#8a7637;--t:#f7f2e3}
+.b-oral{--c:#dc2626;--t:#fdecec}.b-quiz{--c:#1d4ed8;--t:#e6edfb}.b-test{--c:#1f2756;--t:#eceef5}.b-check{--c:#15803d;--t:#e9f8ee}
+.bweek{position:relative;border:2px solid #1f2756;border-radius:4mm;overflow:hidden;margin:7mm 0 3mm;break-inside:avoid}
+.bmark{position:absolute;left:2mm;top:2mm;font-size:2px;color:#fff;line-height:1}
+.bwtop{display:flex;align-items:center;gap:4mm;background:linear-gradient(90deg,#1f2756,#3049a8);color:#fff;padding:2.4mm 4mm}
+.bwnum{width:17mm;height:17mm;border-radius:50%;background:#f5b301;color:#1f2756;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
+.bwnum small{font-size:6.6pt;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.bwnum b{font-size:21pt;font-family:'Baloo 2',sans-serif}
+.bwtt{flex:1;display:flex;flex-direction:column}.bwtt small{font-size:8.4pt;opacity:.85;letter-spacing:.04em}.bwtt b{font-family:'Baloo 2',sans-serif;font-size:19pt;line-height:1.1}
+.bwplume{width:17mm;height:17mm;flex:none;background:#fff;border-radius:50%;padding:1mm}
+.bwbody{display:flex;gap:4mm;padding:3mm 4mm;background:#f6f8fd;align-items:center}
+.bwpic{width:50mm;height:34mm;object-fit:cover;border-radius:3mm;flex:none}
+.bwgoals{flex:1}.bwgoals>b{font-size:10.4pt;color:#1f2756;font-family:'Baloo 2',sans-serif}
+.bwgoals ul{list-style:none;margin:1mm 0 0;padding:0;columns:2;column-gap:4mm}.bwgoals li{display:flex;gap:1.6mm;align-items:flex-start;font-size:8.8pt;margin:.9mm 0;break-inside:avoid;line-height:1.3}.bwgoals li .bic{width:4.6mm;height:4.6mm;flex:none}
+.bwstart{break-inside:avoid}
+.bcols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:stretch}.bcols.b55{grid-template-columns:1.2fr 1fr}.bcols.b60{grid-template-columns:1.4fr 1fr}
+.bcolf{display:flex;flex-direction:column}.bcols .bsh{margin-top:2mm}
+.bdraw{border:2px dashed #f59e0b;border-radius:4mm;min-height:38mm;padding:1.6mm 2.6mm;background:#fffdf7;break-inside:avoid}
+.bdraw span{font-size:8.4pt;color:#9a3412;font-weight:600}.bdraw .bic{width:4.5mm;height:4.5mm}.bdraw.grow{flex:1;margin-top:2mm}.bdraw.big{min-height:96mm}
+.bmini{font-weight:700;color:#1f2756;margin:3mm 0 1.2mm;font-size:10pt;break-after:avoid}.bmini small{font-weight:500;color:#6b7280}.bmini .bic{width:5mm;height:5mm}
+.bspell{margin-top:0}.bspell td{height:6.6mm;padding:.5mm 2mm}.bspell th{padding:1mm 2mm}.bspell th:nth-child(2){width:28mm}.bspell th:nth-child(3){min-width:30mm}
+.bqm>div{border:1px solid #d6daf5;border-radius:2.5mm;padding:1.4mm 2.6mm 2mm;margin-bottom:2mm;break-inside:avoid}.bqm>div>b{color:#4f46e5;font-size:9.6pt}.bqm small{color:#6b7280;font-size:8pt}
+.bqml{display:flex;align-items:flex-end;gap:2mm;margin-top:1.2mm}.bqml span{font-size:8pt;font-weight:700;color:#4f46e5;white-space:nowrap}.bqml i{flex:1;border-bottom:1px solid #a3abb9;height:6.6mm}
+.bmapw{break-inside:avoid}.bmapw .pmap{max-height:92mm}
+.bnotes{border:1.4px solid #f5c2da;border-radius:2.5mm;padding:1.2mm 3mm .5mm;margin-bottom:3mm;break-inside:avoid}.bnotes b{font-size:8.6pt;color:#db2777}.bnotes .plines i{height:7.4mm}
+.bmodc{display:grid;grid-template-columns:1.6fr 1fr;gap:4mm;border:1px solid #e6dcc0;border-radius:3mm;padding:3mm 3.4mm;background:#fffdf6;font-size:9.2pt;break-inside:avoid;line-height:1.38}
+.bmt>b{display:block;font-family:'Libre Baskerville',Georgia,serif;margin-bottom:1.2mm;color:#1f2756}.bmt p{margin:0 0 1.5mm}
+.bmn>b{color:#8a7637;font-size:7.8pt;text-transform:uppercase;letter-spacing:.1em}.bmn ul{margin:1mm 0 0;padding-left:4mm;font-size:8.7pt}.bmn li{margin-bottom:1.1mm}
+.bplan{margin-top:0}.bplan td{height:10.5mm}.bplan th{width:46mm;font-weight:600}
+.pcheck.one{grid-template-columns:1fr;gap:1.4mm}
+.btestl{columns:3;column-gap:8mm;padding-left:7mm;margin:1mm 0}.btestl li{break-inside:avoid;padding:.5mm 0;font-weight:700;color:#1f2756}.btestl li i{display:block;height:7mm;border-bottom:1px solid #a3abb9}
+.bself{margin:5mm 0 3mm;border:2px solid #86efac;border-radius:4mm;padding:2.2mm 4mm;background:#f5fef8;break-inside:avoid}.bself>b{color:#15803d;font-family:'Baloo 2',sans-serif;font-size:11pt;margin-right:3mm}
+.bself table{width:100%;border-collapse:collapse;margin:1.6mm 0 1mm}.bself td{text-align:center;border:1px solid #cdeed9;padding:1mm;background:#fff}.bself td small{display:block;font-weight:700;color:#166534;font-size:8pt}.bself td .bic{width:6.4mm;height:6.4mm;margin:0 .5mm}
+.bbook .psec{background:#f5f0ff;border-left-color:#7c3aed;color:#4c1d95}.bbook .plesson{border-color:#7c3aed}.bbook .plh{background:#7c3aed}.bbook .plx>div>b{color:#7c3aed}
+.bbook .ppsg{border-color:#bfe3c9;background:#fbfefc}.bbook .ppsgh span{color:#15803d}.bbook .pxprompt{border-color:#f59e0b;background:#fffaf0}.bbook .pxprompt b{color:#b45309}
+.bcover .bcv{display:flex;align-items:center;gap:6mm;margin:8mm 0 7mm}.bcvplume{width:50mm;height:50mm;flex:none}
+.bcvt small{display:block;font-size:13pt;color:#a4924c;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.bcvt b{display:block;font-family:'Baloo 2',sans-serif;font-size:56pt;line-height:1;color:#1f2756}.bcvt span{display:block;font-size:13pt;color:#374151;margin-top:2mm}
+.bcvpics{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:0 0 8mm}.bcvpics img{width:100%;height:36mm;object-fit:cover;border-radius:3mm}
+.bbub{background:#eef4ff;border:2px solid #2563eb;border-radius:5mm;padding:3mm 4mm;font-size:10.4pt;margin:6mm 0 4mm}.bbub b{color:#2563eb}
+.blegend{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}.blegend>div{background:var(--t);border-radius:3mm;padding:2.4mm 2.6mm;border-left:4px solid var(--c)}
+.blegend .bic{width:8mm;height:8mm;display:block;margin-bottom:1mm}.blegend b{display:block;color:var(--c);font-size:9.6pt;font-family:'Baloo 2',sans-serif}.blegend small{font-size:8pt;color:#374151}
+.bctab td,.bctab th{font-size:8.8pt;padding:1.1mm 1.8mm}.bcontents .bsh{margin-top:0}
+.bguide .gscript{margin-bottom:5mm;break-inside:avoid-page}.bguide .ppsg p{font-size:10.6pt;line-height:1.55}
+.bq2{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.bq2 .pq{margin-bottom:3.2mm}.bq2 .popts.c4{grid-template-columns:1fr 1fr}
+.bplanw{align-items:start}.bplanw .pdiag{max-width:none;margin:6mm 0 0}.bplanw .bplan th{width:34mm}.bplanw .bplan td{height:9.5mm}
+.bcvfoot{margin-top:10mm;text-align:center;font-size:12pt;color:#1f2756;font-weight:700;font-family:'Baloo 2',sans-serif}.bcvfoot .bic{width:8mm;height:8mm;margin:0 1mm 0 3mm}
+.bcover .bcvplume{width:62mm;height:62mm}.bcover .bcvpics{grid-template-columns:repeat(3,1fr)}.bcover .bcvpics img{height:50mm}.bcover .bcv{margin:14mm 0 10mm}
+.bmeasure{position:absolute;left:-10000px;top:0;width:190mm;visibility:hidden}.bmeasure .psheet{width:190mm;padding:0;margin:0;box-shadow:none;border-radius:0;overflow:visible;zoom:1}
+.bpg .bneed{padding-bottom:0;margin-bottom:0}.bpg .bkeep,.bpg .bweek,.bpg .bwstart{break-inside:auto}
+.bpage{display:flex;flex-direction:column}.bpu{flex:none;display:flow-root}.bpart{display:flow-root}.ppsg.bcont{border-top-style:dashed}
+.bfill{flex:1 1 auto;min-height:0;border:2px dashed #c7d2fe;border-radius:4mm;padding:0 3mm 2mm;margin-top:3mm;display:flex;flex-direction:column;background:#fbfcff;box-sizing:border-box;overflow:hidden}.bfill.none{border:0;background:none;padding:0;margin:0}.bfill .bsh{margin-top:2mm}.bfill .bfspace{flex:1}.bfp{font-size:9.4pt;margin:0 0 1mm;color:#374151}
+.bjoke{display:flex;flex-direction:column;gap:1mm;font-size:10.4pt;padding:0 1mm}.bjoke span{color:#db2777;font-weight:700;transform:rotate(180deg);align-self:flex-end;font-size:9pt}
+.bkeep{break-inside:avoid}.bneed{break-inside:avoid;padding-bottom:24mm;margin-bottom:-24mm}.bcols .bneed,.bkeep .bneed{padding-bottom:0;margin-bottom:0}.bfront .bbub{margin-top:0}.bgoals{margin-top:2mm}
 /* What Do You Meme? */
 .cta.meme{background:linear-gradient(135deg,#f59e0b,#e5484d);box-shadow:0 5px 0 #9a3412}
 .tabs.t3{grid-template-columns:repeat(3,1fr)}
@@ -9825,7 +9884,7 @@ function dgBloom(){
 }
 const bloomFig = () => dgFig("How the thinking levels fit together", dgBloom(), "Low on the pyramid: the answer is in the text. Higher up: you work it out, judge it, or make something new.");
 /* ================= PRINTING: HeronBridge letterhead for worksheets, tests, planners and reports ================= */
-const PRT = {teacher:false};
+const PRT = {teacher:false, book:false};
 const SCHOOL = 'Curro HeronBridge College';
 const pYr = () => calYear() || new Date().getFullYear();
 const pE = s => escH(String(s==null?'':s));
@@ -9882,9 +9941,10 @@ function pQ(q, n, marks){
   return {q:`<div class="pq"><span class="pqn">${n}.</span><div class="pqb">${h}</div>${marks?`<span class="pmk">(${marks})</span>`:''}</div>`, a:`<li value="${n}">${a}</li>`};
 }
 /* A list of questions, printing each reading text once, before its first question */
-function pQs(qs, start=1, marks){ let last=null; const out=[], keys=[];
-  qs.forEach((q,i)=>{ if (q.passage && q.passage.title!==last){ last=q.passage.title; out.push(pPassage(q.passage)); } const r=pQ(q, start+i, marks); out.push(r.q); keys.push(r.a); });
-  return {h:out.join(''), k:`<ol class="pkeyl">${keys.join('')}</ol>`};
+const pNarrow = q => !!PRT.book && ((q.type==='mc' && q.options.every(x=>String(x).length<=34) && pClean(q.prompt).length<=120) || (q.type==='type' && !q.speak && String(q.answer).length<=18 && pClean(q.prompt).length<=120) || (q.type==='tap' && q.tokens && q.tokens.length<=11));
+function pQs(qs, start=1, marks){ let last=null, grp=[]; const out=[], keys=[], flush=()=>{ for (let i=0;i<grp.length;i+=2) out.push(i+1<grp.length?`<div class="bq2">${grp[i]}${grp[i+1]}</div>`:grp[i]); grp=[]; };
+  qs.forEach((q,i)=>{ if (q.passage && q.passage.title!==last){ flush(); last=q.passage.title; out.push(pPassage(q.passage)); } const r=pQ(q, start+i, marks); if (pNarrow(q)) grp.push(r.q); else { flush(); out.push(r.q); } keys.push(r.a); });
+  flush(); return {h:out.join(''), k:`<ol class="pkeyl">${keys.join('')}</ol>`};
 }
 const pKeyBlock = (title, html, sec) => `<div class="pkeyb" data-sec="${sec||''}"><h3>${title}</h3>${html}</div>`;
 function pSkillQs(sid, per){ const k=SK(sid), out=[], seen=new Set();
@@ -10024,18 +10084,236 @@ function pListenDoc(id){ const x=LISTEN.find(l=>l.id===id);
     pSheet({kind:'Listening', info:`Term ${x.term} · ${x.kind}`, learner:true, marks:qs.length, title:`Listening: ${pE(x.title)}`, sub:'Your teacher will read the text twice. You will not see the words. Make notes while you listen.', body:pSec('My notes')+pLines(6)+pSec('Questions')+r.h}),
     pSheet({kind:'Teacher script', info:`Term ${x.term} · ${x.kind}`, key:true, title:`Listening script: ${pE(x.title)}`, sub:'Read the text aloud twice, at a steady pace. Pause between readings.', body:`<div class="ppsg"><p>${pE(x.text)}</p></div>`+pKeyBlock('Answers', r.k)})]};
 }
-/* ----- Term workbooks: every week of a term in one booklet, with the memo pages for the teacher ----- */
-function pTermDoc(t){
-  const ws=YEAR.filter(y=>y.term===t), docs=ws.map(y=>pWeekDoc(y.w)), NV=featOn('novel'), n=NOVELS[t-1];
-  const rows=ws.map(y=>{ const ps=PS(y.passage), sw=SPELL_WEEKS[y.w-1], ts=TESTS.find(x=>x.week===y.w);
-    return `<tr><td class="n"><b>${y.tw}</b></td><td><small>${pRange(y.w)}</small></td><td><b>${pE(y.theme)}</b>${ts?' <span class="ptag">Test</span>':''}</td><td>${pE(ps.title)}</td><td>${pE(WT(y.write).title)}</td><td><small>${pE(sw.pat)}</small></td></tr>`; }).join('');
-  const cover=pSheet({kind:`Term ${t} workbook`, info:pTermDates(t), sec:'cover', cls:'pbookcover', title:`Grade 5 English<br>Term ${t} Workbook`, sub:`Theme: ${pE(TERM_THEMES[t-1])}${NV&&n?` · Class novel: <i>${pE(n.title)}</i>`:''}`,
-    body:`<div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>
-      ${pSec('What is in this workbook')}<table class="ptab pbooktoc"><tr><th class="n">Wk</th><th>Dates</th><th>Theme</th><th>Reading</th><th>Writing</th><th>Spelling</th></tr>${rows}</table>
-      <p class="pinst">Each week has spelling, a reading text with questions, language practice, a thinking map, a writing task, a weekly quiz and a spelling test. Keep your workbook neat, and bring it to every English lesson.</p>`});
-  const secs=[['cover','Cover and contents'], ...WEEK_SECS.filter(([k])=>docs.some(d=>(d.secs||[]).some(s=>s[0]===k)))];
-  return {title:`Term ${t} workbook`, sheets:[cover, ...docs.flatMap(d=>d.sheets)], secs, regen:()=>pTermDoc(t)};
+/* ----- Listen and draw: the teacher reads a description, learners draw exactly what they hear (one per week) ----- */
+const LISTEN_DRAW = [
+ {t:'My desk', s:"Draw a school desk in the middle of your box. On the desk there is an open book on the left and a pencil case on the right. Three pencils stick out of the pencil case: one red, one blue and one yellow. On the wall above the desk, draw a clock that shows three o'clock. Under the desk there is a school bag with a heron on it. Last of all, draw a small plant in a pot on the corner of the desk.", k:['Desk in the middle','Open book on the left, pencil case on the right','Three pencils: red, blue and yellow','Clock showing three o\'clock','Bag under the desk, with a heron','Plant in a pot on the corner']},
+ {t:'The patient heron', s:"Draw a river running across the bottom of your box. A grey heron stands on one leg in the water on the right side. Its long neck is folded into an S shape, and it has a yellow beak shaped like a dagger. On the left bank there are four tall reeds. A small fish jumps out of the water in front of the heron. In the sky, draw two clouds, with the sun peeping out from behind the bigger one.", k:['River along the bottom','Heron on one leg, on the right','S-shaped neck and yellow beak','Four reeds on the left bank','Fish jumping in front of the heron','Two clouds, sun behind the bigger one']},
+ {t:'Match day', s:"Draw a soccer field with a goal on the right side. A player in a green shirt with the number 9 kicks the ball towards the goal. The goalkeeper wears gloves and a yellow shirt, and is diving to the left. Behind the goal, draw a crowd of at least five happy faces. Above the field there is a scoreboard that says 2 to 1.", k:['Goal on the right','Player in green, number 9','Goalkeeper in yellow, with gloves, diving left','At least five happy faces','Scoreboard: 2 to 1']},
+ {t:'Into space', s:"Draw the Sun in the top left corner of your box. Draw three planets in a curved line going away from the Sun. The first is small and grey. The second is blue and green, with a tiny moon next to it. The third is big, with a ring around it. In the bottom right corner, draw a rocket flying upwards, with flames coming out of the bottom. Add at least ten stars.", k:['Sun in the top left','Small grey planet first','Blue and green planet with a moon','Big planet with a ring','Rocket in the bottom right, with flames','At least ten stars']},
+ {t:'Front page news', s:"Draw the front page of a newspaper. At the top, write its name in big letters: THE HERON TIMES. Under the name, draw a box for the headline. On the left, draw a photo of a wooden jukskei peg flying through the air towards a stick in the sand. On the right, draw four lines for the story. At the bottom, draw a small weather box with a sun and the number 28.", k:['THE HERON TIMES at the top','Headline box under the name','Photo on the left: peg flying towards a stick','Four story lines on the right','Weather box: sun and 28']},
+ {t:'When the lights went out', s:"Draw a lounge at night. A family of three sits on a couch in the middle. A tall candle burns on a table in front of them, and its light makes a yellow circle around them. On the wall, draw a window with a big round moon outside. A cat sleeps curled up on the rug. One person holds a torch that shines towards the door.", k:['Three people on a couch in the middle','Candle on the table, with a yellow glow','Window with a round moon','Cat curled up on the rug','Torch shining towards the door']},
+ {t:'The great race', s:"Draw a dusty path that winds from the bottom left to the top right of your box. A tortoise walks slowly along the path near the bottom. Near the top, a hare is fast asleep under a big tree, with Zzz coming out of his mouth. Just past the tree there is a finish line with a flag. Three birds sit on a branch of the tree, watching the race.", k:['Path from bottom left to top right','Tortoise near the bottom','Hare asleep under a tree, with Zzz','Finish line with a flag past the tree','Three birds on a branch']},
+ {t:'Goodnight, river', s:"Draw a heron flying across a sunset. The sun is a half circle sitting on the horizon. The heron's wings are spread wide, and its legs stretch out behind it. Below, there is a still lake that reflects the sun. On the shore, draw three trees with no leaves. In the sky, write the words: Goodnight, river.", k:['Half a sun on the horizon','Heron flying, wings wide, legs behind','Lake reflecting the sun','Three bare trees on the shore','The words Goodnight, river']},
+ {t:'The bird feeder', s:"Draw a tree on the left with one long branch. A bird feeder hangs from the branch on a string. The feeder is made from a plastic bottle, with two wooden spoons sticking through it. Two small birds sit on the spoons, eating seeds. On the ground below, a squirrel picks up seeds that have fallen. On the right, draw a window with a girl watching.", k:['Tree on the left, long branch','Bottle feeder on a string','Two wooden spoons through the bottle','Two birds on the spoons','Squirrel on the ground','Girl at a window on the right']},
+ {t:'The water cycle', s:"Draw the sea along the bottom of your box, and the sun in the top right corner. Draw three wavy arrows going up from the sea to show water evaporating. In the top left, draw a big grey cloud. Rain falls from the cloud onto a mountain. A river runs down the mountain and back into the sea. Label these words on your picture: evaporation, condensation and precipitation.", k:['Sea at the bottom, sun top right','Three wavy arrows going up','Grey cloud top left, raining on a mountain','River running back to the sea','Labels: evaporation, condensation, precipitation']},
+ {t:'The spelling bee', s:"Draw a stage with red curtains on both sides. In the middle there is a microphone on a stand. A boy with glasses stands at the microphone, with a speech bubble that says N-E-C-E-S-S-A-R-Y. On the left there is a table with three judges. One judge holds up a card with a tick on it. Across the top, draw a banner that says SPELLING BEE FINAL.", k:['Red curtains on both sides','Microphone in the middle','Boy with glasses, speech bubble spelling NECESSARY','Three judges at a table on the left','Card with a tick','Banner: SPELLING BEE FINAL']},
+ {t:'The storm', s:"Draw a house in the middle of your box, with a pointed roof and one chimney. Dark clouds fill the sky. A zigzag lightning bolt strikes a tree on the right. Rain falls in slanting lines from left to right, because the wind is blowing. A dog looks out of one window. Draw puddles on the ground in front of the door.", k:['House with a pointed roof and a chimney','Dark clouds','Lightning striking a tree on the right','Slanting rain, left to right','Dog at a window','Puddles in front of the door']},
+ {t:'Do you want to play?', s:"Draw a school playground. On the left, a girl with two plaits sits alone on a bench, holding a lunchbox. Two children walk towards her from the right, smiling and waving. One of them holds a skipping rope. Behind them, draw a jungle gym and a big jacaranda tree with purple flowers. Add a speech bubble that says: Do you want to play?", k:['Girl with two plaits on a bench, left','Lunchbox','Two children waving, from the right','Skipping rope','Jungle gym and purple jacaranda','Speech bubble: Do you want to play?']},
+ {t:'Gogo\'s kitchen', s:"Draw Gogo's kitchen. Gogo stands at the stove, stirring a big pot with a wooden spoon. Steam rises from the pot in three curly lines. On the table there is a loaf of bread and a jug of milk. A boy sits at the table doing his homework. On the wall, draw a calendar and a clock showing five o'clock. A chicken looks in through the open door.", k:['Gogo stirring a pot with a wooden spoon','Three curly lines of steam','Bread and a jug of milk on the table','Boy doing homework','Calendar and clock showing five o\'clock','Chicken at the open door']},
+ {t:'A day to remember', s:"Draw a man standing behind a podium with a microphone. He wears a colourful shirt with a pattern on it. Behind him hangs a big South African flag. In front of the podium there is a crowd: draw at least six people with their hands in the air. A dove flies above the crowd, holding a small branch in its beak.", k:['Man at a podium with a microphone','Colourful patterned shirt','South African flag behind him','At least six people, hands up','Dove with a branch in its beak']},
+ {t:'Gran on the stoep', s:"Draw Gran sitting in a rocking chair on the stoep. She is knitting a long red scarf that hangs down to the floor. A ball of wool has rolled away, and a kitten is playing with it. Next to her chair there is a small table with a cup of tea and a plate of rusks. Behind her, draw a garden with sunflowers taller than the wall.", k:['Gran in a rocking chair','Long red scarf to the floor','Kitten playing with a ball of wool','Table with tea and rusks','Sunflowers taller than the wall']},
+ {t:'The baobab', s:"Draw a huge baobab tree in the middle of your box. Its trunk is very fat, and its branches look like roots sticking up into the sky. A ladder leans against the trunk. Two monkeys sit in the branches, and one is eating a big fruit. Under the tree, an elephant rests in the shade. The sun is setting behind the tree, so colour the sky orange and pink.", k:['Huge, fat baobab in the middle','Branches like roots','Ladder against the trunk','Two monkeys, one eating fruit','Elephant in the shade','Orange and pink sunset sky']},
+ {t:'My invention', s:"Draw a robot that helps people at a taxi rank. The robot has a square head with two round eyes and a smiling mouth. It has wheels instead of feet. In one hand it holds a sign that says TAXIS TO SOWETO. Its other hand points at a minibus taxi. Label three parts of your robot.", k:['Square head, round eyes, smile','Wheels instead of feet','Sign: TAXIS TO SOWETO','Pointing at a minibus taxi','Three labels']},
+ {t:'The dog ate it', s:"Draw the stage for a play. On the left there is a table with a lamp and a pile of homework books. A boy sits at the table with his head in his hands. On the right, a door is open, and his older sister stands in the doorway with her hands on her hips. Under the table, a dog is chewing a piece of paper. Above the stage, write the title: The Dog Ate It.", k:['Table with a lamp and books, left','Boy with his head in his hands','Sister in the doorway, hands on hips, right','Dog chewing paper under the table','Title: The Dog Ate It']},
+ {t:'Splash Zone', s:"Draw a poster for a water park called Splash Zone. At the top, write the name in big, wavy letters. Draw a tall slide that twists like a snake, with a child coming down it. At the bottom of the slide there is a pool with a big splash. In the bottom right corner, draw a star with the words Only R50 inside it. Add a sun wearing sunglasses.", k:['SPLASH ZONE in wavy letters at the top','Twisting slide with a child','Big splash in the pool','Star with Only R50, bottom right','Sun with sunglasses']},
+ {t:'Clever Jackal', s:"Draw a jackal sitting on a rock on the right side of your box. He has a sly smile. In front of the rock, a big lion is stuck in a hole, and only his head sticks out. On the left, a wolf is running away with a basket of fish. Draw a full moon in the sky with two stars next to it.", k:['Jackal on a rock, right, sly smile','Lion stuck in a hole, only his head showing','Wolf running away with fish, left','Full moon and two stars']},
+ {t:'The bean in a jar', s:"Draw a glass jar in the middle of your box. Inside the jar, cotton wool is pressed against the glass, and a bean is stuck between the cotton wool and the glass. The bean has a white root growing down and a green shoot with two leaves growing up. Next to the jar, draw a ruler showing that the shoot is five centimetres tall. On the left, draw a watering can.", k:['Jar in the middle with cotton wool','Bean against the glass','White root down, green shoot with two leaves up','Ruler showing 5 cm','Watering can on the left']},
+ {t:'The treasure map', s:"Draw an open diary. On the left page, write the date: Saturday 12 June. On the right page, draw a map with a dotted line leading to a big X. Next to the X there is a treasure chest with gold coins spilling out. In the top corner of the map, draw a compass showing N, E, S and W. A pen lies across the bottom of the diary.", k:['Open diary','Date on the left page: Saturday 12 June','Dotted line to a big X','Treasure chest with coins','Compass with N, E, S, W','Pen across the bottom']},
+ {t:'The crossing', s:"Draw a busy street with a zebra crossing. A learner on scholar patrol stands at the side, holding up a round STOP sign. A line of children crosses the road, holding hands. A minibus taxi has stopped on the left, and a car has stopped on the right. On the corner, draw a traffic light (a robot) showing red.", k:['Zebra crossing','Scholar patrol with a round STOP sign','Children holding hands','Taxi stopped left, car stopped right','Robot showing red']},
+ {t:'Weather map', s:"Draw the shape of South Africa. It does not have to be perfect. Over Cape Town, in the bottom left, draw a cloud with rain. Over Durban, on the right, draw a sun. Over Johannesburg, near the top in the middle, draw a thundercloud with a lightning bolt. Next to each picture, write the temperature: Cape Town 16 degrees, Durban 27 degrees and Johannesburg 22 degrees.", k:['Map of South Africa','Rain cloud over Cape Town, bottom left','Sun over Durban, right','Thundercloud over Johannesburg','Temperatures: 16, 27 and 22']},
+ {t:'The reading corner', s:"Draw a reading corner. A big beanbag sits in the middle, and a child lies on it, reading a book. Next to the beanbag there is a tall pile of seven books. On the wall, draw a chart with the word Read-a-thon and five gold stars. A cat sleeps on top of the pile of books. Draw a lamp shining onto the child's book.", k:['Child reading on a beanbag','Pile of seven books','Read-a-thon chart with five stars','Cat asleep on the books','Lamp shining on the book']},
+ {t:'Inside the cave', s:"Draw the inside of a dark cave. A guide holds up a torch, and four learners stand behind her. The torch lights up a skull in a glass box on a rock. Bats hang from the roof of the cave. At the top of your box, outside the cave, draw grassy hills and a bus parked next to a sign that says Cradle of Humankind.", k:['Guide with a torch','Four learners behind her','Skull in a glass box on a rock','Bats on the roof','Hills, bus and a Cradle of Humankind sign']},
+ {t:'The hare in the moon', s:"Draw a night sky. The moon has a smiling face, and a hare sits on top of it. Below, draw a village with three round huts. Smoke rises from one of the huts. A person stands outside, pointing up at the moon. Draw a long, winding river that shines silver in the moonlight.", k:['Smiling moon with a hare on top','Three round huts','Smoke from one hut','Person pointing at the moon','Winding silver river']},
+ {t:'Sports day', s:"Draw a running track with four lanes. Four runners race towards the finish line on the right. The runner in lane two is just breaking the ribbon. Each runner wears a number on their vest: 1, 2, 3 and 4. On the left, a teacher holds a stopwatch in one hand and has a whistle in her mouth. Above them, draw a row of coloured flags.", k:['Track with four lanes','Finish line on the right','Lane two breaking the ribbon','Numbers 1 to 4 on the vests','Teacher with a stopwatch and whistle','Row of coloured flags']},
+ {t:'The bush at night', s:"Draw the bush at night under a full moon. On the left, a lion lies on a rock. In the middle, an elephant drinks from a waterhole, and the moon is reflected in the water. On the right, a rhino and her baby walk past a thorn tree. A leopard lies along a branch of the tree. Draw a buffalo in the grass at the bottom. Which five animals did you draw?", k:['Full moon','Lion on a rock, left','Elephant at a waterhole with the moon reflected','Rhino and baby by a thorn tree, right','Leopard on a branch','Buffalo at the bottom: the Big Five']},
+ {t:'A letter from camp', s:"Draw a tent at a wildlife camp. Inside the open tent, a girl writes a letter by the light of a lantern. Outside, draw a campfire with three logs and orange flames. Fireflies glow around the tent: draw at least six small dots of light. A giraffe peeks over the top of a bush on the right.", k:['Open tent','Girl writing by a lantern','Campfire with three logs','At least six fireflies','Giraffe over a bush, right']},
+ {t:'Boulders Beach', s:"Draw a rocky beach with the sea on the right. Five African penguins stand on the rocks. One penguin dives into the sea. Another feeds a fluffy grey chick in a burrow under a bush. At the top of your box, draw a boardwalk with a sign that says Boulders Beach. A seagull flies over the sea.", k:['Sea on the right, rocks','Five penguins','One penguin diving','Penguin feeding a grey chick in a burrow','Boardwalk with a Boulders Beach sign','Seagull over the sea']},
+ {t:'Recycling bins', s:"Draw three recycling bins in a row. The first bin is blue, with a picture of paper on it. The second bin is green, with a picture of a glass bottle. The third bin is yellow, with a picture of a can. A child throws a plastic bottle into the correct bin. Above the bins, write: Reduce, Reuse, Recycle.", k:['Blue bin with paper','Green bin with a glass bottle','Yellow bin with a can','Child throwing a plastic bottle','Reduce, Reuse, Recycle']},
+ {t:'Tonight\'s weather', s:"Draw a weather presenter standing next to a big map of the Kruger National Park. On the left of the map, draw a full moon. On the right, draw a cloud with a few raindrops. The presenter points at the moon with a long stick. In the bottom corner, write: 12 degrees tonight. Draw a small rhino at the edge of the map.", k:['Presenter next to a map','Full moon on the left of the map','Cloud with raindrops on the right','Pointing at the moon with a stick','12 degrees tonight','Small rhino at the edge']},
+ {t:'Flick the dragon', s:"Draw the cover of a book about a dragon. At the top, the title says Flick the Dragon. In the middle, a small green dragon is sneezing, and little flames come out of its nose. A boy stands next to the dragon, holding an egg. In the bottom corner, draw five stars, and colour in four of them to show the book's rating.", k:['Title: Flick the Dragon','Small green dragon sneezing flames','Boy holding an egg','Five stars, four coloured in']},
+ {t:'The snare', s:"Draw a path in the bush. On the right side of the path, a wire snare is tied to a bush. Two learners kneel next to it, pointing at it. A ranger in a khaki uniform and a hat walks towards them from the left, holding a radio. A buck hides behind a tree in the background. Add a speech bubble from the ranger that says: Don't touch it!", k:['Path in the bush','Wire snare on a bush, right','Two learners kneeling and pointing','Ranger in khaki with a hat and radio, from the left','Buck behind a tree','Speech bubble: Don\'t touch it!']},
+ {t:'The school garden', s:"Draw a school vegetable garden with three rows of plants. The first row has carrots with feathery green tops. The second row has round cabbages. The third row has tall tomato plants with red tomatoes. A wheelbarrow full of soil stands at the end of the rows. In the middle of the garden, draw a scarecrow wearing a school hat.", k:['Three rows','Carrots with feathery tops','Round cabbages','Tall tomato plants with red tomatoes','Wheelbarrow of soil','Scarecrow in a school hat']},
+ {t:'Fruit kebabs', s:"Draw a plate with three fruit kebabs lying side by side. Each kebab has the fruit in the same order: a strawberry, a piece of banana, a grape, a cube of pineapple and another strawberry at the end. Next to the plate, draw a cutting board with a knife and half an apple. Behind the plate, draw a jug of juice.", k:['Three kebabs on a plate','Order: strawberry, banana, grape, pineapple, strawberry','Cutting board with a knife and half an apple','Jug of juice behind the plate']},
+ {t:'The last day', s:"Draw a classroom on the last day of the year. A big banner across the board says: Well done, Grade 5! Balloons are tied to the teacher's desk: draw at least five. On the desk there is a cake with the number 5 on it. The chairs are stacked on top of the desks. Through the window, draw the sun shining and a bird flying past.", k:['Banner: Well done, Grade 5!','At least five balloons on the desk','Cake with a 5','Chairs stacked on the desks','Sun and a bird through the window']}
+];
+/* ================= LEARNER BOOKS AND TEACHER'S GUIDES: a printed course for each term =================
+   One build makes both, so the answers in the guide always match the questions in the book.
+   The learner book flows from week to week with no half-empty pages; the guide pages are teacher copies (key sheets). */
+const bIc = (e, c='') => `<img class="bic ${c}" src="emoji/${emoKey(e)}.webp" alt="">`;
+const BSECS = {spell:'🔤', read:'📖', deep:'💭', qm:'🤔', lang:'🧩', map:'🗺️', listen:'👂', draw:'🎨', write:'✍️', model:'⭐', oral:'🎤', quiz:'🧠', test:'📝', check:'🙂', tip:'💡'};
+const bSec = (k, title, right) => `<div class="bneed"><div class="bsh b-${k}">${bIc(BSECS[k]||'⭐')}<b>${title}</b>${right?`<span>${right}</span>`:''}</div></div>`;
+const bKeep = h => `<div class="bkeep">${h}</div>`;
+const bDraw = (txt, cls='') => `<div class="bdraw ${cls}"><span>${bIc('🖍️')} ${txt}</span></div>`;
+const MODEL_FOR = {story:'story', report:'report', letter:'letter', persuade:'persuade', describe:'describe', instr:'instr', recount:'recount', poem:'poem', diary:'diary', review:'review', news:'recount'};
+const DRAW_WRITE = new Set(['story','poem','acrostic','describe','advert','diary','recount','news','about','dialogue']);
+function bOpener(w){ const y=YEAR[w-1], ps=PS(y.passage), sw=SPELL_WEEKS[w-1], li=pListenWeek(w), o=pOralWeek(w);
+  const goals=[['🔤',`spell words with <b>${pE(sw.pat)}</b>`], ['📖',`read <b>${pE(ps.title)}</b>`],
+    ...y.skills.filter(k=>!/^r-/.test(k)).slice(0,2).map(k=>['🧩',`learn about <b>${pSN(k).toLowerCase()}</b>`]),
+    ['✍️',`write: <b>${pE(WT(y.write).title.toLowerCase())}</b>`], li?['👂',`listen to <b>${pE(li.title)}</b>`]:null, o?['🎤',`give a talk: <b>${pE(o.title)}</b>`]:null].filter(Boolean);
+  const pic=PIC[y.passage]&&picsOn()?`<img class="bwpic" src="${picLocal(y.passage)}"${picPos(y.passage)} alt="" onerror="this.remove()">`:'';
+  return `<div class="bweek"><div class="bwtop"><div class="bwnum"><small>Week</small><b>${y.tw}</b></div><div class="bwtt"><small>Term ${y.term}${pRange(w)?' · '+pRange(w):''}</small><b>${pE(y.theme)}</b></div>${PLUME('bwplume')}</div>
+    <div class="bwbody">${pic}<div class="bwgoals"><b>This week I will…</b><ul>${goals.map(([e,g])=>`<li>${bIc(e)}<span>${g}</span></li>`).join('')}</ul></div></div></div>`;
 }
+function bSpell(w){ const sw=SPELL_WEEKS[w-1];
+  const tab=(ws,s)=>`<table class="ptab bspell"><tr><th class="n">#</th><th>Word</th><th>Cover it and write it</th><th class="n">✓</th></tr>${ws.map(([wd],i)=>`<tr><td class="n">${s+i}</td><td><b>${pE(wd)}</b></td><td></td><td></td></tr>`).join('')}</table>`;
+  return `<div class="bcols bspellc"><div>${tab(sw.words,1)}</div><div class="bcolf">${(sw.stretch||[]).length?`<p class="bmini">${bIc('⭐')} Stretch words</p>${tab(sw.stretch, sw.words.length+1)}`:''}${bDraw('Draw one of your words. Can a friend guess which one it is?','grow')}</div></div>`;
+}
+const bSpellUse = () => `<p class="pinst">Use four of your words in sentences of your own.</p>${pLines(4)}`;
+function bQM(){ return `<div class="bqm">${[['Find it','The answer is right there in the text.'],['Work it out','Use clues to work it out.'],['Judge it','Give your opinion, with a reason.']].map(([n,d])=>`<div><b>${n}</b> <small>${d}</small><div class="bqml"><span>Q</span><i></i></div><div class="bqml"><span>A</span><i></i></div></div>`).join('')}</div>`; }
+function bRead(w, keys){ const y=YEAR[w-1], ps=PS(y.passage), r=pQs(readQs(w)), dq=DEEP_Q[DEEP_KIND(ps.type)]||DEEP_Q.info;
+  keys.push(pKeyBlock(`Reading: ${pE(ps.title)}`, r.k));
+  return pBlk('read', bSec('read',`Reading: ${pE(ps.title)}`,`${pE(pCap(ps.type))} · <b>/ 10</b>`)+`<p class="pinst">Read the text carefully, then answer the questions.</p>${pPassage(ps)}${r.h}`)
+    +pBlk('deep', dq.map((q,i)=>{ const h=`<div class="pq"><span class="pqn">${i+1}.</span><div class="pqb"><div class="pqp">${pE(q)}</div>${pLines(2)}</div></div>`; return i?h:bKeep(bSec('deep','Think deeper','Answer in full sentences')+h); }).join(''))
+    +pBlk('qm', `<div class="bcols b55"><div>${bSec('qm','Make your own questions')}${bQM()}</div><div class="bcolf">${bSec('draw','Draw it')}${bDraw('Draw your favourite part of the text.','grow')}</div></div>`);
+}
+function bLang(w, keys){ const y=YEAR[w-1], g=pGrammarHTML(w); keys.push(g.key); return pBlk('gram', bSec('lang','Language', pE(y.lang||''))+g.h); }
+function bMap(w){ const s=novelMap(w); if (!s) return ''; const M=MAPS[s.m], src=s.src==='read'?`About “${pE(PS(YEAR[w-1].passage).title)}”`:(novelWeek(w)?`About ${pE(novelWeek(w).n.title)}`:`Theme: ${pE(TERM_THEMES[YEAR[w-1].term-1])}`);
+  return pBlk('map', `<div class="bmapw">${bSec('map',`${M.n}: ${pE(s.t)}`, src)}<p class="pinst">${pE(M.how)}</p>${pMapSVG(s)}</div>`); }
+function bListen(w, keys, guide){ const li=pListenWeek(w); if (!li) return '';
+  const qs=[...li.qs.map(s=>{ const [q,a,...o]=s.split('|'); return mc(q,a,o); }), ...(li.note?[typeQ(li.note[0], li.note[1], '')]:[])], r=pQs(qs);
+  guide.push(`<div class="gscript">${bSec('listen',`Listening: ${pE(li.title)}`,`${pE(li.kind)} · read it twice`)}<div class="ppsg"><p>${pE(li.text)}</p></div><p class="pkh">Answers (${qs.length} marks)</p>${r.k}</div>`);
+  return pBlk('listen', bKeep(bSec('listen',`Listening: ${pE(li.title)}`,`${pE(li.kind)} · <b>/ ${qs.length}</b>`)+`<p class="pinst">Your teacher will read a text to you twice. You will not see the words. Make notes while you listen, then answer the questions.</p><div class="bnotes"><b>My notes</b>${pLines(3)}</div>`)+r.h);
+}
+function bListenDraw(w, guide){ const d=LISTEN_DRAW[w-1]; if (!d) return '';
+  guide.push(`<div class="gscript">${bSec('draw',`Listen and draw: ${pE(d.t)}`,'read it twice, slowly')}<div class="ppsg"><p>${pE(d.s)}</p></div><p class="pkh">Look for (1 mark each, ${d.k.length} marks)</p><div class="pcheck">${d.k.map(x=>`<span><span class="pbox"></span>${pE(x)}</span>`).join('')}</div></div>`);
+  return pBlk('ldraw', bKeep(bSec('draw',`Listen and draw: ${pE(d.t)}`,`<b>/ ${d.k.length}</b>`)+`<p class="pinst">Listen carefully. Your teacher will read a description twice. Draw exactly what you hear: where things are, how many there are, and what colour they are.</p><div class="bdraw big"></div>`));
+}
+function bWrite(w, keys){ const y=YEAR[w-1], t=WT(y.write), prompt=y.prompt||t.prompt, m=MODEL_FOR[y.write]&&MODELS.find(x=>x.kind===MODEL_FOR[y.write]);
+  let checks=[]; try { checks=t.checks('', ['']).map(c=>c[0]); } catch(e){}
+  keys.push(pKeyBlock(`Writing: ${pE(t.title)}. Marking rubric`, pRubric()));
+  const model=m?`<div class="bmodel">${bSec('model',`See how it is done: ${pE(m.title.toLowerCase())}`)}<div class="bmodc"><div class="bmt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>`<p>${pE(p)}</p>`).join('')}</div><div class="bmn"><b>What makes it good</b><ul>${(m.notes||[]).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`:'';
+  return pBlk('write', bKeep(bSec('write',`Writing: ${pE(t.title)}`, pE(t.type))+`<div class="pxprompt"><b>Your task</b>${pE(prompt)}</div>`)+`${model}
+    <div class="bkeep ${WRITE_DIAG[y.write]?'bcols b55 bplanw':''}"><div><p class="bmini">${bIc('💡')} Plan it</p><table class="ptab pplan bplan">${t.plan.map(p=>`<tr><th>${pE(p)}</th><td></td></tr>`).join('')}</table></div>${WRITE_DIAG[y.write]?`<div class="pdiag">${WRITE_DIAG[y.write]()}</div>`:''}</div>
+    <p class="bmini">${bIc('✍️')} Write it <small>(at least ${t.min} words)</small></p>${pLines(t.min>=70?17:14, true)}
+    <div class="bkeep ${DRAW_WRITE.has(y.write)?'bcols b60':''}"><div><p class="bmini">${bIc('🙂')} Check your work</p><div class="pcheck one">${checks.map(c=>`<span><span class="pbox"></span>${pE(c)}</span>`).join('')}<span><span class="pbox"></span>I read it again and fixed my spelling and punctuation</span></div></div>${DRAW_WRITE.has(y.write)?`<div class="bcolf">${bDraw('Illustrate your writing.','grow')}</div>`:''}</div>`);
+}
+function bOral(w, guide){ const o=pOralWeek(w); if (!o) return '';
+  guide.push(`<div class="gscript">${bSec('oral',`Oral task: ${pE(o.title)}`,'out of 20')}<p>${pE(o.brief)}</p><p class="small">Give learners time to plan in class. Mark each talk with the oral rubric: ${ORAL_RUBRIC.map(([k,n])=>pE(n)).join(', ')} (5 marks each). The oral marking sheet is at the back of this guide.</p></div>`);
+  return pBlk('oral', bKeep(bSec('oral',`Oral: ${pE(o.title)}`,'<b>/ 20</b>')+`<p class="pinst">${pE(o.brief)} Plan your talk here.</p><table class="ptab pplan bplan">${o.plan.map(p=>`<tr><th>${pE(p)}</th><td></td></tr>`).join('')}</table>`));
+}
+function bQuiz(w, keys, guide){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1];
+  const sp=[...sample(sw.words,2), ...sample(sw.stretch||sw.words,2)].map(([wd,s])=>typeQ('Listen, then spell the word', wd, '', {speak:wd, clue:blankWord(s,wd)}));
+  const nS=y.skills.length, sk=y.skills.flatMap((sid,si)=>{ const cnt=Math.floor(6/nS)+(si<6%nS?1:0); return sample(pSkillQs(sid, 2), cnt); });
+  const r=pQs([...sp, ...sk]), all=spellAll(sw);
+  keys.push(pKeyBlock('Weekly quiz', `<p class="small">Read questions 1 to 4 aloud: ${sp.map(q=>`<b>${pE(q.answer)}</b> (<i>${pE(q.clue.replace('______', q.answer))}</i>)`).join(', ')}.</p>`+r.k));
+  guide.push(`<div class="gscript">${bSec('test','Spelling test: read each word, the sentence, then the word again',`${all.length} words`)}<ol class="pkeyl">${all.map(([wd,s])=>`<li><b>${pE(wd)}</b> · <i>${pE(s)}</i></li>`).join('')}</ol></div>`);
+  return pBlk('quiz', bSec('quiz','Weekly quiz','<b>/ 10</b>')+`<p class="pinst">Questions 1 to 4: listen to your teacher, then write the word.</p>${r.h}`)
+    +pBlk('spelltest', bKeep(bSec('test','Spelling test',`<b>/ ${all.length}</b>`)+`<ol class="btestl">${all.map(()=>'<li><i></i></li>').join('')}</ol>`));
+}
+function bSelf(w){ const li=pListenWeek(w), items=['Spelling','Reading','Language','Writing', li?'Listening':'Listen and draw'];
+  return `<div class="bself"><b>${bIc('🙂')} How did I do this week?</b><span class="small">Circle a face for each one.</span><table><tr>${items.map(x=>`<td><small>${x}</small><div>${bIc('😃')}${bIc('🙂')}${bIc('😐')}</div></td>`).join('')}</tr></table><div class="bqml"><span>Next week I want to…</span><i></i></div></div>`; }
+function bWeek(w, guideOut){ const y=YEAR[w-1], keys=[], guide=[];
+  const body=`${bOpener(w)}${pBlk('spell', bSec('spell','Spelling',`This week's pattern: ${pE(SPELL_WEEKS[w-1].pat)}`)+bSpell(w))}${pBlk('spell', bSpellUse())}${bRead(w, keys)}${bLang(w, keys)}${bMap(w)}${bListen(w, keys, guide)}${bListenDraw(w, guide)}${bWrite(w, keys)}${bOral(w, guide)}${bQuiz(w, keys, guide)}${bSelf(w)}`;
+  const plan=pWeekPlanSheet(w); plan.key=true; plan.h=plan.h.replace('class="psheet', 'class="psheet pkey');
+  guideOut.push(plan, pSheet({kind:"Teacher's guide", info:pWk(w), key:true, cls:'bguide', title:`Week ${y.tw}: read-aloud scripts and answers`, sub:pE(y.theme),
+    body:`${guide.join('')}<div class="psec"><span>Answers</span></div>${keys.join('')}`}));
+  return body;
+}
+function bCover(t){ const ws=YEAR.filter(y=>y.term===t), pics=ws.map(y=>y.passage).filter(id=>PIC[id]).slice(0,6);
+  return pSheet({kind:'Learner book', info:`Term ${t} · ${pTermDates(t)}`, cls:'bbook bcover', sec:'cover',
+    body:`<div class="bcv">${PLUME('bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>${pE(TERM_THEMES[t-1])}</span></div></div>
+      <div class="bcvpics">${pics.map(id=>`<img src="${picLocal(id)}"${picPos(id)} alt="" onerror="this.remove()">`).join('')}</div>
+      <div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>
+      <div class="bcvfoot">${bIc('📚')} Reading · ${bIc('✍️')} Writing · ${bIc('👂')} Listening · ${bIc('🎤')} Speaking · ${bIc('🎨')} Drawing</div>`});
+}
+function bHello(){ return `<div class="bhello"><div class="bbub"><b>Hi! I'm Plume.</b> This book is full of reading, writing, spelling, listening and drawing. Each week has the same parts, so you will always know what comes next. Look out for these signs:</div>
+      <div class="blegend">${[['spell','Spelling','New words to learn'],['read','Reading','A text and questions'],['lang','Language','Learn it, then practise it'],['map','Thinking map','Sort your ideas'],['listen','Listening','Listen, then answer'],['draw','Listen and draw','Draw what you hear'],['write','Writing','Plan, write, check'],['quiz','Weekly quiz','Show what you know']].map(([k,n,d])=>`<div class="b-${k}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div></div>`; }
+function bContents(t){ const ws=YEAR.filter(y=>y.term===t);
+  return `<div class="bcontents">${bSec('check','What is in this book')}<table class="ptab bctab"><tr><th class="n">Week</th><th>Dates</th><th>Theme</th><th>Reading</th><th>Writing</th><th class="n">Page</th></tr>${ws.map(y=>`<tr><td class="n"><b>${y.tw}</b></td><td><small>${pRange(y.w)}</small></td><td><b>${pE(y.theme)}</b></td><td>${pE(PS(y.passage).title)}</td><td>${pE(WT(y.write).title)}</td><td class="n bpg" data-pgw="${y.tw}"></td></tr>`).join('')}</table></div>`; }
+function pTermDoc(t, seed){ seed=seed||((DB.bookSeed||{})[t])||t*1009; return withSeed(seed, ()=>pTermBuild(t, seed)); }
+function pTermBuild(t, seed){
+  PRT.book=true; let bodies; const ws=YEAR.filter(y=>y.term===t), guide=[];
+  try { bodies=ws.map(y=>bWeek(y.w, guide)); } finally { PRT.book=false; }
+  const goals=`<div class="bgoals">${bSec('check','My goals for this term')}<div class="bcols"><div><p class="bmini">Three things I want to get better at</p>${pLines(3)}</div><div><p class="bmini">Books I want to read this term</p>${pLines(3)}</div></div></div>`;
+  const P=bPaginate(`<div class="bfront">${bHello()}${bContents(t)}${goals}</div>`+bodies.join(''), ws[0].w);
+  const book=P.pages.map(h=>pSheet({kind:'Learner book', info:`Term ${t}`, cls:'bbook bpg', body:h.replace(/data-pgw="(\d+)"><\/td>/g,(m,k)=>`data-pgw="${k}">${P.weekPage[k]!=null?P.weekPage[k]+2:''}</td>`)}));
+  const gcover=pSheet({kind:"Teacher's guide", info:`Term ${t} · ${pTermDates(t)}`, key:true, cls:'bbook bcover', body:`<div class="bcv">${PLUME('bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>Teacher's guide</span></div></div>
+    <div class="pxprompt"><b>How to use this guide</b>Each week of the learner book has the same parts: spelling, a reading text with questions, language practice, a thinking map, listening, listen and draw, writing, and a weekly quiz and spelling test. For every week this guide has a one-page plan, the texts you read aloud (learners do not have them), and all the answers. Read every listening text and every Listen and draw description twice, at a steady pace. The term test and its memo, and the oral marking sheet, are at the back.</div>
+    <div class="pxprompt"><b>Theme</b>${pE(TERM_THEMES[t-1])}</div>`});
+  const planner=pTermPlanner(t).sheets.map(s=>Object.assign(s,{key:true, h:s.h.replace('class="psheet','class="psheet pkey')}));
+  const test=TESTS.find(x=>x.term===t && !x.check), tdoc=test?pTestDoc(test).sheets.map(s=>Object.assign(s,{key:true, h:s.key?s.h:s.h.replace('class="psheet','class="psheet pkey')})):[];
+  const orals=pOralDoc(t).sheets.filter(s=>s.key);
+  return {title:`Term ${t}: learner book and teacher's guide`, labels:{learner:'🖨️ Print the learner book', memo:"🖨️ Print the teacher's guide"},
+    sheets:[bCover(t), ...book, gcover, ...planner, ...guide, ...tdoc, ...orals],
+    regen:()=>{ const s=Math.floor(Math.random()*1e9)+1; (DB.bookSeed||(DB.bookSeed={}))[t]=s; save(); return pTermDoc(t, s); }};
+}
+/* ----- Laying out the learner book page by page, in this browser, so no page is left half empty -----
+   Every block is measured at print size, packed onto A4 pages, and any space left at the foot of a page
+   becomes a doodle corner, a joke or a word activity. The same seed always gives the same book. */
+function withSeed(seed, fn){ const old=Math.random; let s=(seed>>>0)||1;
+  Math.random=()=>{ s^=s<<13; s>>>=0; s^=s>>>17; s^=s<<5; s>>>=0; return s/4294967296; };
+  try { return fn(); } finally { Math.random=old; } }
+const MM = 96/25.4;
+const B_JOKES = [
+ ["What has hands but cannot clap?","A clock!"],["Why is the letter A like a flower?","Because a B comes after it!"],["What do you call a sleeping dinosaur?","A dino-snore!"],
+ ["Why does a heron stand on one leg?","If it lifted the other one, it would fall over!"],["What do you call a bear with no teeth?","A gummy bear!"],["Why can't a bicycle stand up on its own?","Because it is two tired!"],
+ ["Why did the cookie go to the doctor?","Because it felt crummy!"],["What do you call a fish with no eyes?","A fsh!"],["Why was the maths book sad?","It had too many problems."],
+ ["What do elves learn at school?","The elf-abet!"],["Which word is spelt wrong in every dictionary?","Wrong!"],["What did one wall say to the other wall?","I'll meet you at the corner!"],
+ ["Why did the teacher wear sunglasses?","Because her class was so bright!"],["What is the longest word in English?","Smiles: there is a mile between the first and last letter!"],
+ ["What runs but never walks?","A river!"],["What has a neck but no head?","A bottle!"],["What gets wetter the more it dries?","A towel!"],["Why did the student eat his homework?","The teacher said it was a piece of cake!"],
+ ["What kind of tree fits in your hand?","A palm tree!"],["What has many keys but cannot open a door?","A piano!"],["Why are fish so clever?","Because they live in schools!"],
+ ["What do you call a dog that does magic?","A labracadabrador!"],["How do you make the number one disappear?","Add a G and it's gone!"],["What did the pencil say to the paper?","Write on!"]
+];
+const B_DOODLES = [
+ 'Draw Plume the heron doing your favourite hobby.','Draw yourself as a superhero whose power is perfect spelling. What is your superhero name?','Design a new book cover for this week\'s reading text.',
+ 'Draw a comic strip with three boxes about something funny that happened this week.','Draw your dream bedroom from above, and label five things in it.','Draw your favourite animal, and write three adjectives around it.',
+ 'Invent a new creature. Draw it, give it a name, and label its special features.','Draw the view from your classroom window.','Draw a robot that could help you with your homework. Label its parts.',
+ 'Draw a map of an island where treasure is hidden. Add a key.','Draw your family or your friends as animals. Which animal is each person, and why?','Draw what you think your school will look like in 100 years.',
+ 'Draw your favourite meal on a plate, and write a mouth-watering caption.','Draw a poster for a club you would love to start at school.','Draw a book character you love, and give them a speech bubble.',
+ 'Design a postage stamp that shows something special about South Africa.','Draw a new flavour of ice cream. What is it called, and what is in it?','Draw a scene from a dream you remember.'
+];
+function bFiller(h, n, w){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1], hm=h/MM;
+  const box=(k, title, body, cls='')=>`<div class="bfill ${cls}">${bSec(k, title)}${body}</div>`;
+  if (hm<42){ const j=B_JOKES[n%B_JOKES.length]; return box('check','Joke corner',`<div class="bjoke"><b>${pE(j[0])}</b><span>${pE(j[1])}</span></div>`,'small'); }
+  if (hm<62 && n%2) return box('spell','Bubble letters',`<p class="bfp">Write your favourite word from this week (${pE(sw.words.slice(0,3).map(x=>x[0]).join(', '))}…) in big bubble letters. Colour it in!</p><div class="bfspace"></div>`);
+  if (hm<62) return box('lang','Word collector',`<p class="bfp">Write a new word you learnt this week, what it means, and a sentence that uses it.</p>${pLines(Math.max(1, Math.floor((hm-24)/8.5)))}`);
+  const d=n%3===0?`Draw something from “${pE(PS(y.passage).title)}”.`:B_DOODLES[n%B_DOODLES.length];
+  return box('draw','Doodle corner',`<p class="bfp">${pE(d)}</p><div class="bfspace"></div>`);
+}
+/* Break the book's HTML into blocks that must stay whole; headings and instructions stick to what follows.
+   Reading texts and writing lines may run on to the next page: their parts are re-wrapped on each page. */
+function bUnits(root){ const out=[], SPLIT=['pblk','pblock2'], BOX=['ppsg','plines'], GLUE=['bneed','pinst','psec','bmini','bwstart']; let id=0;
+  const walk=el=>[...el.children].forEach(c=>{
+    if (SPLIT.some(k=>c.classList.contains(k))) walk(c);
+    else if (BOX.some(k=>c.classList.contains(k)) && c.children.length>2){ const bid=++id, tag=c.tagName.toLowerCase(), open=`<${tag} class="${c.className} bpart">`, kids=[...c.children];
+      kids.forEach((k,i)=>out.push({el:k, box:bid, open, close:`</${tag}>`, first:i===0, last:i===kids.length-1, glue:k.classList.contains('ppsgh')||k.tagName==='FIGURE'})); }
+    else out.push({el:c, glue:GLUE.some(k=>c.classList.contains(k))});
+  });
+  walk(root);
+  // paragraphs that sit beside a floated picture stay with the picture
+  out.forEach(u=>{ if (u.el.tagName==='FIGURE'){ const fb=u.el.getBoundingClientRect().bottom; out.filter(v=>v.box===u.box && !v.last && v.el.getBoundingClientRect().top<fb).forEach(v=>v.glue=true); } });
+  return out;
+}
+function bPaginate(html, w0){
+  const box=document.createElement('div'); box.className='pdoc bmeasure';
+  box.innerHTML=`<section class="psheet bbook">${pHead('Learner book','Term')}<div class="bmbody">${html}</div>${pFoot()}</section>`;
+  document.body.appendChild(box);
+  try {
+    const sh=box.querySelector('.psheet'), body=box.querySelector('.bmbody'), units=bUnits(body);
+    const chrome=sh.getBoundingClientRect().height-body.getBoundingClientRect().height, Hbox=277*MM-chrome-2*MM, H=Hbox*(window.BOOK_PACK||1)-4*MM;
+    const tops=units.map(u=>u.el.getBoundingClientRect().top), end=body.getBoundingClientRect().bottom;
+    units.forEach((u,i)=>{ u.h=(i+1<units.length?tops[i+1]:end)-tops[i]; u.mt=parseFloat(getComputedStyle(u.el).marginTop)||0; const b=u.el.querySelector&&u.el.querySelector('.bwnum b'); u.wk=b?+b.textContent:0;
+      const d=u.el.querySelector&&u.el.querySelector('.bdraw.big'), m=u.el.querySelector&&u.el.querySelector('.pmap');
+      if (d){ u.draw=d.getBoundingClientRect().height; u.give=u.draw-55*MM; } else if (m){ u.map=m.getBoundingClientRect().height; u.give=Math.max(0, u.map-60*MM); }
+      else if (u.el.querySelector&&u.el.querySelector('.bdraw.grow')) u.stretch=true; });
+    const groups=[]; let g=null;
+    units.forEach(u=>{ if (!g) g={us:[], h:0}; g.us.push(u); g.h+=u.h; if (!u.glue){ groups.push(g); g=null; } }); if (g) groups.push(g);
+    const start=gr=>{ const u=gr.us[0]; return u.box && !u.first ? 7*MM : u.mt; };   // a text continued from the last page needs its box top again
+    const pages=[]; let cur=[], used=0;
+    const give=gr=>gr.us.reduce((a,u)=>a+(u.give||0),0);
+    groups.forEach(gr=>{ if (cur.length && used+gr.h>H){ const over=used+gr.h-H; if (give(gr)>=over){ gr.us.find(u=>u.give).cut=over; cur.push(gr); used=H; return; } let carry=null; if (cur.length>1 && cur[cur.length-1].us[0].wk){ carry=cur.pop(); used-=carry.h; }   // a week's opening banner never ends a page
+        pages.push({gs:cur, used}); cur=[]; if (carry){ used=start(carry)+carry.h; cur.push(carry); } }
+      if (!cur.length) used=start(gr); cur.push(gr); used+=gr.h; });
+    if (cur.length) pages.push({gs:cur, used});
+    let wk=w0, n=0; const weekPage={};
+    const out=pages.map((p,i)=>{ const els=p.gs.flatMap(x=>x.us); let open=0, h='', left=Hbox-p.used;
+      const grow=els.find(u=>u.draw)||[...els].reverse().find(u=>u.stretch), html=u=>{ let s=u.el.outerHTML;
+        if (u.stretch && u===grow && left>=8*MM){ const hh=u.h-u.mt+left-6*MM; left=0; s=s.replace(/^<div class="([^"]*)"/, `<div class="$1" style="min-height:${(hh/MM).toFixed(1)}mm"`); }
+        if (u.draw){ const add=u===grow && left>=8*MM ? left-6*MM : 0, hh=u.draw-(u.cut||0)+add; if (add) left=0; s=s.replace('class="bdraw big"', `class="bdraw big" style="min-height:0;height:${(hh/MM).toFixed(1)}mm"`); }
+        else if (u.map && u.cut) s=s.replace('class="pmap"', `class="pmap" style="max-height:${((u.map-u.cut)/MM).toFixed(1)}mm"`);
+        return s; };
+      els.forEach(u=>{ if (u.wk){ wk=w0-1+u.wk; if (!(u.wk in weekPage)) weekPage[u.wk]=i; }
+        if (open && u.box!==open.box){ h+=open.close; open=0; }
+        if (u.box && !open){ open=u; h+=u.open.replace('bpart', u.first?'bpart':'bpart bcont'); }
+        h+=html(u); if (u.box && u.last){ h+=u.close; open=0; } });
+      if (open) h+=open.close;
+      if (p.used>H+2*MM) console.warn('Heron book: page', i+1, 'is too full');
+      const fill=left>=26*MM ? bFiller(left-6*MM, n++, wk) : '<div class="bfill none"></div>';   // left is 0 when a drawing box took the space
+      return `<div class="bpage" style="height:${(Hbox/MM).toFixed(1)}mm"><div class="bpu">${h}</div>${fill}</div>`; });
+    return {pages:out, weekPage};
+  } finally { box.remove(); }
+}
+async function bFontsReady(){ try { await Promise.all(['400 10pt Lexend','600 10pt Lexend','700 10pt Lexend','700 12pt "Libre Baskerville"','700 12pt "Baloo 2"','800 12pt "Baloo 2"'].map(f=>document.fonts.load(f))); await document.fonts.ready; } catch(e){} }
 /* ----- Class novel study books: stand-alone, so they can be used in any term ----- */
 const NOVEL_RX = /Narnia|Lucy|Edmund|Aslan|Witch|Tumnus|Pevensie|wardrobe|Danny|Hazell|Lancaster|Clipstone|Spencer|Sleeping Beauty|Horse-hair|Sticky Hat|pheasant|Billy|Vusi|Jabu|Surina|Thandi|Karel|Piet|Schalk|Bokkie|Moamba|Lebadi|Hornblower|the boy\b|kings and queens|Father Christmas|Deeper Magic|Stone Table|the battle|the plan|game drive|the characters|three books/i;
 function pNovelDoc(ti){ const n=NOVELS[ti], keys=[], T=n.term-1; let num=1;
@@ -10156,7 +10434,7 @@ function openDoc(doc){
   const sheets=doc.sheets.filter(s=>PRT.teacher||!s.key), hasKey=sheets.some(s=>s.key);
   const ov=document.createElement('div'); ov.id='pover';
   ov.innerHTML=`<div class="pwrap"><div class="ptool noprint"><div class="title"><button class="x" id="pxk" aria-label="Back">←</button><h2 class="grow">🖨️ ${pE(doc.title)}</h2></div>
-    <div class="card"><div class="pbtns">${hasKey?`<button class="btn gold" id="pgo">🖨️ Print for learners</button><button class="btn navy" id="pmemo">🖨️ Print the memo</button>`:`<button class="btn gold" id="pgo">🖨️ Print</button>`}${doc.regen?'<button class="btn ghost" id="pnew">🔀 New questions</button>':''}</div>
+    <div class="card"><div class="pbtns">${hasKey?`<button class="btn gold" id="pgo">${(doc.labels||{}).learner||'🖨️ Print for learners'}</button><button class="btn navy" id="pmemo">${(doc.labels||{}).memo||'🖨️ Print the memo'}</button>`:`<button class="btn gold" id="pgo">🖨️ Print</button>`}${doc.regen?'<button class="btn ghost" id="pnew">🔀 New questions</button>':''}</div>
       ${doc.secs&&doc.secs.length>1?`<details class="mt8"><summary class="small b">Choose what to print (${doc.secs.length})</summary><div class="pchecks">${doc.secs.map(([k,l])=>`<label><input type="checkbox" data-ps="${k}" checked> ${pE(l)}</label>`).join('')}</div></details>`:''}
       <p class="small muted mt8">In the print box: choose <b>A4</b>, switch <b>off</b> “Headers and footers”, and switch <b>on</b> “Background graphics”. Choose “Save as PDF” to keep a copy.${hasKey?' The memo pages (marked “Teacher copy”) print separately.':''}</p></div></div>
     <div class="pdoc" id="pdoc">${sheets.map(s=>s.h).join('')}</div></div>`;
@@ -10200,7 +10478,7 @@ function screenPrintCentre(back){
      <select class="name" id="pcw">${YEAR.map(y=>opt(y.w, `T${y.term} W${y.tw} · ${y.theme}`, y.w===w)).join('')}</select>
      <div class="pbtns mt8"><button class="btn gold" id="pcweek">Open the week's worksheets</button><button class="btn ghost" id="pcwp">Week plan</button></div></div>
    <div class="card mt"><b>📝 Tests and checks</b><p class="small muted">Question paper and memorandum, 30 marks each.</p><div class="pbtns">${[CHECKS[0], ...TESTS, CHECKS[1]].map(t=>`<button class="btn ghost" data-pt="${t.id}">${pE(t.title)}</button>`).join('')}</div></div>
-   <div class="card mt"><b>📘 Term workbooks</b><p class="small muted">Every week of the term in one booklet: spelling, reading, language, thinking maps, writing, quizzes and spelling tests. “Print for learners” leaves out the answers; “Print the memo” prints only the answers.</p><div class="pbtns">${[1,2,3].map(t=>`<button class="btn gold" data-ptb="${t}">📘 Term ${t}</button>`).join('')}</div></div>
+   <div class="card mt"><b>📘 Term books</b><p class="small muted">A learner book for each term (every week: spelling, reading, language, thinking map, listening, listen and draw, writing, quiz and spelling test) and a matching teacher's guide with the week plans, the read-aloud scripts and all the answers. Print both from the same copy so the answers match.</p><div class="pbtns">${[1,2,3].map(t=>`<button class="btn gold" data-ptb="${t}">📘 Term ${t}</button>`).join('')}</div></div>
    <div class="card mt"><b>📚 Class novel study books</b><p class="small muted">${featOn('novel')?'':'On standby: the novels are switched off in the Switchboard, but you can still print these. '}Reading plan, words to know, questions for every part, thinking maps, writing tasks, a review and an answer key.</p><div class="pbtns">${NOVELS.map((n,i)=>`<button class="btn ghost" data-pn="${i}">${n.icon} ${pE(n.title)}</button>`).join('')}</div></div>
    <div class="card mt"><b>👂 Listening</b><p class="small muted">Learner answer sheet, plus your script and memo.</p><select class="name" id="pcl">${[1,2,3].map(t=>`<optgroup label="Term ${t}">${LISTEN.filter(x=>x.term===t).map(x=>opt(x.id, `${x.title} (${x.kind})`)).join('')}</optgroup>`).join('')}</select><button class="btn ghost w100 mt8" id="pclgo">Open</button></div>
    <div class="card mt"><b>🎤 Orals</b><p class="small muted">Task cards and a marking sheet with your class list.</p><div class="pbtns">${[1,2,3].map(t=>`<button class="btn ghost" data-po="${t}">Term ${t}</button>`).join('')}</div></div>
@@ -10216,7 +10494,7 @@ function screenPrintCentre(back){
   $('#pcweek').onclick=()=>openDoc(pWeekDoc(+$('#pcw').value)); $('#pcwp').onclick=()=>{ const w=+$('#pcw').value; openDoc({title:`Week ${YEAR[w-1].tw} plan`, sheets:[pWeekPlanSheet(w)]}); };
   $$('[data-pt]').forEach(b=>b.onclick=()=>openDoc(pTestDoc(TBY(b.dataset.pt))));
   $$('[data-pn]').forEach(b=>b.onclick=()=>openDoc(pNovelDoc(+b.dataset.pn)));
-  $$('[data-ptb]').forEach(b=>b.onclick=()=>{ busy('Making the workbook…'); setTimeout(()=>{ try { openDoc(pTermDoc(+b.dataset.ptb)); } finally { busy(); } }, 60); });
+  $$('[data-ptb]').forEach(b=>b.onclick=async()=>{ busy('Making the term book…'); await bFontsReady(); try { openDoc(pTermDoc(+b.dataset.ptb)); } finally { busy(); } });
   $('#pclgo').onclick=()=>openDoc(pListenDoc($('#pcl').value));
   $$('[data-po]').forEach(b=>b.onclick=()=>openDoc(pOralDoc(+b.dataset.po)));
   $('#pcsgo').onclick=()=>openDoc(pSkillDoc($('#pcs').value)); $('#pchb').onclick=()=>openDoc(pHandbookDoc());
@@ -11592,7 +11870,7 @@ function screenInstall(back){
 }
 /* ---------- Icons: Microsoft Fluent Emoji (MIT licence), in emoji/. Emoji in the app are shown as these pictures so they look the same
    on every tablet, phone and laptop. The emoji character stays in the text (for reading aloud, copying and printing). ---------- */
-const EMO_KEYS = new Set(["1f195","1f602","1f1ff-1f1e6","1f305","1f308","1f309","1f30a","1f30b","1f311","1f315","1f319","1f31f","1f324","1f326","1f327","1f331","1f333","1f338","1f33e","1f33f","1f34e","1f353","1f372","1f382","1f388","1f389","1f392","1f393","1f397","1f399","1f39b","1f3a4","1f3a7","1f3a8","1f3ad","1f3af","1f3b2","1f3b5","1f3c1","1f3c3","1f3c5","1f3c6","1f3ca","1f3cf","1f3d6","1f3da","1f3de","1f3e0","1f3eb","1f3f3","1f406","1f407","1f408","1f409","1f40a","1f40d","1f415","1f418","1f419","1f41d","1f422","1f423","1f424","1f426","1f427","1f42d","1f436","1f438","1f440","1f441","1f442","1f443","1f445","1f447","1f449","1f44b","1f44d","1f44e","1f44f","1f451","1f465","1f466","1f468-200d-1f469-200d-1f467-200d-1f466","1f46a","1f46b","1f475","1f47b","1f48e","1f494","1f4a1","1f4a5","1f4a6","1f4a7","1f4a8","1f4ac","1f4ad","1f4af","1f4bb","1f4be","1f4c4","1f4c5","1f4c8","1f4ca","1f4cb","1f4cc","1f4cd","1f4d0","1f4d2","1f4d4","1f4d6","1f4d8","1f4da","1f4dc","1f4dd","1f4e1","1f4e2","1f4e3","1f4e4","1f4e5","1f4e6","1f4f0","1f4f1","1f4fd","1f500","1f501","1f504","1f506","1f507","1f508","1f50a","1f50d","1f50e","1f510","1f512","1f514","1f520","1f522","1f524","1f525","1f527","1f528","1f52c","1f52d","1f54a","1f56f","1f575","1f576","1f590","1f5a8","1f5bc","1f5d1","1f5d3","1f5e3","1f5fa","1f603","1f60e","1f631","1f634","1f642","1f648","1f64b","1f680","1f682","1f68c","1f6a2","1f6aa","1f6cd","1f6e0","1f7e2","1f7f0","1f90d","1f914","1f916","1f91d","1f929","1f92b","1f941","1f945","1f947","1f948","1f949","1f957","1f977","1f978","1f981","1f982","1f987","1f989","1f98a","1f98b","1f98f","1f992","1f99f","1f9a4","1f9a9","1f9b4","1f9b8","1f9ba","1f9cc","1f9cd","1f9d9","1f9e0","1f9e5","1f9e9","1f9ed","1f9f0","1f9f1","1fa79","1fa84","1fa99","1fa9e","1fab6","1faba","1fae7","2194","21a9","23e9","23ea","23f0","23f1","23f3","23f8","23f9","25b6","25c0","2600","2601","2614","2620","267b","2694","2696","2699","26a0","26a1","26aa","26bd","26c8","26f0","2705","2709","270b","270d","270f","2728","274c","2753","2764","2795","27a1","2b07","2b1c","2b50","2b55"]);
+const EMO_KEYS = new Set(["1f195","1f602","1f610","1f60a","1f58d","1f615","1f1ff-1f1e6","1f305","1f308","1f309","1f30a","1f30b","1f311","1f315","1f319","1f31f","1f324","1f326","1f327","1f331","1f333","1f338","1f33e","1f33f","1f34e","1f353","1f372","1f382","1f388","1f389","1f392","1f393","1f397","1f399","1f39b","1f3a4","1f3a7","1f3a8","1f3ad","1f3af","1f3b2","1f3b5","1f3c1","1f3c3","1f3c5","1f3c6","1f3ca","1f3cf","1f3d6","1f3da","1f3de","1f3e0","1f3eb","1f3f3","1f406","1f407","1f408","1f409","1f40a","1f40d","1f415","1f418","1f419","1f41d","1f422","1f423","1f424","1f426","1f427","1f42d","1f436","1f438","1f440","1f441","1f442","1f443","1f445","1f447","1f449","1f44b","1f44d","1f44e","1f44f","1f451","1f465","1f466","1f468-200d-1f469-200d-1f467-200d-1f466","1f46a","1f46b","1f475","1f47b","1f48e","1f494","1f4a1","1f4a5","1f4a6","1f4a7","1f4a8","1f4ac","1f4ad","1f4af","1f4bb","1f4be","1f4c4","1f4c5","1f4c8","1f4ca","1f4cb","1f4cc","1f4cd","1f4d0","1f4d2","1f4d4","1f4d6","1f4d8","1f4da","1f4dc","1f4dd","1f4e1","1f4e2","1f4e3","1f4e4","1f4e5","1f4e6","1f4f0","1f4f1","1f4fd","1f500","1f501","1f504","1f506","1f507","1f508","1f50a","1f50d","1f50e","1f510","1f512","1f514","1f520","1f522","1f524","1f525","1f527","1f528","1f52c","1f52d","1f54a","1f56f","1f575","1f576","1f590","1f5a8","1f5bc","1f5d1","1f5d3","1f5e3","1f5fa","1f603","1f60e","1f631","1f634","1f642","1f648","1f64b","1f680","1f682","1f68c","1f6a2","1f6aa","1f6cd","1f6e0","1f7e2","1f7f0","1f90d","1f914","1f916","1f91d","1f929","1f92b","1f941","1f945","1f947","1f948","1f949","1f957","1f977","1f978","1f981","1f982","1f987","1f989","1f98a","1f98b","1f98f","1f992","1f99f","1f9a4","1f9a9","1f9b4","1f9b8","1f9ba","1f9cc","1f9cd","1f9d9","1f9e0","1f9e5","1f9e9","1f9ed","1f9f0","1f9f1","1fa79","1fa84","1fa99","1fa9e","1fab6","1faba","1fae7","2194","21a9","23e9","23ea","23f0","23f1","23f3","23f8","23f9","25b6","25c0","2600","2601","2614","2620","267b","2694","2696","2699","26a0","26a1","26aa","26bd","26c8","26f0","2705","2709","270b","270d","270f","2728","274c","2753","2764","2795","27a1","2b07","2b1c","2b50","2b55"]);
 const EMO_RE = /\p{RI}\p{RI}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)[\u{1F3FB}-\u{1F3FF}]?(?:\u200D(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F?)[\u{1F3FB}-\u{1F3FF}]?)*/gu;
 const EMO_ANY = /\p{RI}|\p{Emoji_Presentation}|\uFE0F/u;
 const emoKey = e => [...e].filter(ch=>ch!=='\uFE0F').map(ch=>ch.codePointAt(0).toString(16).padStart(4,'0')).join('-');
