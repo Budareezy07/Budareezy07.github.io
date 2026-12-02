@@ -855,65 +855,104 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .pbookcover .psub{text-align:center;font-size:11.5pt;margin-bottom:8mm}
 .pbookname{display:flex;gap:8mm;margin:4mm 0 8mm;font-size:12pt;font-weight:700;color:#1f2756}.pbookname span{display:flex;align-items:flex-end;gap:3mm;flex:2}.pbookname span:last-child{flex:1}.pbookname i{flex:1;border-bottom:1.4px solid #1d2433;height:7mm}
 .pbooktoc td,.pbooktoc th{font-size:8.8pt;padding:1.2mm 1.8mm}
-/* Learner books and teacher's guides */
-.bbook{font-size:10.2pt}.bbook *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* Learner books, extension books and teacher's guides */
+.bbook{font-size:11.5pt;line-height:1.42}.bbook .pt{font-size:inherit}.bbook *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bbook .pinst{font-size:10.6pt}.bbook .pq{margin:0 0 4.6mm}.bbook .pqp{margin-bottom:1.6mm}.bbook .popts{gap:1.8mm 6mm}.bbook .popts.cw{font-size:10.6pt;gap:1.6mm 5mm}
+.bbook .pol{width:5.8mm;height:5.8mm;font-size:9pt}.bbook .plines i{height:9mm}.bbook .plines.tall i{height:9.4mm}.bbook .psent{font-size:12.5pt}.bbook .pbank{font-size:12pt}
+.bbook .ptab th{font-size:10pt}.bbook .ptab td{font-size:11pt}.bbook .ppsgh b{font-size:14pt}.bbook .pans i{height:8mm}.bbook .pcheck{font-size:10.6pt}
+.bbook .psec{font-size:11.5pt;background:#f5f0ff;border-left-color:#7c3aed;color:#4c1d95}.bbook .pxprompt{font-size:12pt;border-color:#f59e0b;background:#fffaf0}.bbook .pxprompt b{color:#b45309}
+.bbook .ppsg{border-color:#bfe3c9;background:#fbfefc;border-width:1.6px;border-radius:3mm}.bbook .ppsgh span{color:#15803d}.bbook .ppic img{height:46mm;border-radius:2.5mm}
 .bic{width:1.3em;height:1.3em;vertical-align:-.3em;object-fit:contain;display:inline-block}
-.bsh{display:flex;align-items:center;gap:2.4mm;margin:5mm 0 2.4mm;padding:1.5mm 3.2mm;border-radius:3mm;background:var(--t);border-left:5px solid var(--c);break-after:avoid;break-inside:avoid}
-.bsh b{flex:1;color:var(--c);font-size:11.6pt;font-weight:800;font-family:'Baloo 2','Lexend',sans-serif;letter-spacing:.01em}.bsh span{font-size:8.6pt;color:#4b5563;font-weight:600;text-align:right}.bsh span b{color:#1d2433;font-size:9.4pt;font-family:'Lexend',sans-serif}
-.bsh .bic{width:6.5mm;height:6.5mm}
+.bdood{width:8mm;height:8mm;fill:#fde68a;stroke:#f59e0b;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;flex:none}.bdood .dk{fill:#92400e;stroke:none}
+.bsh{display:flex;align-items:center;gap:2.4mm;margin:5mm 0 2.6mm;padding:1.6mm 3.2mm;border-radius:4mm;background:var(--t);border:2px solid var(--c);break-after:avoid;break-inside:avoid}
+.bsh>b{flex:1;color:var(--c);font-size:14pt;font-weight:800;font-family:'Baloo 2','Lexend',sans-serif;line-height:1.15}.bsh>span{font-size:9.4pt;color:#4b5563;font-weight:600;text-align:right}.bsh>span b{color:#1d2433;font-size:10.4pt;font-family:'Lexend',sans-serif}
+.bsh .bic{width:8.5mm;height:8.5mm}.bsh .bshd{width:7mm;height:7mm;fill:#fff;stroke:var(--c);opacity:.75}
 .b-spell{--c:#2563eb;--t:#e8f0fe}.b-read{--c:#15803d;--t:#e7f6ec}.b-deep{--c:#0f766e;--t:#e3f5f3}.b-qm{--c:#4f46e5;--t:#eceafd}.b-lang{--c:#7c3aed;--t:#f1eafe}
 .b-map{--c:#0891b2;--t:#e2f5fa}.b-listen{--c:#db2777;--t:#fde8f2}.b-draw{--c:#ea580c;--t:#fff0e6}.b-write{--c:#b45309;--t:#fff5e0}.b-model{--c:#8a7637;--t:#f7f2e3}
-.b-oral{--c:#dc2626;--t:#fdecec}.b-quiz{--c:#1d4ed8;--t:#e6edfb}.b-test{--c:#1f2756;--t:#eceef5}.b-check{--c:#15803d;--t:#e9f8ee}
-.bweek{position:relative;border:2px solid #1f2756;border-radius:4mm;overflow:hidden;margin:7mm 0 3mm;break-inside:avoid}
-.bmark{position:absolute;left:2mm;top:2mm;font-size:2px;color:#fff;line-height:1}
-.bwtop{display:flex;align-items:center;gap:4mm;background:linear-gradient(90deg,#1f2756,#3049a8);color:#fff;padding:2.4mm 4mm}
-.bwnum{width:17mm;height:17mm;border-radius:50%;background:#f5b301;color:#1f2756;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1}
-.bwnum small{font-size:6.6pt;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.bwnum b{font-size:21pt;font-family:'Baloo 2',sans-serif}
-.bwtt{flex:1;display:flex;flex-direction:column}.bwtt small{font-size:8.4pt;opacity:.85;letter-spacing:.04em}.bwtt b{font-family:'Baloo 2',sans-serif;font-size:19pt;line-height:1.1}
-.bwplume{width:17mm;height:17mm;flex:none;background:#fff;border-radius:50%;padding:1mm}
-.bwbody{display:flex;gap:4mm;padding:3mm 4mm;background:#f6f8fd;align-items:center}
-.bwpic{width:50mm;height:34mm;object-fit:cover;border-radius:3mm;flex:none}
-.bwgoals{flex:1}.bwgoals>b{font-size:10.4pt;color:#1f2756;font-family:'Baloo 2',sans-serif}
-.bwgoals ul{list-style:none;margin:1mm 0 0;padding:0;columns:2;column-gap:4mm}.bwgoals li{display:flex;gap:1.6mm;align-items:flex-start;font-size:8.8pt;margin:.9mm 0;break-inside:avoid;line-height:1.3}.bwgoals li .bic{width:4.6mm;height:4.6mm;flex:none}
-.bwstart{break-inside:avoid}
+.b-oral{--c:#dc2626;--t:#fdecec}.b-quiz{--c:#1d4ed8;--t:#e6edfb}.b-test{--c:#1f2756;--t:#eceef5}.b-check{--c:#15803d;--t:#e9f8ee}.b-puzzle{--c:#0e7490;--t:#e0f7fb}.b-gold{--c:#a16207;--t:#fef6dc}.b-idea{--c:#9333ea;--t:#f6edfe}
+/* page header and footer for the books */
+.bhd{display:flex;align-items:center;gap:3mm;padding-bottom:2mm;margin-bottom:4mm;border-bottom:3px solid #f5b301}
+.bhd .pcrest{width:10mm;height:10mm}.bhds{flex:1;display:flex;flex-direction:column;line-height:1.15}.bhds b{font-family:'Baloo 2',sans-serif;font-size:13pt;color:#1f2756}.bhds span{font-size:7.4pt;color:#6b7280;letter-spacing:.08em;text-transform:uppercase}
+.bhdd{width:7mm;height:7mm}.btab{background:#1f2756;color:#fff;border-radius:99px;padding:1.2mm 4.2mm;font:700 11pt 'Baloo 2',sans-serif;white-space:nowrap}
+.bft{display:flex;align-items:center;justify-content:center;gap:3mm;margin-top:4mm;padding-top:1.4mm;border-top:1.6px dashed #c7d2fe;font-size:8pt;color:#6b7280}.bftd{width:5mm;height:5mm}
+/* week opener */
+.bweek{border:2.4px solid #1f2756;border-radius:5mm;overflow:hidden;margin:6mm 0 3mm;break-inside:avoid}
+.bwtop{position:relative;display:flex;align-items:center;gap:4mm;background:linear-gradient(90deg,#1f2756,#3049a8);color:#fff;padding:3mm 4mm;min-height:24mm}
+.bwtop .bdood{position:absolute;fill:none;stroke:rgba(255,255,255,.3)}.bwd1{left:42%;top:1.5mm;width:7mm;height:7mm}.bwd2{left:58%;bottom:1.5mm;width:6mm;height:6mm}.bwd3{left:70%;top:2mm;width:6mm;height:6mm}
+.bwnum{width:19mm;height:19mm;border-radius:50%;background:#f5b301;color:#1f2756;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1;box-shadow:0 0 0 1.4mm rgba(255,255,255,.25)}
+.bwnum small{font-size:7pt;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.bwnum b{font-size:24pt;font-family:'Baloo 2',sans-serif}
+.bwtt{flex:1;display:flex;flex-direction:column;position:relative}.bwtt small{font-size:9pt;opacity:.85}.bwtt b{font-family:'Baloo 2',sans-serif;font-size:22pt;line-height:1.05}
+.bwcart{width:22mm;height:22mm;object-fit:contain;flex:none;filter:drop-shadow(0 1mm 0 rgba(0,0,0,.18))}
+.bwtop.small{min-height:18mm;padding:2mm 4mm}.bwtop.small .bwnum{width:15mm;height:15mm}.bwtop.small .bwnum b{font-size:18pt}.bwtop.small .bwtt b{font-size:17pt}.bwtop.small .bwcart{width:16mm;height:16mm}
+.bwbody{display:flex;gap:4mm;padding:2.6mm 4mm;background:#f6f8fd;align-items:center}
+.bwgoals{flex:1}.bwgoals>b{font-size:12pt;color:#1f2756;font-family:'Baloo 2',sans-serif}
+.bwgoals ul{list-style:none;margin:1mm 0 0;padding:0;columns:2;column-gap:5mm}.bwgoals li{display:flex;gap:1.6mm;align-items:flex-start;font-size:10.2pt;margin:1mm 0;break-inside:avoid;line-height:1.3}.bwgoals li .bic{width:5mm;height:5mm;flex:none}
+.bwplume{width:24mm;height:24mm;flex:none}
+.bxweek{margin:6mm 0 2mm;border-radius:5mm;overflow:hidden;border:2.4px solid #1f2756;break-inside:avoid}
+/* layout helpers */
 .bcols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:stretch}.bcols.b55{grid-template-columns:1.2fr 1fr}.bcols.b60{grid-template-columns:1.4fr 1fr}
-.bcolf{display:flex;flex-direction:column}.bcols .bsh{margin-top:2mm}
-.bdraw{border:2px dashed #f59e0b;border-radius:4mm;min-height:38mm;padding:1.6mm 2.6mm;background:#fffdf7;break-inside:avoid}
-.bdraw span{font-size:8.4pt;color:#9a3412;font-weight:600}.bdraw .bic{width:4.5mm;height:4.5mm}.bdraw.grow{flex:1;margin-top:2mm}.bdraw.big{min-height:96mm}
-.bmini{font-weight:700;color:#1f2756;margin:3mm 0 1.2mm;font-size:10pt;break-after:avoid}.bmini small{font-weight:500;color:#6b7280}.bmini .bic{width:5mm;height:5mm}
-.bspell{margin-top:0}.bspell td{height:6.6mm;padding:.5mm 2mm}.bspell th{padding:1mm 2mm}.bspell th:nth-child(2){width:28mm}.bspell th:nth-child(3){min-width:30mm}
-.bqm>div{border:1px solid #d6daf5;border-radius:2.5mm;padding:1.4mm 2.6mm 2mm;margin-bottom:2mm;break-inside:avoid}.bqm>div>b{color:#4f46e5;font-size:9.6pt}.bqm small{color:#6b7280;font-size:8pt}
-.bqml{display:flex;align-items:flex-end;gap:2mm;margin-top:1.2mm}.bqml span{font-size:8pt;font-weight:700;color:#4f46e5;white-space:nowrap}.bqml i{flex:1;border-bottom:1px solid #a3abb9;height:6.6mm}
-.bmapw{break-inside:avoid}.bmapw .pmap{max-height:92mm}
-.bnotes{border:1.4px solid #f5c2da;border-radius:2.5mm;padding:1.2mm 3mm .5mm;margin-bottom:3mm;break-inside:avoid}.bnotes b{font-size:8.6pt;color:#db2777}.bnotes .plines i{height:7.4mm}
-.bmodc{display:grid;grid-template-columns:1.6fr 1fr;gap:4mm;border:1px solid #e6dcc0;border-radius:3mm;padding:3mm 3.4mm;background:#fffdf6;font-size:9.2pt;break-inside:avoid;line-height:1.38}
-.bmt>b{display:block;font-family:'Libre Baskerville',Georgia,serif;margin-bottom:1.2mm;color:#1f2756}.bmt p{margin:0 0 1.5mm}
-.bmn>b{color:#8a7637;font-size:7.8pt;text-transform:uppercase;letter-spacing:.1em}.bmn ul{margin:1mm 0 0;padding-left:4mm;font-size:8.7pt}.bmn li{margin-bottom:1.1mm}
-.bplan{margin-top:0}.bplan td{height:10.5mm}.bplan th{width:46mm;font-weight:600}
-.pcheck.one{grid-template-columns:1fr;gap:1.4mm}
-.btestl{columns:3;column-gap:8mm;padding-left:7mm;margin:1mm 0}.btestl li{break-inside:avoid;padding:.5mm 0;font-weight:700;color:#1f2756}.btestl li i{display:block;height:7mm;border-bottom:1px solid #a3abb9}
-.bself{margin:5mm 0 3mm;border:2px solid #86efac;border-radius:4mm;padding:2.2mm 4mm;background:#f5fef8;break-inside:avoid}.bself>b{color:#15803d;font-family:'Baloo 2',sans-serif;font-size:11pt;margin-right:3mm}
-.bself table{width:100%;border-collapse:collapse;margin:1.6mm 0 1mm}.bself td{text-align:center;border:1px solid #cdeed9;padding:1mm;background:#fff}.bself td small{display:block;font-weight:700;color:#166534;font-size:8pt}.bself td .bic{width:6.4mm;height:6.4mm;margin:0 .5mm}
-.bbook .psec{background:#f5f0ff;border-left-color:#7c3aed;color:#4c1d95}.bbook .plesson{border-color:#7c3aed}.bbook .plh{background:#7c3aed}.bbook .plx>div>b{color:#7c3aed}
-.bbook .ppsg{border-color:#bfe3c9;background:#fbfefc}.bbook .ppsgh span{color:#15803d}.bbook .pxprompt{border-color:#f59e0b;background:#fffaf0}.bbook .pxprompt b{color:#b45309}
-.bcover .bcv{display:flex;align-items:center;gap:6mm;margin:8mm 0 7mm}.bcvplume{width:50mm;height:50mm;flex:none}
-.bcvt small{display:block;font-size:13pt;color:#a4924c;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.bcvt b{display:block;font-family:'Baloo 2',sans-serif;font-size:56pt;line-height:1;color:#1f2756}.bcvt span{display:block;font-size:13pt;color:#374151;margin-top:2mm}
-.bcvpics{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:0 0 8mm}.bcvpics img{width:100%;height:36mm;object-fit:cover;border-radius:3mm}
-.bbub{background:#eef4ff;border:2px solid #2563eb;border-radius:5mm;padding:3mm 4mm;font-size:10.4pt;margin:6mm 0 4mm}.bbub b{color:#2563eb}
+.bcolf{display:flex;flex-direction:column;gap:2mm}.bcols .bsh{margin-top:2mm}.bkeep{break-inside:avoid}
+.bq2{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.bq2 .pq{margin-bottom:4mm}.bq2 .popts.c4{grid-template-columns:1fr 1fr}
+.bmini{font-weight:700;color:#1f2756;margin:3mm 0 1.2mm;font-size:11pt;break-after:avoid}.bmini small{font-weight:500;color:#6b7280}.bmini .bic{width:5.5mm;height:5.5mm}
+.bdraw{border:2.4px dashed #f59e0b;border-radius:4mm;min-height:36mm;padding:1.6mm 2.6mm;background:#fffdf7;break-inside:avoid}
+.bdraw span{font-size:9pt;color:#9a3412;font-weight:600}.bdraw .bic{width:5mm;height:5mm}.bdraw.grow{flex:1;min-height:22mm}.bdraw.big{min-height:92mm}.bdraw.big2{min-height:86mm}
+/* Plume speech bubbles */
+.bplume{display:flex;align-items:center;gap:2.4mm;margin:2mm 0;break-inside:avoid}.bplh{width:17mm;height:17mm;flex:none}
+.bbub2{position:relative;background:#eef4ff;border:2px solid #93c5fd;border-radius:4mm;padding:1.8mm 3.2mm;font-size:10.6pt;line-height:1.35;color:#1e3a8a}
+.bbub2::before{content:'';position:absolute;left:-3mm;top:50%;margin-top:-2.2mm;border-style:solid;border-width:2.2mm 3mm 2.2mm 0;border-color:transparent #93c5fd transparent transparent}
+.bplume.right{flex-direction:row-reverse}.bplume.right .bbub2::before{left:auto;right:-3mm;border-width:2.2mm 0 2.2mm 3mm;border-color:transparent transparent transparent #93c5fd}
+/* Finished early */
+.bearly{position:relative;border:2.4px solid #f59e0b;background:#fffbeb;border-radius:4mm;padding:2.2mm 3.6mm 2.6mm;margin:4mm 0 2mm;break-inside:avoid;display:flex;flex-direction:column}
+.beh{display:flex;align-items:center;gap:2mm}.beh .bic{width:6.5mm;height:6.5mm}.beh b{font-family:'Baloo 2',sans-serif;font-size:13pt;color:#b45309}.beh small{color:#92400e;font-size:9pt;margin-left:1mm}
+.bep{margin:1mm 0 1.4mm;font-size:11pt}.beds{position:absolute;right:3mm;top:-4mm;width:9mm;height:9mm;fill:#fde047;stroke:#d97706}.bbig{font-size:13pt;letter-spacing:.08em;color:#1f2756}
+.bcolf .bearly{flex:1;margin:2mm 0 0}.bearly .bdraw.grow{margin-top:1mm}
+/* language lessons */
+.blesson{border:2.4px solid #7c3aed;border-radius:4mm;overflow:hidden;margin:0 0 1.6mm;break-inside:avoid}
+.blh{background:#7c3aed;color:#fff;padding:1.6mm 3.4mm;display:flex;align-items:center;gap:2mm;font-family:'Baloo 2',sans-serif;font-size:13.5pt}.blh .bic{width:6mm;height:6mm}
+.blg{display:grid;grid-template-columns:1.5fr 1fr}.blesson.short .blg{display:block}.blr{padding:2mm 3.4mm;font-size:11pt}.blx{padding:2mm 3.4mm;border-left:1.6px dashed #d8c8fb;font-size:10.6pt;background:#faf7ff}.blx>b{display:block;font-size:8.6pt;text-transform:uppercase;letter-spacing:.1em;color:#7c3aed}.blx span{display:block}
+.bbook .pblock2+.pblock2{margin-top:6mm}
+/* spelling, listening, writing, quiz */
+.bspell{margin-top:0}.bspell td{height:7.6mm;padding:.6mm 2mm}.bspell th{padding:1mm 2mm}.bspell th:nth-child(2){width:31mm}
+.bmapw{break-inside:avoid}.bmapw.bsm .pmap{max-height:76mm}.bsm>.bdraw.big{min-height:70mm}.bsm>.bdraw.big2{min-height:66mm}.bsm .bcomic>div{min-height:48mm}.bmapw .pmap{max-height:92mm}
+.bnotesw{align-items:center}.bnotes{border:1.6px solid #f5c2da;border-radius:3mm;padding:1.2mm 3mm .6mm}.bnotes b{font-size:9.4pt;color:#db2777}.bnotes .plines i{height:8mm}
+.bldi .bplume{margin-top:0}
+.bplan{margin-top:0}.bplan td{height:11mm}.bplan th{width:46mm;font-weight:600}.bplanw{align-items:start}.bplanw .pdiag{max-width:none;margin:6mm 0 0}.bplanw .pdiag svg{max-height:62mm;width:100%}.bplanw .bplan th{width:34mm}.bplanw .bplan td{height:10mm}
+.pcheck.one{grid-template-columns:1fr;gap:1.6mm}
+.btestl{columns:3;column-gap:8mm;padding-left:7mm;margin:1mm 0}.btestl li{break-inside:avoid;padding:.6mm 0;font-weight:700;color:#1f2756}.btestl li i{display:block;height:7.6mm;border-bottom:1px solid #a3abb9}
+.bself{margin:5mm 0 3mm;border:2.4px solid #86efac;border-radius:4mm;padding:2.2mm 4mm;background:#f5fef8;break-inside:avoid}.bself>b{color:#15803d;font-family:'Baloo 2',sans-serif;font-size:12.5pt;margin-right:3mm}
+.bself table{width:100%;border-collapse:collapse;margin:1.6mm 0 1mm}.bself td{text-align:center;border:1px solid #cdeed9;padding:1mm;background:#fff}.bself td small{display:block;font-weight:700;color:#166534;font-size:8.6pt}.bself td .bic{width:7mm;height:7mm;margin:0 .5mm}
+.bqml{display:flex;align-items:flex-end;gap:2mm;margin-top:1.2mm}.bqml span{font-size:9pt;font-weight:700;color:#15803d;white-space:nowrap}.bqml i{flex:1;border-bottom:1px solid #a3abb9;height:7mm}
+/* extension book */
+.bws{border-collapse:collapse;margin:1mm 0}.bws td{width:7.2mm;height:7.2mm;border:1px solid #cbd5e1;text-align:center;font:700 11pt 'Lexend',sans-serif;color:#1f2756;padding:0}
+.bws.key td{width:4.2mm;height:4.2mm;font-size:6.8pt}.bws.key td.on{background:#fde68a}
+.bwsw{grid-template-columns:auto 1fr;align-items:start}.bwsl{list-style:none;padding:0;margin:0;font-size:12pt}.bwsl li{display:flex;align-items:center;gap:2mm;margin:1.4mm 0}
+.bcomic{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.bcomic div{border:2.4px solid #1f2756;border-radius:2.5mm;height:52mm}
+/* covers and front pages */
+.bcover .bcv{display:flex;align-items:center;gap:6mm;margin:12mm 0 9mm}.bcvplume{width:62mm;height:62mm;flex:none}
+.bcvt small{display:block;font-size:13pt;color:#a4924c;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.bcvt b{display:block;font-family:'Baloo 2',sans-serif;font-size:58pt;line-height:1;color:#1f2756}.bcvt span{display:block;font-size:13pt;color:#374151;margin-top:2mm}
+.bcvpics{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:0 0 8mm}.bcvpics img{width:100%;height:50mm;object-fit:cover;border-radius:4mm}
+.bcvicons{display:grid;grid-template-columns:repeat(7,1fr);gap:4mm;margin:2mm 0 10mm}.bcvicons img{width:100%;height:auto}
+.bcvfoot{margin-top:10mm;text-align:center;font-size:12pt;color:#1f2756;font-weight:700;font-family:'Baloo 2',sans-serif;display:flex;align-items:center;justify-content:center;gap:1mm;flex-wrap:wrap}.bcvfoot .bic{width:8mm;height:8mm;margin:0 1mm 0 3mm}.bcvd{width:9mm;height:9mm}
+.bcredit{font-size:7.6pt;color:#6b7280;text-align:center;margin-top:8mm}
+.pbookname{display:flex;gap:8mm;margin:4mm 0 8mm;font-size:13pt;font-weight:700;color:#1f2756}.pbookname span{display:flex;align-items:flex-end;gap:3mm;flex:2}.pbookname span:last-child{flex:1}.pbookname i{flex:1;border-bottom:1.6px solid #1d2433;height:8mm}
+.bhello .bplume{margin:0 0 4mm}.bhello .bplh{width:24mm;height:24mm}.bhello .bbub2{font-size:11.4pt}
 .blegend{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}.blegend>div{background:var(--t);border-radius:3mm;padding:2.4mm 2.6mm;border-left:4px solid var(--c)}
-.blegend .bic{width:8mm;height:8mm;display:block;margin-bottom:1mm}.blegend b{display:block;color:var(--c);font-size:9.6pt;font-family:'Baloo 2',sans-serif}.blegend small{font-size:8pt;color:#374151}
-.bctab td,.bctab th{font-size:8.8pt;padding:1.1mm 1.8mm}.bcontents .bsh{margin-top:0}
-.bguide .gscript{margin-bottom:5mm;break-inside:avoid-page}.bguide .ppsg p{font-size:10.6pt;line-height:1.55}
-.bq2{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.bq2 .pq{margin-bottom:3.2mm}.bq2 .popts.c4{grid-template-columns:1fr 1fr}
-.bplanw{align-items:start}.bplanw .pdiag{max-width:none;margin:6mm 0 0}.bplanw .bplan th{width:34mm}.bplanw .bplan td{height:9.5mm}
-.bcvfoot{margin-top:10mm;text-align:center;font-size:12pt;color:#1f2756;font-weight:700;font-family:'Baloo 2',sans-serif}.bcvfoot .bic{width:8mm;height:8mm;margin:0 1mm 0 3mm}
-.bcover .bcvplume{width:62mm;height:62mm}.bcover .bcvpics{grid-template-columns:repeat(3,1fr)}.bcover .bcvpics img{height:50mm}.bcover .bcv{margin:14mm 0 10mm}
+.blegend .bic{width:9mm;height:9mm;display:block;margin-bottom:1mm}.blegend b{display:block;color:var(--c);font-size:11pt;font-family:'Baloo 2',sans-serif}.blegend small{font-size:9pt;color:#374151}
+.bctab td,.bctab th{font-size:10pt;padding:1.3mm 1.8mm}.bcontents .bsh{margin-top:4mm}.bgoals{margin-top:2mm}
+/* teacher's guide */
+.bguide .gscript{margin-bottom:5mm;break-inside:avoid-page}.bguide .ppsg p{font-size:10.6pt;line-height:1.55}.gol{margin:0 0 2mm;padding-left:6mm}.gol li{margin-bottom:1mm}
+.bguide .bsh>b{font-size:12pt}.bguide .bsh .bic{width:6.5mm;height:6.5mm}
+.bmodc{display:grid;grid-template-columns:1.6fr 1fr;gap:4mm;border:1px solid #e6dcc0;border-radius:3mm;padding:3mm 3.4mm;background:#fffdf6;font-size:9.6pt;break-inside:avoid;line-height:1.4}
+.bmt>b{display:block;font-family:'Libre Baskerville',Georgia,serif;margin-bottom:1.2mm;color:#1f2756}.bmt p{margin:0 0 1.5mm}.bmn>b{color:#8a7637;font-size:7.8pt;text-transform:uppercase;letter-spacing:.1em}.bmn ul{margin:1mm 0 0;padding-left:4mm;font-size:8.9pt}.bmn li{margin-bottom:1.1mm}
+/* laying out pages */
 .bmeasure{position:absolute;left:-10000px;top:0;width:190mm;visibility:hidden}.bmeasure .psheet{width:190mm;padding:0;margin:0;box-shadow:none;border-radius:0;overflow:visible;zoom:1}
-.bpg .bneed{padding-bottom:0;margin-bottom:0}.bpg .bkeep,.bpg .bweek,.bpg .bwstart{break-inside:auto}
+.bneed{break-inside:avoid;padding-bottom:24mm;margin-bottom:-24mm}.bcols .bneed,.bkeep .bneed,.bpg .bneed{padding-bottom:0;margin-bottom:0}
+.bpg .bkeep,.bpg .bweek{break-inside:auto}
 .bpage{display:flex;flex-direction:column}.bpu{flex:none;display:flow-root}.bpart{display:flow-root}.ppsg.bcont{border-top-style:dashed}
-.bfill{flex:1 1 auto;min-height:0;border:2px dashed #c7d2fe;border-radius:4mm;padding:0 3mm 2mm;margin-top:3mm;display:flex;flex-direction:column;background:#fbfcff;box-sizing:border-box;overflow:hidden}.bfill.none{border:0;background:none;padding:0;margin:0}.bfill .bsh{margin-top:2mm}.bfill .bfspace{flex:1}.bfp{font-size:9.4pt;margin:0 0 1mm;color:#374151}
-.bjoke{display:flex;flex-direction:column;gap:1mm;font-size:10.4pt;padding:0 1mm}.bjoke span{color:#db2777;font-weight:700;transform:rotate(180deg);align-self:flex-end;font-size:9pt}
-.bkeep{break-inside:avoid}.bneed{break-inside:avoid;padding-bottom:24mm;margin-bottom:-24mm}.bcols .bneed,.bkeep .bneed{padding-bottom:0;margin-bottom:0}.bfront .bbub{margin-top:0}.bgoals{margin-top:2mm}
+.bfill{flex:1 1 auto;min-height:0;border:2.4px dashed #c7d2fe;border-radius:4mm;padding:0 3mm 2mm;margin-top:3mm;display:flex;flex-direction:column;background:#fbfcff;box-sizing:border-box;overflow:hidden}.bfill.none{border:0;background:none;padding:0;margin:0}.bfill.bfe{border:0;background:none;padding:0;overflow:visible}.bfill.bfe>.bearly{margin-top:0}
+.bfill .bsh{margin-top:2mm}.bfill .bfspace{flex:1}.bfp{font-size:10.6pt;margin:0 0 1mm;color:#374151}
+.bjoke{display:flex;flex-direction:column;gap:1mm;font-size:11.4pt;padding:0 1mm}.bjoke span{color:#db2777;font-weight:700;transform:rotate(180deg);align-self:flex-end;font-size:10pt}
+.bfront .bplume{margin-top:0}
 /* What Do You Meme? */
 .cta.meme{background:linear-gradient(135deg,#f59e0b,#e5484d);box-shadow:0 5px 0 #9a3412}
 .tabs.t3{grid-template-columns:repeat(3,1fr)}
@@ -9904,7 +9943,7 @@ const pHead = (kind, info) => `<div class="phead">${BADGE?`<img class="pcrest" s
 const pFoot = foot => `<div class="pfoot"><span>${pE(foot||'Heron Word Quest')}</span><span>${pE(teacherName())} · Grade 5 English · ${pYr()}</span></div>`;
 const pLearner = marks => `<div class="plearner"><span>Name<i></i></span><span class="sm">Class<i></i></span><span class="sm">Date<i></i></span>${marks?`<span class="mk">Mark<i></i>/ ${marks}</span>`:''}</div>`;
 function pSheet(o){
-  return {key:!!o.key, sec:o.sec||'', h:`<section class="psheet${o.land?' land':''}${o.key?' pkey':''}${o.cls?' '+o.cls:''}" data-sec="${o.sec||''}"><table class="pt"><thead><tr><td>${pHead(o.kind, o.info)}</td></tr></thead><tfoot><tr><td>${pFoot(o.foot)}</td></tr></tfoot><tbody><tr><td class="pbody">
+  return {key:!!o.key, sec:o.sec||'', h:`<section class="psheet${o.land?' land':''}${o.key?' pkey':''}${o.cls?' '+o.cls:''}" data-sec="${o.sec||''}"><table class="pt"><thead><tr><td>${o.head||pHead(o.kind, o.info)}</td></tr></thead><tfoot><tr><td>${o.footHtml||pFoot(o.foot)}</td></tr></tfoot><tbody><tr><td class="pbody">
     ${o.key?'<div class="pkeytag">Teacher copy · not for learners</div>':''}${o.title?`<h1 class="pxtitle">${o.title}</h1>`:''}${o.sub?`<p class="psub">${o.sub}</p>`:''}${o.learner?pLearner(o.marks):''}${o.body}</td></tr></tbody></table></section>`};
 }
 const pBlk = (sec, html) => `<div class="pblk" data-sec="${sec}">${html}</div>`;
@@ -9918,8 +9957,8 @@ function pPassage(ps){
 function pQ(q, n, marks){
   const pr = s => `<div class="pqp">${pPaper(s)}</div>`, clue = q.clue&&!q.speak ? `<div class="pxclue">${pE(q.clue)}</div>` : '';
   let h='', a='';
-  if (q.type==='mc'){ const o=q.options, short=o.every(x=>String(x).length<=13), mid=o.every(x=>String(x).length<=34);
-    h=pr(pClean(q.prompt))+clue+`<ol class="popts ${short&&o.length>=3?'c4':mid?'c2':''}">${o.map((x,i)=>`<li><span class="pol">${pLt(i)}</span><span>${pE(x)}</span></li>`).join('')}</ol>`;
+  if (q.type==='mc'){ const o=q.options, short=o.every(x=>String(x).length<=13), mid=o.every(x=>String(x).length<=34), wide=PRT.book && o.every(x=>String(x).length<=64);
+    h=pr(pClean(q.prompt))+clue+`<ol class="popts ${short&&o.length>=3?'c4':mid?'c2':wide?'c2 cw':''}">${o.map((x,i)=>`<li><span class="pol">${pLt(i)}</span><span>${pE(x)}</span></li>`).join('')}</ol>`;
     a=`<b>${pLt(o.indexOf(q.answer))}</b> ${pE(q.answer)}`; }
   else if (q.type==='tap'){ h=pr(pClean(q.prompt).replace(/\bTap\b/g,'Underline').replace(/\btap\b/g,'underline'))+`<div class="psent">${q.tokens.map(t=>pE(t.pre+t.w+t.p)).join(' ')}</div>`; a=`Underline: <b>${pE(q.answer)}</b>`; }
   else if (q.type==='type'){
@@ -10126,106 +10165,205 @@ const LISTEN_DRAW = [
  {t:'Fruit kebabs', s:"Draw a plate with three fruit kebabs lying side by side. Each kebab has the fruit in the same order: a strawberry, a piece of banana, a grape, a cube of pineapple and another strawberry at the end. Next to the plate, draw a cutting board with a knife and half an apple. Behind the plate, draw a jug of juice.", k:['Three kebabs on a plate','Order: strawberry, banana, grape, pineapple, strawberry','Cutting board with a knife and half an apple','Jug of juice behind the plate']},
  {t:'The last day', s:"Draw a classroom on the last day of the year. A big banner across the board says: Well done, Grade 5! Balloons are tied to the teacher's desk: draw at least five. On the desk there is a cake with the number 5 on it. The chairs are stacked on top of the desks. Through the window, draw the sun shining and a bird flying past.", k:['Banner: Well done, Grade 5!','At least five balloons on the desk','Cake with a 5','Chairs stacked on the desks','Sun and a bird through the window']}
 ];
-/* ================= LEARNER BOOKS AND TEACHER'S GUIDES: a printed course for each term =================
-   One build makes both, so the answers in the guide always match the questions in the book.
-   The learner book flows from week to week with no half-empty pages; the guide pages are teacher copies (key sheets). */
+/* ================= LEARNER BOOKS, EXTENSION BOOKS AND TEACHER'S GUIDES: a printed course for each term =================
+   About 8 pages a week for 5 hours of English: a page or so a lesson, with a "Finished early?" task each day.
+   The extension book holds harder work for quick finishers. One seeded build makes all three, so the answers in the guide always match. */
 const bIc = (e, c='') => `<img class="bic ${c}" src="emoji/${emoKey(e)}.webp" alt="">`;
-const BSECS = {spell:'🔤', read:'📖', deep:'💭', qm:'🤔', lang:'🧩', map:'🗺️', listen:'👂', draw:'🎨', write:'✍️', model:'⭐', oral:'🎤', quiz:'🧠', test:'📝', check:'🙂', tip:'💡'};
-const bSec = (k, title, right) => `<div class="bneed"><div class="bsh b-${k}">${bIc(BSECS[k]||'⭐')}<b>${title}</b>${right?`<span>${right}</span>`:''}</div></div>`;
+const BSECS = {spell:'✏️', read:'📖', deep:'💭', qm:'🤔', lang:'🧩', map:'🗺️', listen:'🎧', draw:'🎨', write:'✍️', model:'⭐', oral:'🎤', quiz:'🧠', test:'📝', check:'🙂', tip:'💡', ext:'🚀', puzzle:'🔎', gold:'🏆', idea:'💡'};
+/* Hand-drawn doodles (drawn for this book) */
+const DOODLE = {
+ star:'<path d="M20 4l4.6 10.2 11 1.1-8.3 7.3 2.5 10.9L20 28l-9.8 5.5 2.5-10.9-8.3-7.3 11-1.1z"/>',
+ sparkle:'<path d="M20 5c1.3 8 3.2 10 11 13-7.8 3-9.7 5-11 13-1.3-8-3.2-10-11-13 7.8-3 9.7-5 11-13z"/><circle cx="33" cy="7" r="2"/><circle cx="7" cy="33" r="1.6"/>',
+ swirl:'<path d="M21 20c0-2 2.5-2.6 3.6-1 1.8 2.6-.9 6.3-4.4 5.9-4.6-.5-6-6.2-3.4-9.6 3.4-4.5 10.6-3.6 12.9 1.6 2.6 6-1.8 12.6-8.3 12.9-7.4.3-12.2-6.8-10-13.6" fill="none"/>',
+ heart:'<path d="M20 33S6 24.5 6 15.5C6 10.8 9.4 8 13 8c3 0 5.3 1.8 7 4.6C21.7 9.8 24 8 27 8c3.6 0 7 2.8 7 7.5C34 24.5 20 33 20 33z"/>',
+ arrow:'<path d="M5 30c6-10 14-15 26-14" fill="none"/><path d="M26 10l6 6-7 4" fill="none"/>',
+ cloud:'<path d="M10 29c-4 0-6-3-5.4-6 .6-2.8 3.4-4.2 5.9-3.6.4-4.6 4.4-7.7 8.8-7 3.2.5 5.4 2.7 6.2 5.4 1.2-.7 2.6-1 4-.6 3 .8 4.7 3.9 3.8 6.8-.6 2.2-2.6 3.6-4.8 3.6z"/>',
+ sun:'<circle cx="20" cy="20" r="7"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5" fill="none"/>',
+ squiggle:'<path d="M3 22c4-8 7-8 9 0s5 8 9 0 7-8 9 0 5 8 7 2" fill="none"/>',
+ bolt:'<path d="M23 3L9 23h9l-3 14 15-21h-9z"/>',
+ bulb:'<path d="M14 26c0-3-5-5.5-5-12a11 11 0 0122 0c0 6.5-5 9-5 12z"/><path d="M15 30h10M16 34h8" fill="none"/>',
+ flower:'<circle cx="20" cy="12" r="5"/><circle cx="12" cy="18" r="5"/><circle cx="28" cy="18" r="5"/><circle cx="15" cy="26" r="5"/><circle cx="25" cy="26" r="5"/><circle cx="20" cy="20" r="4" class="dk"/>',
+ note:'<path d="M15 30V9l16-4v20" fill="none"/><ellipse cx="11" cy="30" rx="5" ry="4"/><ellipse cx="27" cy="25" rx="5" ry="4"/>',
+ pencil:'<path d="M8 32l3-9L27 7l6 6-16 16z"/><path d="M8 32l9-3" fill="none"/>',
+ smile:'<circle cx="20" cy="20" r="14"/><circle cx="15" cy="17" r="1.6" class="dk"/><circle cx="25" cy="17" r="1.6" class="dk"/><path d="M13.5 23.5c3.5 4.5 9.5 4.5 13 0" fill="none"/>'
+};
+const DOODLE_KEYS = Object.keys(DOODLE);
+const bDood = (k, cls='') => `<svg class="bdood ${cls}" viewBox="0 0 40 40" aria-hidden="true">${DOODLE[k]||DOODLE.star}</svg>`;
+const bSec = (k, title, right) => `<div class="bneed"><div class="bsh b-${k}">${bIc(BSECS[k]||'⭐')}<b>${title}</b>${right?`<span>${right}</span>`:''}${bDood(DOODLE_KEYS[(title.length+k.length)%DOODLE_KEYS.length],'bshd')}</div></div>`;
 const bKeep = h => `<div class="bkeep">${h}</div>`;
 const bDraw = (txt, cls='') => `<div class="bdraw ${cls}"><span>${bIc('🖍️')} ${txt}</span></div>`;
+const PLUME_HATS = ['grad','round','wizard','cap','beanie','party','chef','crown'];
+const bPlume = (tip, hat='grad', side='') => `<div class="bplume ${side}">${heronSVG(Object.assign({}, PLUME_LOOK, {hat}), 'bplh')}<div class="bbub2">${tip}</div></div>`;
+const bEarly = (body, title='Finished early?') => `<div class="bearly bopt">${bDood('star','beds')}<div class="beh">${bIc('🚀')}<b>${title}</b><small>Try this challenge</small></div>${body}</div>`;
 const MODEL_FOR = {story:'story', report:'report', letter:'letter', persuade:'persuade', describe:'describe', instr:'instr', recount:'recount', poem:'poem', diary:'diary', review:'review', news:'recount'};
 const DRAW_WRITE = new Set(['story','poem','acrostic','describe','advert','diary','recount','news','about','dialogue']);
+const bHead = (t, wk, kind) => `<div class="bhd">${BADGE?`<img class="pcrest" src="${BADGE}" alt="">`:''}<div class="bhds"><b>Grade 5 English</b><span>${pE(SCHOOL)}</span></div>${bDood('sparkle','bhdd')}<div class="btab">${pE(kind||'Term '+t)}${wk?` · Week ${wk}`:''}</div></div>`;
+const bFoot = t => `<div class="bft">${bDood('squiggle','bftd')}<span>Heron Word Quest · Grade 5 English · Term ${t}</span>${bDood('star','bftd')}</div>`;
+/* ----- One week of the learner book ----- */
 function bOpener(w){ const y=YEAR[w-1], ps=PS(y.passage), sw=SPELL_WEEKS[w-1], li=pListenWeek(w), o=pOralWeek(w);
-  const goals=[['🔤',`spell words with <b>${pE(sw.pat)}</b>`], ['📖',`read <b>${pE(ps.title)}</b>`],
+  const goals=[['✏️',`spell words with <b>${pE(sw.pat)}</b>`], ['📖',`read <b>${pE(ps.title)}</b>`],
     ...y.skills.filter(k=>!/^r-/.test(k)).slice(0,2).map(k=>['🧩',`learn about <b>${pSN(k).toLowerCase()}</b>`]),
-    ['✍️',`write: <b>${pE(WT(y.write).title.toLowerCase())}</b>`], li?['👂',`listen to <b>${pE(li.title)}</b>`]:null, o?['🎤',`give a talk: <b>${pE(o.title)}</b>`]:null].filter(Boolean);
-  const pic=PIC[y.passage]&&picsOn()?`<img class="bwpic" src="${picLocal(y.passage)}"${picPos(y.passage)} alt="" onerror="this.remove()">`:'';
-  return `<div class="bweek"><div class="bwtop"><div class="bwnum"><small>Week</small><b>${y.tw}</b></div><div class="bwtt"><small>Term ${y.term}${pRange(w)?' · '+pRange(w):''}</small><b>${pE(y.theme)}</b></div>${PLUME('bwplume')}</div>
-    <div class="bwbody">${pic}<div class="bwgoals"><b>This week I will…</b><ul>${goals.map(([e,g])=>`<li>${bIc(e)}<span>${g}</span></li>`).join('')}</ul></div></div></div>`;
+    ['✍️',`write: <b>${pE(WT(y.write).title.toLowerCase())}</b>`], li?['🎧',`listen to <b>${pE(li.title)}</b>`]:['🎨','listen and draw'], o?['🎤',`give a talk: <b>${pE(o.title)}</b>`]:null].filter(Boolean);
+  return `<div class="bweek"><div class="bwtop">${bDood('star','bwd1')}${bDood('sparkle','bwd2')}${bDood('swirl','bwd3')}<div class="bwnum"><small>Week</small><b>${y.tw}</b></div><div class="bwtt"><small>Term ${y.term}${pRange(w)?' · '+pRange(w):''}</small><b>${pE(y.theme)}</b></div><img class="bwcart" src="emoji/${emoKey(y.icon)}.webp" alt=""></div>
+    <div class="bwbody"><div class="bwgoals"><b>This week I will…</b><ul>${goals.map(([e,g])=>`<li>${bIc(e)}<span>${g}</span></li>`).join('')}</ul></div>${heronSVG(Object.assign({}, PLUME_LOOK, {hat:PLUME_HATS[w%PLUME_HATS.length]}), 'bwplume')}</div></div>`;
 }
-function bSpell(w){ const sw=SPELL_WEEKS[w-1];
-  const tab=(ws,s)=>`<table class="ptab bspell"><tr><th class="n">#</th><th>Word</th><th>Cover it and write it</th><th class="n">✓</th></tr>${ws.map(([wd],i)=>`<tr><td class="n">${s+i}</td><td><b>${pE(wd)}</b></td><td></td><td></td></tr>`).join('')}</table>`;
-  return `<div class="bcols bspellc"><div>${tab(sw.words,1)}</div><div class="bcolf">${(sw.stretch||[]).length?`<p class="bmini">${bIc('⭐')} Stretch words</p>${tab(sw.stretch, sw.words.length+1)}`:''}${bDraw('Draw one of your words. Can a friend guess which one it is?','grow')}</div></div>`;
+/* How much a week is trimmed to fit about eight pages (set by pTermBuild while it fits each week). */
+let B_TRIM = 0;
+function bSpell(w){ const sw=SPELL_WEEKS[w-1], all=[...sw.words, ...(sw.stretch||[])];
+  const tab=(ws,s)=>`<table class="ptab bspell"><tr><th class="n">#</th><th>Word</th><th>Cover it and write it</th></tr>${ws.map(([wd],i)=>`<tr><td class="n">${s+i}</td><td><b>${pE(wd)}</b></td><td></td></tr>`).join('')}</table>`;
+  return `<div class="bcols bspellc"><div>${tab(sw.words,1)}</div><div class="bcolf">${(sw.stretch||[]).length?`<p class="bmini">${bIc('⭐')} Stretch words</p>${tab(sw.stretch, sw.words.length+1)}`:''}${bPlume(`Every word this week has <b>${pE(sw.pat)}</b>. Say it, cover it, write it, check it!`, 'round')}</div></div>`
+    +`<div class="bkeep"><p class="pinst">Write ${B_TRIM>=1?'two':'three'} sentences. Use one of your words in each.</p>${pLines(B_TRIM>=1?2:3)}</div>`;
 }
-const bSpellUse = () => `<p class="pinst">Use four of your words in sentences of your own.</p>${pLines(4)}`;
-function bQM(){ return `<div class="bqm">${[['Find it','The answer is right there in the text.'],['Work it out','Use clues to work it out.'],['Judge it','Give your opinion, with a reason.']].map(([n,d])=>`<div><b>${n}</b> <small>${d}</small><div class="bqml"><span>Q</span><i></i></div><div class="bqml"><span>A</span><i></i></div></div>`).join('')}</div>`; }
-function bRead(w, keys){ const y=YEAR[w-1], ps=PS(y.passage), r=pQs(readQs(w)), dq=DEEP_Q[DEEP_KIND(ps.type)]||DEEP_Q.info;
-  keys.push(pKeyBlock(`Reading: ${pE(ps.title)}`, r.k));
-  return pBlk('read', bSec('read',`Reading: ${pE(ps.title)}`,`${pE(pCap(ps.type))} · <b>/ 10</b>`)+`<p class="pinst">Read the text carefully, then answer the questions.</p>${pPassage(ps)}${r.h}`)
-    +pBlk('deep', dq.map((q,i)=>{ const h=`<div class="pq"><span class="pqn">${i+1}.</span><div class="pqb"><div class="pqp">${pE(q)}</div>${pLines(2)}</div></div>`; return i?h:bKeep(bSec('deep','Think deeper','Answer in full sentences')+h); }).join(''))
-    +pBlk('qm', `<div class="bcols b55"><div>${bSec('qm','Make your own questions')}${bQM()}</div><div class="bcolf">${bSec('draw','Draw it')}${bDraw('Draw your favourite part of the text.','grow')}</div></div>`);
+const readCore = w => { const ps=PS(YEAR[w-1].passage); return [...ps.qs.slice(0,B_TRIM>=3?4:5).map(([q,a,o,e])=>Object.assign(mc(q,a,o,e),{skill:'r-comp'})), ...fsPick(ps,1).map(x=>sentQ(ps,x))].map(q=>Object.assign(q,{passage:null})); };
+function bRead(w, keys, guide){ const y=YEAR[w-1], ps=PS(y.passage), r=pQs(readCore(w)), dq=DEEP_Q[DEEP_KIND(ps.type)]||DEEP_Q.info;
+  keys.push(pKeyBlock(`Reading: ${pE(ps.title)}`, r.k+`<p class="small"><b>Finished early:</b> own answer, with details from the text.</p>`));
+  const jq=judgeQ(ps);
+  guide.push(`<div class="gscript">${bSec('deep','Talk about it: think deeper','discuss in class')}<ol class="gol">${[jq.qtext||jq.prompt, ...dq].map(q=>`<li>${pClean(q)}</li>`).join('')}</ol><p class="small">Learners then make their own questions about the text: one <b>Find it</b> (the answer is in the text), one <b>Work it out</b> (use clues) and one <b>Judge it</b> (an opinion with a reason). Swap and answer.</p></div>`);
+  return pBlk('read', bSec('read',`Reading: ${pE(ps.title)}`,`${pE(pCap(ps.type))} · <b>/ ${r.k.split('<li').length-1}</b>`)+`<p class="pinst">Read the text twice: once for fun, then again for the details. Then answer the questions.</p>${pPassage(ps)}${r.h}`)
+    +pBlk('read', bEarly(`<p class="bep">${pE(dq[0])}</p>${pLines(B_TRIM>=1?2:3)}`));
 }
-function bLang(w, keys){ const y=YEAR[w-1], g=pGrammarHTML(w); keys.push(g.key); return pBlk('gram', bSec('lang','Language', pE(y.lang||''))+g.h); }
+function bLesson(k, tip, short){ return `<div class="blesson${short?' short':''}"><div class="blh">${bIc('🧩')}<b>${pE(pNoEmoji(k.name))}</b></div><div class="blg"><div class="blr">${pClean(k.learn.rule)}</div>${!short&&k.learn.ex&&k.learn.ex.length?`<div class="blx"><b>For example</b>${k.learn.ex.slice(0,3).map(e=>`<span>${pClean(e)}</span>`).join('')}</div>`:''}</div></div>${tip&&k.learn.tip?bPlume(pClean(k.learn.tip), 'grad', 'right'):''}`; }
+function bLang(w, keys){ const y=YEAR[w-1], sk=y.skills; let n=1; const hs=[], ks=[], gold=[];
+  const NQ=B_TRIM>=3?4:B_TRIM>=2?5:6, full=B_TRIM>=4?1:B_TRIM>=1?2:9;
+  sk.forEach((sid,i)=>{ const per=Math.max(1, Math.floor(NQ/sk.length)+(i<NQ%sk.length?1:0)), k=SK(sid), all=pSkillQs(sid, Math.max(2, Math.ceil(per/2))).filter(q=>!q.passage), core=[...all.filter(q=>q.lv===1), ...all.filter(q=>q.lv===2)].slice(0,per), r=pQs(core, n); n+=core.length;
+    const g=all.find(q=>q.lv===3); if (g) gold.push(g);
+    const prac=core.length?r.h:`<p class="pinst">Go back to “${pE(PS(y.passage).title)}”.${k.out?` Show that ${pE(k.out.replace(/^I can /,'you can ').replace(/\.$/,''))}.`:''} Write two examples in full sentences.</p>${pLines(3)}`;
+    hs.push(`<div class="pblock2">${bLesson(k, i===0 && B_TRIM<2, i>=full)}${pSec(`Practise: ${pE(pNoEmoji(k.name))}`)}${prac}</div>`); if (core.length) ks.push(`<p class="pkh">${pE(pNoEmoji(k.name))}</p>${r.k}`); });
+  const gq=gold.slice(0,1), gr=pQs(gq, n);
+  keys.push(pKeyBlock('Language', ks.join('')+(gq.length?`<p class="pkh">Finished early</p>${gr.k}`:'')));
+  return pBlk('gram', bSec('lang','Language', pE(y.lang||''))+hs.join('')+(gq.length?bEarly(`<p class="bep">${bIc('🏆')} A gold-level question:</p>${gr.h}`):''));
+}
 function bMap(w){ const s=novelMap(w); if (!s) return ''; const M=MAPS[s.m], src=s.src==='read'?`About “${pE(PS(YEAR[w-1].passage).title)}”`:(novelWeek(w)?`About ${pE(novelWeek(w).n.title)}`:`Theme: ${pE(TERM_THEMES[YEAR[w-1].term-1])}`);
-  return pBlk('map', `<div class="bmapw">${bSec('map',`${M.n}: ${pE(s.t)}`, src)}<p class="pinst">${pE(M.how)}</p>${pMapSVG(s)}</div>`); }
+  return pBlk('map', `<div class="bmapw${B_TRIM>=3?' bsm':''}">${bSec('map',`${M.n}: ${pE(s.t)}`, src)}<p class="pinst">${pE(M.how)}</p>${pMapSVG(s)}</div>`); }
 function bListen(w, keys, guide){ const li=pListenWeek(w); if (!li) return '';
-  const qs=[...li.qs.map(s=>{ const [q,a,...o]=s.split('|'); return mc(q,a,o); }), ...(li.note?[typeQ(li.note[0], li.note[1], '')]:[])], r=pQs(qs);
+  const qs=[...li.qs.slice(0, B_TRIM>=5?4:99).map(s=>{ const [q,a,...o]=s.split('|'); return mc(q,a,o); }), ...(li.note?[typeQ(li.note[0], li.note[1], '')]:[])], r=pQs(qs);
   guide.push(`<div class="gscript">${bSec('listen',`Listening: ${pE(li.title)}`,`${pE(li.kind)} · read it twice`)}<div class="ppsg"><p>${pE(li.text)}</p></div><p class="pkh">Answers (${qs.length} marks)</p>${r.k}</div>`);
-  return pBlk('listen', bKeep(bSec('listen',`Listening: ${pE(li.title)}`,`${pE(li.kind)} · <b>/ ${qs.length}</b>`)+`<p class="pinst">Your teacher will read a text to you twice. You will not see the words. Make notes while you listen, then answer the questions.</p><div class="bnotes"><b>My notes</b>${pLines(3)}</div>`)+r.h);
+  return pBlk('listen', bKeep(bSec('listen',`Listening: ${pE(li.title)}`,`${pE(li.kind)} · <b>/ ${qs.length}</b>`)+(B_TRIM>=3?'':`<div class="bcols b60 bnotesw"><div class="bnotes"><b>My notes</b>${pLines(2)}</div>${bPlume('Write <b>key words</b> only. Don\'t try to write everything!', 'beanie')}</div>`))+r.h);
 }
 function bListenDraw(w, guide){ const d=LISTEN_DRAW[w-1]; if (!d) return '';
   guide.push(`<div class="gscript">${bSec('draw',`Listen and draw: ${pE(d.t)}`,'read it twice, slowly')}<div class="ppsg"><p>${pE(d.s)}</p></div><p class="pkh">Look for (1 mark each, ${d.k.length} marks)</p><div class="pcheck">${d.k.map(x=>`<span><span class="pbox"></span>${pE(x)}</span>`).join('')}</div></div>`);
-  return pBlk('ldraw', bKeep(bSec('draw',`Listen and draw: ${pE(d.t)}`,`<b>/ ${d.k.length}</b>`)+`<p class="pinst">Listen carefully. Your teacher will read a description twice. Draw exactly what you hear: where things are, how many there are, and what colour they are.</p><div class="bdraw big"></div>`));
+  return pBlk('ldraw', bKeep(bSec('draw',`Listen and draw: ${pE(d.t)}`,`<b>/ ${d.k.length}</b>`)+`<div class="bldi">${bPlume('Listen for <b>where</b> things are, <b>how many</b> there are and what <b>colour</b> they are.', 'party')}</div><div class="${B_TRIM>=2?'bsm':''}"><div class="bdraw big"></div></div>`));
 }
-function bWrite(w, keys){ const y=YEAR[w-1], t=WT(y.write), prompt=y.prompt||t.prompt, m=MODEL_FOR[y.write]&&MODELS.find(x=>x.kind===MODEL_FOR[y.write]);
+function bWrite(w, keys, guide){ const y=YEAR[w-1], t=WT(y.write), prompt=y.prompt||t.prompt, m=MODEL_FOR[y.write]&&MODELS.find(x=>x.kind===MODEL_FOR[y.write]);
   let checks=[]; try { checks=t.checks('', ['']).map(c=>c[0]); } catch(e){}
   keys.push(pKeyBlock(`Writing: ${pE(t.title)}. Marking rubric`, pRubric()));
-  const model=m?`<div class="bmodel">${bSec('model',`See how it is done: ${pE(m.title.toLowerCase())}`)}<div class="bmodc"><div class="bmt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>`<p>${pE(p)}</p>`).join('')}</div><div class="bmn"><b>What makes it good</b><ul>${(m.notes||[]).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`:'';
-  return pBlk('write', bKeep(bSec('write',`Writing: ${pE(t.title)}`, pE(t.type))+`<div class="pxprompt"><b>Your task</b>${pE(prompt)}</div>`)+`${model}
-    <div class="bkeep ${WRITE_DIAG[y.write]?'bcols b55 bplanw':''}"><div><p class="bmini">${bIc('💡')} Plan it</p><table class="ptab pplan bplan">${t.plan.map(p=>`<tr><th>${pE(p)}</th><td></td></tr>`).join('')}</table></div>${WRITE_DIAG[y.write]?`<div class="pdiag">${WRITE_DIAG[y.write]()}</div>`:''}</div>
-    <p class="bmini">${bIc('✍️')} Write it <small>(at least ${t.min} words)</small></p>${pLines(t.min>=70?17:14, true)}
-    <div class="bkeep ${DRAW_WRITE.has(y.write)?'bcols b60':''}"><div><p class="bmini">${bIc('🙂')} Check your work</p><div class="pcheck one">${checks.map(c=>`<span><span class="pbox"></span>${pE(c)}</span>`).join('')}<span><span class="pbox"></span>I read it again and fixed my spelling and punctuation</span></div></div>${DRAW_WRITE.has(y.write)?`<div class="bcolf">${bDraw('Illustrate your writing.','grow')}</div>`:''}</div>`);
+  if (m) guide.push(`<div class="gscript">${bSec('model',`Model text to share: ${pE(m.title.toLowerCase())}`,'read it or put it on the board')}<div class="bmodc"><div class="bmt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>`<p>${pE(p)}</p>`).join('')}</div><div class="bmn"><b>Point out</b><ul>${(m.notes||[]).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`);
+  const lines=(t.min>=90?15:t.min>=60?13:11)-(B_TRIM>=2?2:0)-(B_TRIM>=4?1:0);
+  return pBlk('write', bKeep(bSec('write',`Writing: ${pE(t.title)}`, pE(t.type))+`<div class="pxprompt"><b>Your task</b>${pE(prompt)}</div>`)
+    +`<div class="bkeep ${WRITE_DIAG[y.write]?'bcols b55 bplanw':''}"><div><p class="bmini">${bIc('💡')} Plan it</p><table class="ptab pplan bplan">${t.plan.map(p=>`<tr><th>${pE(p)}</th><td></td></tr>`).join('')}</table></div>${WRITE_DIAG[y.write]?`<div class="pdiag">${WRITE_DIAG[y.write]()}</div>`:''}</div>
+    <p class="bmini">${bIc('✍️')} Write it <small>(at least ${t.min} words)</small></p>${pLines(lines, true)}
+    <div class="bkeep"><p class="bmini">${bIc('🙂')} Check your work</p><div class="pcheck">${checks.slice(0,5).map(c=>`<span><span class="pbox"></span>${pE(c)}</span>`).join('')}<span><span class="pbox"></span>I read it again and fixed my spelling</span></div></div>`)
+    +(B_TRIM>=5?'':pBlk('write', bEarly(`<p class="bep">${DRAW_WRITE.has(y.write)?'Illustrate your writing, or add one more paragraph on extra paper.':'Add a labelled picture, or write one more paragraph on extra paper.'}</p><div class="bdraw grow"></div>`)));
 }
 function bOral(w, guide){ const o=pOralWeek(w); if (!o) return '';
   guide.push(`<div class="gscript">${bSec('oral',`Oral task: ${pE(o.title)}`,'out of 20')}<p>${pE(o.brief)}</p><p class="small">Give learners time to plan in class. Mark each talk with the oral rubric: ${ORAL_RUBRIC.map(([k,n])=>pE(n)).join(', ')} (5 marks each). The oral marking sheet is at the back of this guide.</p></div>`);
   return pBlk('oral', bKeep(bSec('oral',`Oral: ${pE(o.title)}`,'<b>/ 20</b>')+`<p class="pinst">${pE(o.brief)} Plan your talk here.</p><table class="ptab pplan bplan">${o.plan.map(p=>`<tr><th>${pE(p)}</th><td></td></tr>`).join('')}</table>`));
 }
-function bQuiz(w, keys, guide){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1];
-  const sp=[...sample(sw.words,2), ...sample(sw.stretch||sw.words,2)].map(([wd,s])=>typeQ('Listen, then spell the word', wd, '', {speak:wd, clue:blankWord(s,wd)}));
-  const nS=y.skills.length, sk=y.skills.flatMap((sid,si)=>{ const cnt=Math.floor(6/nS)+(si<6%nS?1:0); return sample(pSkillQs(sid, 2), cnt); });
-  const r=pQs([...sp, ...sk]), all=spellAll(sw);
-  keys.push(pKeyBlock('Weekly quiz', `<p class="small">Read questions 1 to 4 aloud: ${sp.map(q=>`<b>${pE(q.answer)}</b> (<i>${pE(q.clue.replace('______', q.answer))}</i>)`).join(', ')}.</p>`+r.k));
+function bFriday(w, keys, guide){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1];
+  const nS=y.skills.length, sk=y.skills.flatMap((sid,si)=>{ const NQ=B_TRIM>=5?3:B_TRIM>=2?4:5, cnt=Math.floor(NQ/nS)+(si<NQ%nS?1:0); const pool=pSkillQs(sid, 3).filter(q=>q.lv<3 && !q.passage), small=pool.filter(q=>/^(mc|type|tap|edit)$/.test(q.type)); return sample(small.length>=cnt?small:pool, cnt); });
+  const r=pQs(sk), all=spellAll(sw), long=[...all].map(x=>x[0]).sort((a,b)=>b.length-a.length)[0]||'';
+  keys.push(pKeyBlock('Weekly quiz', r.k));
   guide.push(`<div class="gscript">${bSec('test','Spelling test: read each word, the sentence, then the word again',`${all.length} words`)}<ol class="pkeyl">${all.map(([wd,s])=>`<li><b>${pE(wd)}</b> · <i>${pE(s)}</i></li>`).join('')}</ol></div>`);
-  return pBlk('quiz', bSec('quiz','Weekly quiz','<b>/ 10</b>')+`<p class="pinst">Questions 1 to 4: listen to your teacher, then write the word.</p>${r.h}`)
-    +pBlk('spelltest', bKeep(bSec('test','Spelling test',`<b>/ ${all.length}</b>`)+`<ol class="btestl">${all.map(()=>'<li><i></i></li>').join('')}</ol>`));
+  return pBlk('quiz', bSec('quiz','Weekly quiz',`<b>/ ${sk.length}</b>`)+r.h)
+    +pBlk('spelltest', bKeep(bSec('test','Spelling test',`<b>/ ${all.length}</b>`)+`<ol class="btestl">${all.map(()=>'<li><i></i></li>').join('')}</ol>`))
+    +bSelf(w)+pBlk('spelltest', bEarly(`<p class="bep">How many words can you make from the letters in <b class="bbig">${pE(long.toUpperCase())}</b>? Each word needs at least 3 letters.</p>${pLines(2)}`));
 }
 function bSelf(w){ const li=pListenWeek(w), items=['Spelling','Reading','Language','Writing', li?'Listening':'Listen and draw'];
-  return `<div class="bself"><b>${bIc('🙂')} How did I do this week?</b><span class="small">Circle a face for each one.</span><table><tr>${items.map(x=>`<td><small>${x}</small><div>${bIc('😃')}${bIc('🙂')}${bIc('😐')}</div></td>`).join('')}</tr></table><div class="bqml"><span>Next week I want to…</span><i></i></div></div>`; }
+  return `<div class="bself bopt"><b>${bIc('🙂')} How did I do this week?</b><span class="small">Colour a face for each one.</span><table><tr>${items.map(x=>`<td><small>${x}</small><div>${bIc('😃')}${bIc('🙂')}${bIc('😐')}</div></td>`).join('')}</tr></table><div class="bqml"><span>Next week I want to…</span><i></i></div></div>`; }
 function bWeek(w, guideOut){ const y=YEAR[w-1], keys=[], guide=[];
-  const body=`${bOpener(w)}${pBlk('spell', bSec('spell','Spelling',`This week's pattern: ${pE(SPELL_WEEKS[w-1].pat)}`)+bSpell(w))}${pBlk('spell', bSpellUse())}${bRead(w, keys)}${bLang(w, keys)}${bMap(w)}${bListen(w, keys, guide)}${bListenDraw(w, guide)}${bWrite(w, keys)}${bOral(w, guide)}${bQuiz(w, keys, guide)}${bSelf(w)}`;
+  const body=`${bOpener(w)}${pBlk('spell', bSec('spell','Spelling',`This week's pattern: ${pE(SPELL_WEEKS[w-1].pat)}`)+bSpell(w))}${bRead(w, keys, guide)}${bLang(w, keys)}${bMap(w)}${bListen(w, keys, guide)}${bListenDraw(w, guide)}${bWrite(w, keys, guide)}${bOral(w, guide)}${bFriday(w, keys, guide)}`;
   const plan=pWeekPlanSheet(w); plan.key=true; plan.h=plan.h.replace('class="psheet', 'class="psheet pkey');
-  guideOut.push(plan, pSheet({kind:"Teacher's guide", info:pWk(w), key:true, cls:'bguide', title:`Week ${y.tw}: read-aloud scripts and answers`, sub:pE(y.theme),
-    body:`${guide.join('')}<div class="psec"><span>Answers</span></div>${keys.join('')}`}));
+  guideOut.push({w, plan, guide, keys});
   return body;
 }
-function bCover(t){ const ws=YEAR.filter(y=>y.term===t), pics=ws.map(y=>y.passage).filter(id=>PIC[id]).slice(0,6);
-  return pSheet({kind:'Learner book', info:`Term ${t} · ${pTermDates(t)}`, cls:'bbook bcover', sec:'cover',
-    body:`<div class="bcv">${PLUME('bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>${pE(TERM_THEMES[t-1])}</span></div></div>
-      <div class="bcvpics">${pics.map(id=>`<img src="${picLocal(id)}"${picPos(id)} alt="" onerror="this.remove()">`).join('')}</div>
-      <div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>
-      <div class="bcvfoot">${bIc('📚')} Reading · ${bIc('✍️')} Writing · ${bIc('👂')} Listening · ${bIc('🎤')} Speaking · ${bIc('🎨')} Drawing</div>`});
+/* ----- One week of the extension book ----- */
+function bWordSearch(words, size=12){
+  const W=uniq(words.map(x=>String(x).toUpperCase().replace(/[^A-Z]/g,''))).filter(x=>x.length>=3 && x.length<=size).slice(0,9), g=Array.from({length:size},()=>Array(size).fill('')), placed=[];
+  const dirs=[[0,1],[1,0],[1,1]];
+  W.sort((a,b)=>b.length-a.length).forEach(wd=>{ for (let t=0;t<200;t++){ const [dr,dc]=rnd(dirs), r=Math.floor(Math.random()*size), c=Math.floor(Math.random()*size);
+    if (r+dr*(wd.length-1)>=size || c+dc*(wd.length-1)>=size) continue; let ok=true;
+    for (let i=0;i<wd.length;i++){ const x=g[r+dr*i][c+dc*i]; if (x && x!==wd[i]){ ok=false; break; } }
+    if (!ok) continue; const cells=[]; for (let i=0;i<wd.length;i++){ g[r+dr*i][c+dc*i]=wd[i]; cells.push((r+dr*i)*size+c+dc*i); } placed.push({wd, cells}); break; } });
+  const AB='ABCDEFGHIJKLMNOPRSTUW', on=new Set(placed.flatMap(p=>p.cells));
+  for (let r=0;r<size;r++) for (let c=0;c<size;c++) if (!g[r][c]) g[r][c]=AB[Math.floor(Math.random()*AB.length)];
+  const grid=key=>`<table class="bws${key?' key':''}">${g.map((row,r)=>`<tr>${row.map((ch,c)=>`<td${key&&on.has(r*size+c)?' class="on"':''}>${ch}</td>`).join('')}</tr>`).join('')}</table>`;
+  return {h:grid(false), k:grid(true), words:placed.map(p=>p.wd).sort()};
 }
-function bHello(){ return `<div class="bhello"><div class="bbub"><b>Hi! I'm Plume.</b> This book is full of reading, writing, spelling, listening and drawing. Each week has the same parts, so you will always know what comes next. Look out for these signs:</div>
-      <div class="blegend">${[['spell','Spelling','New words to learn'],['read','Reading','A text and questions'],['lang','Language','Learn it, then practise it'],['map','Thinking map','Sort your ideas'],['listen','Listening','Listen, then answer'],['draw','Listen and draw','Draw what you hear'],['write','Writing','Plan, write, check'],['quiz','Weekly quiz','Show what you know']].map(([k,n,d])=>`<div class="b-${k}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div></div>`; }
-function bContents(t){ const ws=YEAR.filter(y=>y.term===t);
-  return `<div class="bcontents">${bSec('check','What is in this book')}<table class="ptab bctab"><tr><th class="n">Week</th><th>Dates</th><th>Theme</th><th>Reading</th><th>Writing</th><th class="n">Page</th></tr>${ws.map(y=>`<tr><td class="n"><b>${y.tw}</b></td><td><small>${pRange(y.w)}</small></td><td><b>${pE(y.theme)}</b></td><td>${pE(PS(y.passage).title)}</td><td>${pE(WT(y.write).title)}</td><td class="n bpg" data-pgw="${y.tw}"></td></tr>`).join('')}</table></div>`; }
+const EXT_CREATE = [
+ ['Comic strip','Turn this week\'s reading text into a comic strip with four boxes. Use speech bubbles.','draw4'],
+ ['Riddle maker','Write three riddles. Each answer must be one of this week\'s spelling words.','lines'],
+ ['Acrostic poem','Choose one of your spelling words and write an acrostic poem with it.','lines'],
+ ['Poster designer','Design a poster that teaches younger children one thing you learnt this week.','draw'],
+ ['Character diary','Write a diary entry as a character or person from this week\'s reading text.','lines'],
+ ['Word inventor','Invent three new words. Write what each one means and use it in a sentence.','lines'],
+ ['New ending','Write a different ending for this week\'s text, or what happens next.','lines'],
+ ['Interview','You can interview someone from this week\'s text. Write four questions and their answers.','lines'],
+ ['Map maker','Draw a map of a place from this week\'s text, or a place you know. Add a key with five symbols.','draw'],
+ ['Fact file','Make a fact file about the topic of this week\'s text: five facts, in your own words.','lines'],
+ ['Postcard','Write a postcard from a place in this week\'s text. Draw the picture on the front.','draw2'],
+ ['Tongue twister','Write two tongue twisters that use alliteration. Try them on a friend!','lines'],
+ ['Book cover','Design a new cover for this week\'s text, with a title, a picture and a blurb.','draw2']
+];
+function bExtWeek(w, ekeys){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1], ps=PS(y.passage), dq=DEEP_Q[DEEP_KIND(ps.type)]||DEEP_Q.info;
+  const ws=bWordSearch([...sw.words, ...(sw.stretch||[])].map(x=>x[0]));
+  const gold=y.skills.flatMap(sid=>pSkillQs(sid, 2).filter(q=>q.lv===3 && !q.passage)).slice(0, B_TRIM>=4?2:B_TRIM>=2?3:4), gr=pQs(gold);
+  const cr=EXT_CREATE[(w-1)%EXT_CREATE.length];
+  ekeys.push(pKeyBlock(`Extension, week ${y.tw}`, `<div class="bcols"><div><p class="pkh">Word search</p>${ws.k}</div><div><p class="pkh">Gold questions</p>${gr.k}<p class="small"><b>Think like an author</b> and <b>${pE(cr[0])}</b>: own answers.</p></div></div>`));
+  const nl=B_TRIM>=3?7:9, space=cr[2]==='lines'?pLines(nl):cr[2]==='draw4'?`<div class="bcomic">${'<div></div>'.repeat(4)}</div>`:cr[2]==='draw2'?`<div class="bcols"><div class="bdraw big2"></div><div>${pLines(nl-1)}</div></div>`:'<div class="bdraw big2"></div>';
+  return `<div class="bxweek"><div class="bwtop small">${bDood('star','bwd1')}${bDood('sparkle','bwd2')}<div class="bwnum"><small>Week</small><b>${y.tw}</b></div><div class="bwtt"><small>Extension · Term ${y.term}</small><b>${pE(y.theme)}</b></div><img class="bwcart" src="emoji/${emoKey(y.icon)}.webp" alt=""></div></div>`
+    +pBlk('x', bKeep(bSec('puzzle','Word search','Find all the words')+`<div class="bcols bwsw"><div>${ws.h}</div><div><ul class="bwsl">${ws.words.map(x=>`<li><span class="pbox"></span>${pE(x.toLowerCase())}</li>`).join('')}</ul>${bPlume('Words go across, down and on the diagonal.', 'wizard')}</div></div>`))
+    +(gold.length?pBlk('x', bSec('gold','Gold questions', pE(y.lang||''))+gr.h):'')
+    +pBlk('x', bKeep(bSec('idea','Think like an author',`About “${pE(ps.title)}”`)+dq.slice(1, B_TRIM>=1?2:3).map((q,i)=>`<div class="pq"><span class="pqn">${i+1}.</span><div class="pqb"><div class="pqp">${pE(q)}</div>${pLines(3)}</div></div>`).join('')))
+    +pBlk('x', bKeep(bSec('draw',`Creative challenge: ${pE(cr[0])}`)+`<p class="pinst">${pE(cr[1])}</p><div class="${B_TRIM>=3?'bsm':''}">${space}</div>`));
+}
+/* ----- Covers and front pages ----- */
+function bCover(t, kind){ const ws=YEAR.filter(y=>y.term===t), pics=ws.map(y=>y.passage).filter(id=>PIC[id]).slice(0,6), ext=kind==='ext';
+  return pSheet({kind:ext?'Extension book':'Learner book', info:`Term ${t} · ${pTermDates(t)}`, cls:'bbook bcover', sec:'cover',
+    body:`<div class="bcv">${heronSVG(Object.assign({}, PLUME_LOOK, {hat:ext?'wizard':'grad'}), 'bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>${ext?'Extension book: challenges for when you finish early':pE(TERM_THEMES[t-1])}</span></div></div>
+      ${ext?`<div class="bcvicons">${ws.map(y=>`<img src="emoji/${emoKey(y.icon)}.webp" alt="">`).join('')}</div>`:`<div class="bcvpics">${pics.map(id=>`<img src="${picLocal(id)}"${picPos(id)} alt="" onerror="this.remove()">`).join('')}</div>`}
+      <div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>
+      <div class="bcvfoot">${bDood('star','bcvd')}${bIc('📚')} Reading · ${bIc('✍️')} Writing · ${bIc('🎧')} Listening · ${bIc('🎤')} Speaking · ${bIc('🎨')} Drawing${bDood('heart','bcvd')}</div>
+      <p class="bcredit">Cartoons: Microsoft Fluent Emoji (MIT licence). Photos: Wikimedia Commons, credited under each picture. Plume and the doodles were drawn for this book.</p>`});
+}
+function bHello(){ return `<div class="bhello">${bPlume(`<b>Hi! I'm Plume.</b> This book is full of reading, writing, spelling, listening and drawing. Every week has the same parts, so you will always know what comes next. When you finish early, look for the ${bIc('🚀')} <b>Finished early?</b> boxes. Look out for these signs:`, 'grad')}
+  <div class="blegend">${[['spell','Spelling','New words to learn'],['read','Reading','A text and questions'],['lang','Language','Learn it, then practise it'],['map','Thinking map','Sort your ideas'],['listen','Listening','Listen, then answer'],['draw','Listen and draw','Draw what you hear'],['write','Writing','Plan, write, check'],['quiz','Weekly quiz','Show what you know']].map(([k,n,d])=>`<div class="b-${k}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div></div>`; }
+function bContents(t, ext){ const ws=YEAR.filter(y=>y.term===t);
+  return `<div class="bcontents">${bSec('check', ext?'Challenges in this book':'What is in this book')}<table class="ptab bctab"><tr><th class="n">Week</th><th>Dates</th><th>Theme</th>${ext?'<th>Creative challenge</th>':'<th>Reading</th><th>Writing</th>'}<th class="n">Page</th></tr>${ws.map(y=>`<tr><td class="n"><b>${y.tw}</b></td><td><small>${pRange(y.w)}</small></td><td><b>${pE(y.theme)}</b></td>${ext?`<td>${pE(EXT_CREATE[(y.w-1)%EXT_CREATE.length][0])}</td>`:`<td>${pE(PS(y.passage).title)}</td><td>${pE(WT(y.write).title)}</td>`}<td class="n bpg" data-pgw="${y.tw}"></td></tr>`).join('')}</table></div>`; }
+const bPages = (P, t, kind) => P.pages.map((h,i)=>pSheet({kind, cls:'bbook bpg', head:bHead(t, P.pageWeek[i], kind==='Extension book'?'Extension':''), footHtml:bFoot(t),
+  body:h.replace(/data-pgw="(\d+)"><\/td>/g,(m,k)=>`data-pgw="${k}">${P.weekPage[k]!=null?P.weekPage[k]+2:''}</td>`)}));
+/* ----- The whole term: learner book, extension book and teacher's guide ----- */
 function pTermDoc(t, seed){ seed=seed||((DB.bookSeed||{})[t])||t*1009; return withSeed(seed, ()=>pTermBuild(t, seed)); }
 function pTermBuild(t, seed){
-  PRT.book=true; let bodies; const ws=YEAR.filter(y=>y.term===t), guide=[];
-  try { bodies=ws.map(y=>bWeek(y.w, guide)); } finally { PRT.book=false; }
+  const ws=YEAR.filter(y=>y.term===t), head=bHead(t, 0), xhead=bHead(t, 0, 'Extension'), foot=bFoot(t);
+  // Each week is laid out on its own pages and trimmed step by step until it fits: eight pages in the learner book, two in the extension book.
+  // Every week has its own seed, so trimming one week never changes another.
+  const fitWeeks=(build, hd, lim, maxL, salt)=>ws.map(y=>{ let f=null;
+    for (let L=0; L<=maxL; L++){ B_TRIM=L; const g=[], h=withSeed(seed*31+y.w*977+salt, ()=>build(y.w, g)); f={g, L, P:bPaginate(h, ws[0].w, hd, foot, y.w*3+salt)}; if (f.P.pages.length<=lim) break; }
+    B_TRIM=0; return f; });
+  const join=(F, fits)=>{ const P={pages:[...F.pages], pageWeek:[...F.pageWeek], weekPage:{}};
+    fits.forEach(({P:Q})=>{ Object.entries(Q.weekPage).forEach(([k,v])=>P.weekPage[k]=P.pages.length+v); P.pages.push(...Q.pages); P.pageWeek.push(...Q.pageWeek); }); return P; };
+  let fits, xfits; PRT.book=true;
+  try { fits=fitWeeks(bWeek, head, 8, 5, 0); xfits=fitWeeks(bExtWeek, xhead, 2, 4, 5); } finally { PRT.book=false; B_TRIM=0; }
+  const gw=fits.flatMap(f=>f.g), ekeys=xfits.flatMap(f=>f.g);
   const goals=`<div class="bgoals">${bSec('check','My goals for this term')}<div class="bcols"><div><p class="bmini">Three things I want to get better at</p>${pLines(3)}</div><div><p class="bmini">Books I want to read this term</p>${pLines(3)}</div></div></div>`;
-  const P=bPaginate(`<div class="bfront">${bHello()}${bContents(t)}${goals}</div>`+bodies.join(''), ws[0].w);
-  const book=P.pages.map(h=>pSheet({kind:'Learner book', info:`Term ${t}`, cls:'bbook bpg', body:h.replace(/data-pgw="(\d+)"><\/td>/g,(m,k)=>`data-pgw="${k}">${P.weekPage[k]!=null?P.weekPage[k]+2:''}</td>`)}));
-  const gcover=pSheet({kind:"Teacher's guide", info:`Term ${t} · ${pTermDates(t)}`, key:true, cls:'bbook bcover', body:`<div class="bcv">${PLUME('bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>Teacher's guide</span></div></div>
-    <div class="pxprompt"><b>How to use this guide</b>Each week of the learner book has the same parts: spelling, a reading text with questions, language practice, a thinking map, listening, listen and draw, writing, and a weekly quiz and spelling test. For every week this guide has a one-page plan, the texts you read aloud (learners do not have them), and all the answers. Read every listening text and every Listen and draw description twice, at a steady pace. The term test and its memo, and the oral marking sheet, are at the back.</div>
+  const P=join(bPaginate(`<div class="bfront">${bHello()}${bContents(t)}${goals}</div>`, ws[0].w, head, foot, 1), fits);
+  const E=join(bPaginate(`<div class="bfront">${bPlume('<b>You finished early? Brilliant!</b> Each week has two pages of challenges. Do them in any order, and ask your teacher to check your work.', 'wizard')}${bContents(t, true)}</div>`, ws[0].w, xhead, foot, 2), xfits);
+  const book=bPages(P, t, 'Learner book'), xbook=bPages(E, t, 'Extension book');
+  const guide=gw.flatMap(({w, plan, guide, keys})=>{ const y=YEAR[w-1]; return [plan, pSheet({kind:"Teacher's guide", info:pWk(w), key:true, cls:'bguide', title:`Week ${y.tw}: scripts, discussion and answers`, sub:pE(y.theme),
+    body:`${guide.join('')}<div class="psec"><span>Answers: learner book</span></div>${keys.join('')}`})]; });
+  const gcover=pSheet({kind:"Teacher's guide", info:`Term ${t} · ${pTermDates(t)}`, key:true, cls:'bbook bcover', body:`<div class="bcv">${heronSVG(Object.assign({}, PLUME_LOOK, {hat:'crown'}), 'bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>Teacher's guide</span></div></div>
+    <div class="pxprompt"><b>How to use this guide</b>The learner book has about eight pages a week, roughly a page for each hour of English. Each week has spelling, a reading text with questions, a language lesson, a thinking map, listening or Listen and draw, a writing task, and a Friday quiz and spelling test. Most lessons end with a "Finished early?" challenge, spare spaces hold doodle and word activities, and quick finishers can move on to the extension book (two pages a week, the same week numbers). For each week this guide has a one-page plan, the texts you read aloud (learners do not have them), questions to discuss, a model text to share, and all the answers. Read every listening text and every Listen and draw description twice, at a steady pace. Extension book answers, the term test with its memo, and the oral marking sheet are at the back.</div>
+    <div class="pxprompt"><b>A typical week</b><table class="ptab"><tr><th>Mon</th><td>Week opener, spelling list, read the text together</td></tr><tr><th>Tue</th><td>Reading questions; talk about the text; make your own questions</td></tr><tr><th>Wed</th><td>Language lesson and practice; thinking map</td></tr><tr><th>Thu</th><td>Listening or Listen and draw; share the model text; plan the writing</td></tr><tr><th>Fri</th><td>Write and check; weekly quiz; spelling test</td></tr></table></div>
     <div class="pxprompt"><b>Theme</b>${pE(TERM_THEMES[t-1])}</div>`});
   const planner=pTermPlanner(t).sheets.map(s=>Object.assign(s,{key:true, h:s.h.replace('class="psheet','class="psheet pkey')}));
+  const xkey=pSheet({kind:"Teacher's guide", info:`Term ${t} · Extension book`, key:true, cls:'bguide', title:'Extension book: answers', body:ekeys.join('')});
   const test=TESTS.find(x=>x.term===t && !x.check), tdoc=test?pTestDoc(test).sheets.map(s=>Object.assign(s,{key:true, h:s.key?s.h:s.h.replace('class="psheet','class="psheet pkey')})):[];
   const orals=pOralDoc(t).sheets.filter(s=>s.key);
-  return {title:`Term ${t}: learner book and teacher's guide`, labels:{learner:'🖨️ Print the learner book', memo:"🖨️ Print the teacher's guide"},
-    sheets:[bCover(t), ...book, gcover, ...planner, ...guide, ...tdoc, ...orals],
-    regen:()=>{ const s=Math.floor(Math.random()*1e9)+1; (DB.bookSeed||(DB.bookSeed={}))[t]=s; save(); return pTermDoc(t, s); }};
+  const guideSheets=[gcover, ...planner, ...guide, xkey, ...tdoc, ...orals];
+  const doc=(title, sheets, which)=>({title, sheets, regenLabel:'🔀 New version (then reprint all three)', regen:()=>{ const s=Math.floor(Math.random()*1e9)+1; (DB.bookSeed||(DB.bookSeed={}))[t]=s; save(); return pTermDoc(t, s)[which]; }});
+  return {fit:fits.map((f,i)=>({w:ws[i].tw, trim:f.L, pages:f.P.pages.length, xtrim:xfits[i].L, xpages:xfits[i].P.pages.length})), learner:doc(`Term ${t}: learner book`, [bCover(t), ...book].map(s=>Object.assign(s,{key:false})), 'learner'),
+    extension:doc(`Term ${t}: extension book`, [bCover(t,'ext'), ...xbook].map(s=>Object.assign(s,{key:false})), 'extension'),
+    guide:doc(`Term ${t}: teacher's guide`, guideSheets.map(s=>Object.assign(s,{key:false, h:s.h.replace(' pkey','')})), 'guide')};
 }
 /* ----- Laying out the learner book page by page, in this browser, so no page is left half empty -----
    Every block is measured at print size, packed onto A4 pages, and any space left at the foot of a page
@@ -10253,7 +10391,7 @@ const B_DOODLES = [
  'Design a postage stamp that shows something special about South Africa.','Draw a new flavour of ice cream. What is it called, and what is in it?','Draw a scene from a dream you remember.'
 ];
 function bFiller(h, n, w){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1], hm=h/MM;
-  const box=(k, title, body, cls='')=>`<div class="bfill ${cls}">${bSec(k, title)}${body}</div>`;
+  const box=(k, title, body, cls='')=>`<div class="bfill ${cls}">${bSec(k, title, k==='check'?'':'Finished early? Try this')}${body}</div>`;
   if (hm<42){ const j=B_JOKES[n%B_JOKES.length]; return box('check','Joke corner',`<div class="bjoke"><b>${pE(j[0])}</b><span>${pE(j[1])}</span></div>`,'small'); }
   if (hm<62 && n%2) return box('spell','Bubble letters',`<p class="bfp">Write your favourite word from this week (${pE(sw.words.slice(0,3).map(x=>x[0]).join(', '))}…) in big bubble letters. Colour it in!</p><div class="bfspace"></div>`);
   if (hm<62) return box('lang','Word collector',`<p class="bfp">Write a new word you learnt this week, what it means, and a sentence that uses it.</p>${pLines(Math.max(1, Math.floor((hm-24)/8.5)))}`);
@@ -10262,55 +10400,68 @@ function bFiller(h, n, w){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1], hm=h/MM;
 }
 /* Break the book's HTML into blocks that must stay whole; headings and instructions stick to what follows.
    Reading texts and writing lines may run on to the next page: their parts are re-wrapped on each page. */
-function bUnits(root){ const out=[], SPLIT=['pblk','pblock2'], BOX=['ppsg','plines'], GLUE=['bneed','pinst','psec','bmini','bwstart']; let id=0;
+function bUnits(root){ const out=[], SPLIT=['pblk','pblock2','bfront'], BOX=['ppsg','plines'], GLUE=['bneed','pinst','psec','bmini','bwstart']; let id=0;
   const walk=el=>[...el.children].forEach(c=>{
     if (SPLIT.some(k=>c.classList.contains(k))) walk(c);
     else if (BOX.some(k=>c.classList.contains(k)) && c.children.length>2){ const bid=++id, tag=c.tagName.toLowerCase(), open=`<${tag} class="${c.className} bpart">`, kids=[...c.children];
       kids.forEach((k,i)=>out.push({el:k, box:bid, open, close:`</${tag}>`, first:i===0, last:i===kids.length-1, glue:k.classList.contains('ppsgh')||k.tagName==='FIGURE'})); }
-    else out.push({el:c, glue:GLUE.some(k=>c.classList.contains(k))});
+    else out.push({el:c, glue:GLUE.some(k=>c.classList.contains(k)) || (c.children.length===1 && c.firstElementChild.classList.contains('bneed')), opt:c.classList.contains('bopt')});
   });
   walk(root);
   // paragraphs that sit beside a floated picture stay with the picture
   out.forEach(u=>{ if (u.el.tagName==='FIGURE'){ const fb=u.el.getBoundingClientRect().bottom; out.filter(v=>v.box===u.box && !v.last && v.el.getBoundingClientRect().top<fb).forEach(v=>v.glue=true); } });
   return out;
 }
-function bPaginate(html, w0){
+/* A "Finished early?" box that did not fit, cut down to the space left: fewer writing lines, or a smaller drawing box. */
+function bShortEarly(u, room){ const el=u.el, pl=el.querySelector('.plines'), dr=el.querySelector('.bdraw'), q=el.querySelector('.pq');
+  if (q && u.h>room) return '';
+  const lines=pl?[...pl.children]:[], lh=lines.length?lines[lines.length-1].getBoundingClientRect().height:0;
+  const base=u.h-(pl?pl.getBoundingClientRect().height:0)-(dr?dr.getBoundingClientRect().height:0)-u.mt;
+  const c=el.cloneNode(true);
+  if (pl){ const k=Math.min(lines.length, Math.floor((room-base)/(lh||1))); if (k<1) return ''; [...c.querySelector('.plines').children].slice(k).forEach(x=>x.remove()); }
+  else if (dr){ const hh=room-base; if (hh<16*MM) return ''; c.querySelector('.bdraw').setAttribute('style', `min-height:0;height:${(hh/MM).toFixed(1)}mm`); }
+  else if (u.h>room) return '';
+  return c.outerHTML; }
+function bPaginate(html, w0, head, foot, n0){
   const box=document.createElement('div'); box.className='pdoc bmeasure';
-  box.innerHTML=`<section class="psheet bbook">${pHead('Learner book','Term')}<div class="bmbody">${html}</div>${pFoot()}</section>`;
+  box.innerHTML=`<section class="psheet bbook">${head||pHead('Learner book','Term')}<div class="bmbody">${html}</div>${foot||pFoot()}</section>`;
   document.body.appendChild(box);
   try {
     const sh=box.querySelector('.psheet'), body=box.querySelector('.bmbody'), units=bUnits(body);
-    const chrome=sh.getBoundingClientRect().height-body.getBoundingClientRect().height, Hbox=277*MM-chrome-2*MM, H=Hbox*(window.BOOK_PACK||1)-4*MM;
+    const chrome=sh.getBoundingClientRect().height-body.getBoundingClientRect().height, Hbox=277*MM-chrome-2*MM, H=Hbox*(window.BOOK_PACK||1)-1*MM;
     const tops=units.map(u=>u.el.getBoundingClientRect().top), end=body.getBoundingClientRect().bottom;
     units.forEach((u,i)=>{ u.h=(i+1<units.length?tops[i+1]:end)-tops[i]; u.mt=parseFloat(getComputedStyle(u.el).marginTop)||0; const b=u.el.querySelector&&u.el.querySelector('.bwnum b'); u.wk=b?+b.textContent:0;
       const d=u.el.querySelector&&u.el.querySelector('.bdraw.big'), m=u.el.querySelector&&u.el.querySelector('.pmap');
-      if (d){ u.draw=d.getBoundingClientRect().height; u.give=u.draw-55*MM; } else if (m){ u.map=m.getBoundingClientRect().height; u.give=Math.max(0, u.map-60*MM); }
+      if (d){ u.draw=d.getBoundingClientRect().height; u.give=Math.max(0, u.draw-45*MM); } else if (m){ u.map=m.getBoundingClientRect().height; u.give=Math.max(0, u.map-55*MM); }
       else if (u.el.querySelector&&u.el.querySelector('.bdraw.grow')) u.stretch=true; });
     const groups=[]; let g=null;
     units.forEach(u=>{ if (!g) g={us:[], h:0}; g.us.push(u); g.h+=u.h; if (!u.glue){ groups.push(g); g=null; } }); if (g) groups.push(g);
     const start=gr=>{ const u=gr.us[0]; return u.box && !u.first ? 7*MM : u.mt; };   // a text continued from the last page needs its box top again
-    const pages=[]; let cur=[], used=0;
+    const pages=[]; let cur=[], used=0, drop=[];
     const give=gr=>gr.us.reduce((a,u)=>a+(u.give||0),0);
-    groups.forEach(gr=>{ if (cur.length && used+gr.h>H){ const over=used+gr.h-H; if (give(gr)>=over){ gr.us.find(u=>u.give).cut=over; cur.push(gr); used=H; return; } let carry=null; if (cur.length>1 && cur[cur.length-1].us[0].wk){ carry=cur.pop(); used-=carry.h; }   // a week's opening banner never ends a page
-        pages.push({gs:cur, used}); cur=[]; if (carry){ used=start(carry)+carry.h; cur.push(carry); } }
+    groups.forEach(gr=>{ if (cur.length && used+gr.h>H && gr.us.every(u=>u.opt)){ drop.push(...gr.us); return; }
+      if (cur.length && used+gr.h>H){ const over=used+gr.h-H; if (give(gr)>=over){ gr.us.find(u=>u.give).cut=over; cur.push(gr); used=H; return; } let carry=null; if (cur.length>1 && cur[cur.length-1].us[0].wk){ carry=cur.pop(); used-=carry.h; }   // a week's opening banner never ends a page
+        pages.push({gs:cur, used, drop}); cur=[]; drop=[]; if (carry){ used=start(carry)+carry.h; cur.push(carry); } }
       if (!cur.length) used=start(gr); cur.push(gr); used+=gr.h; });
-    if (cur.length) pages.push({gs:cur, used});
-    let wk=w0, n=0; const weekPage={};
+    if (cur.length) pages.push({gs:cur, used, drop});
+    let wk=w0, tw=0, n=n0||0; const weekPage={}, pageWeek=[];
     const out=pages.map((p,i)=>{ const els=p.gs.flatMap(x=>x.us); let open=0, h='', left=Hbox-p.used;
       const grow=els.find(u=>u.draw)||[...els].reverse().find(u=>u.stretch), html=u=>{ let s=u.el.outerHTML;
         if (u.stretch && u===grow && left>=8*MM){ const hh=u.h-u.mt+left-6*MM; left=0; s=s.replace(/^<div class="([^"]*)"/, `<div class="$1" style="min-height:${(hh/MM).toFixed(1)}mm"`); }
         if (u.draw){ const add=u===grow && left>=8*MM ? left-6*MM : 0, hh=u.draw-(u.cut||0)+add; if (add) left=0; s=s.replace('class="bdraw big"', `class="bdraw big" style="min-height:0;height:${(hh/MM).toFixed(1)}mm"`); }
         else if (u.map && u.cut) s=s.replace('class="pmap"', `class="pmap" style="max-height:${((u.map-u.cut)/MM).toFixed(1)}mm"`);
         return s; };
-      els.forEach(u=>{ if (u.wk){ wk=w0-1+u.wk; if (!(u.wk in weekPage)) weekPage[u.wk]=i; }
+      pageWeek.push(els[0]&&els[0].wk?els[0].wk:tw);
+      els.forEach(u=>{ if (u.wk){ wk=w0-1+u.wk; tw=u.wk; if (!(u.wk in weekPage)) weekPage[u.wk]=i; }
         if (open && u.box!==open.box){ h+=open.close; open=0; }
         if (u.box && !open){ open=u; h+=u.open.replace('bpart', u.first?'bpart':'bpart bcont'); }
         h+=html(u); if (u.box && u.last){ h+=u.close; open=0; } });
       if (open) h+=open.close;
       if (p.used>H+2*MM) console.warn('Heron book: page', i+1, 'is too full');
-      const fill=left>=26*MM ? bFiller(left-6*MM, n++, wk) : '<div class="bfill none"></div>';   // left is 0 when a drawing box took the space
+      const ear=(p.drop||[]).find(u=>u.el.classList.contains('bearly')), short=ear&&left>=24*MM&&bShortEarly(ear, left-6*MM);
+      const fill=short ? `<div class="bfill bfe">${short}</div>` : left>=26*MM ? bFiller(left-6*MM, n++, wk) : '<div class="bfill none"></div>';   // left is 0 when a drawing box took the space
       return `<div class="bpage" style="height:${(Hbox/MM).toFixed(1)}mm"><div class="bpu">${h}</div>${fill}</div>`; });
-    return {pages:out, weekPage};
+    return {pages:out, weekPage, pageWeek};
   } finally { box.remove(); }
 }
 async function bFontsReady(){ try { await Promise.all(['400 10pt Lexend','600 10pt Lexend','700 10pt Lexend','700 12pt "Libre Baskerville"','700 12pt "Baloo 2"','800 12pt "Baloo 2"'].map(f=>document.fonts.load(f))); await document.fonts.ready; } catch(e){} }
@@ -10434,7 +10585,7 @@ function openDoc(doc){
   const sheets=doc.sheets.filter(s=>PRT.teacher||!s.key), hasKey=sheets.some(s=>s.key);
   const ov=document.createElement('div'); ov.id='pover';
   ov.innerHTML=`<div class="pwrap"><div class="ptool noprint"><div class="title"><button class="x" id="pxk" aria-label="Back">←</button><h2 class="grow">🖨️ ${pE(doc.title)}</h2></div>
-    <div class="card"><div class="pbtns">${hasKey?`<button class="btn gold" id="pgo">${(doc.labels||{}).learner||'🖨️ Print for learners'}</button><button class="btn navy" id="pmemo">${(doc.labels||{}).memo||'🖨️ Print the memo'}</button>`:`<button class="btn gold" id="pgo">🖨️ Print</button>`}${doc.regen?'<button class="btn ghost" id="pnew">🔀 New questions</button>':''}</div>
+    <div class="card"><div class="pbtns">${hasKey?`<button class="btn gold" id="pgo">${(doc.labels||{}).learner||'🖨️ Print for learners'}</button><button class="btn navy" id="pmemo">${(doc.labels||{}).memo||'🖨️ Print the memo'}</button>`:`<button class="btn gold" id="pgo">🖨️ Print</button>`}${doc.regen?`<button class="btn ghost" id="pnew">${doc.regenLabel||'🔀 New questions'}</button>`:''}</div>
       ${doc.secs&&doc.secs.length>1?`<details class="mt8"><summary class="small b">Choose what to print (${doc.secs.length})</summary><div class="pchecks">${doc.secs.map(([k,l])=>`<label><input type="checkbox" data-ps="${k}" checked> ${pE(l)}</label>`).join('')}</div></details>`:''}
       <p class="small muted mt8">In the print box: choose <b>A4</b>, switch <b>off</b> “Headers and footers”, and switch <b>on</b> “Background graphics”. Choose “Save as PDF” to keep a copy.${hasKey?' The memo pages (marked “Teacher copy”) print separately.':''}</p></div></div>
     <div class="pdoc" id="pdoc">${sheets.map(s=>s.h).join('')}</div></div>`;
@@ -10478,7 +10629,7 @@ function screenPrintCentre(back){
      <select class="name" id="pcw">${YEAR.map(y=>opt(y.w, `T${y.term} W${y.tw} · ${y.theme}`, y.w===w)).join('')}</select>
      <div class="pbtns mt8"><button class="btn gold" id="pcweek">Open the week's worksheets</button><button class="btn ghost" id="pcwp">Week plan</button></div></div>
    <div class="card mt"><b>📝 Tests and checks</b><p class="small muted">Question paper and memorandum, 30 marks each.</p><div class="pbtns">${[CHECKS[0], ...TESTS, CHECKS[1]].map(t=>`<button class="btn ghost" data-pt="${t.id}">${pE(t.title)}</button>`).join('')}</div></div>
-   <div class="card mt"><b>📘 Term books</b><p class="small muted">A learner book for each term (every week: spelling, reading, language, thinking map, listening, listen and draw, writing, quiz and spelling test) and a matching teacher's guide with the week plans, the read-aloud scripts and all the answers. Print both from the same copy so the answers match.</p><div class="pbtns">${[1,2,3].map(t=>`<button class="btn gold" data-ptb="${t}">📘 Term ${t}</button>`).join('')}</div></div>
+   <div class="card mt"><b>📘 Term books</b><p class="small muted">For each term: a learner book (about 8 pages a week, a page or so for each hour of English, with “Finished early?” challenges), an extension book for quick finishers (2 pages a week), and a teacher's guide with the week plans, the read-aloud scripts and all the answers. The three always match.</p>${[1,2,3].map(t=>`<div class="pbtns mt8"><b class="grow">Term ${t}</b><button class="btn gold small" data-ptb="${t}:learner">📘 Learner book</button><button class="btn ghost small" data-ptb="${t}:extension">🚀 Extension</button><button class="btn navy small" data-ptb="${t}:guide">🍎 Teacher's guide</button></div>`).join('')}</div>
    <div class="card mt"><b>📚 Class novel study books</b><p class="small muted">${featOn('novel')?'':'On standby: the novels are switched off in the Switchboard, but you can still print these. '}Reading plan, words to know, questions for every part, thinking maps, writing tasks, a review and an answer key.</p><div class="pbtns">${NOVELS.map((n,i)=>`<button class="btn ghost" data-pn="${i}">${n.icon} ${pE(n.title)}</button>`).join('')}</div></div>
    <div class="card mt"><b>👂 Listening</b><p class="small muted">Learner answer sheet, plus your script and memo.</p><select class="name" id="pcl">${[1,2,3].map(t=>`<optgroup label="Term ${t}">${LISTEN.filter(x=>x.term===t).map(x=>opt(x.id, `${x.title} (${x.kind})`)).join('')}</optgroup>`).join('')}</select><button class="btn ghost w100 mt8" id="pclgo">Open</button></div>
    <div class="card mt"><b>🎤 Orals</b><p class="small muted">Task cards and a marking sheet with your class list.</p><div class="pbtns">${[1,2,3].map(t=>`<button class="btn ghost" data-po="${t}">Term ${t}</button>`).join('')}</div></div>
@@ -10494,7 +10645,7 @@ function screenPrintCentre(back){
   $('#pcweek').onclick=()=>openDoc(pWeekDoc(+$('#pcw').value)); $('#pcwp').onclick=()=>{ const w=+$('#pcw').value; openDoc({title:`Week ${YEAR[w-1].tw} plan`, sheets:[pWeekPlanSheet(w)]}); };
   $$('[data-pt]').forEach(b=>b.onclick=()=>openDoc(pTestDoc(TBY(b.dataset.pt))));
   $$('[data-pn]').forEach(b=>b.onclick=()=>openDoc(pNovelDoc(+b.dataset.pn)));
-  $$('[data-ptb]').forEach(b=>b.onclick=async()=>{ busy('Making the term book…'); await bFontsReady(); try { openDoc(pTermDoc(+b.dataset.ptb)); } finally { busy(); } });
+  $$('[data-ptb]').forEach(b=>b.onclick=async()=>{ busy('Making the term book…'); await bFontsReady(); try { const [tt,which]=b.dataset.ptb.split(':'); openDoc(pTermDoc(+tt)[which||'learner']); } finally { busy(); } });
   $('#pclgo').onclick=()=>openDoc(pListenDoc($('#pcl').value));
   $$('[data-po]').forEach(b=>b.onclick=()=>openDoc(pOralDoc(+b.dataset.po)));
   $('#pcsgo').onclick=()=>openDoc(pSkillDoc($('#pcs').value)); $('#pchb').onclick=()=>openDoc(pHandbookDoc());
