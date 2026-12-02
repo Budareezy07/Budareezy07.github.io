@@ -869,6 +869,10 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .bsh .bic{width:7.5mm;height:7.5mm}.bsh .bshd{width:7mm;height:7mm;fill:#fff;stroke:var(--c);opacity:.75}
 .b-spell{--c:#2563eb;--t:#e8f0fe}.b-read{--c:#15803d;--t:#e7f6ec}.b-deep{--c:#0f766e;--t:#e3f5f3}.b-qm{--c:#4f46e5;--t:#eceafd}.b-lang{--c:#7c3aed;--t:#f1eafe}
 .b-map{--c:#0891b2;--t:#e2f5fa}.b-listen{--c:#db2777;--t:#fde8f2}.b-draw{--c:#ea580c;--t:#fff0e6}.b-write{--c:#b45309;--t:#fff5e0}.b-model{--c:#8a7637;--t:#f7f2e3}
+.gform td,.gform th{vertical-align:top}.gform small{color:#475069}
+.psheet.gmarks table.gms{font-size:8pt}.psheet.gmarks table.gms th,.psheet.gmarks table.gms td{padding:0 .8mm;line-height:1.15}.psheet.gmarks table.gms td{height:3.8mm}.gms th small{font-weight:400}
+.gunseen .pbody p{font-size:16pt;line-height:1.7;margin:0 0 4mm}
+.gtopics{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}.gtopics span{border:1.4px dashed #94a3b8;border-radius:2mm;padding:3mm 2.4mm;text-align:center;font-weight:600}
 .bformal{display:inline-block;background:#1f2756;color:#fff;font-weight:700;font-size:8pt;border-radius:3mm;padding:.2mm 2.2mm;margin-right:1.6mm;letter-spacing:.2mm}
 .bchk{list-style:none;padding:0;margin:1mm 0 2mm;display:grid;grid-template-columns:1fr 1fr;gap:1mm 5mm;font-size:10.4pt}.bchk li{display:flex;gap:1.6mm;align-items:flex-start}.bchk .bic{width:4.8mm;height:4.8mm;flex:none;margin-top:.3mm}
 .btalkw{margin-left:auto}.bbook .pmkr{display:none}
@@ -9677,6 +9681,13 @@ const LISTEN_HOT = {
    "Why does Mpho thank the teachers and parents?|They helped to make the year's projects possible|They planted the trees|They read the books|They gave the speech"], j:"Which Grade 5 achievement was the most valuable? Give a reason."}};
 const qParse = s => { const p=String(s).split('|'); return [p[0], p[1], p.slice(2,5), p[5]||'']; };
 // The questions for a listening text, at three levels (lite: one Find it fewer)
+// the formal version: all five questions, two Work it out questions (one written) and Judge it: 10 marks
+function listenSetF(x){ const H=LISTEN_HOT[x.id]; if (!H) return listenSet(x);
+  const F=x.qs.map((s,i)=>{ const [q,a,o]=qParse(s), m=mc(q,a,o); return Object.assign(m,{tl:H.f.includes(i)?'find':thinkLevel(Object.assign({},m,{skill:'r-comp'}))==='find'?'find':'infer'}); });
+  const [q1,a1,o1]=qParse(typeof H.i[0]==='number'?x.qs[H.i[0]]:H.i[0]), [q2,a2]=qParse(typeof H.i[1]==='number'?x.qs[H.i[1]]:H.i[1]);
+  const I=[Object.assign(mc(q1,a1,o1),{tl:'infer'}), Object.assign(sentQ(null, [q2, a2, null, '']), {tl:'infer'})];
+  const J=Object.assign(sentQ(null, [H.j, 'An opinion with a reason', null, 'There is no single right answer. Give your opinion and a reason from what you heard.']), {open:true, tl:'judge', starter:'I think … because …'});
+  const out=[...F, ...I, J]; while (qTotal(out)>10) out.splice(out.findIndex(q=>q.type==='mc'), 1); return out; }
 function listenSet(x, lite){ const H=LISTEN_HOT[x.id];
   if (!H) return x.qs.map(s=>{ const [q,a,o]=qParse(s); return mc(q,a,o); });
   const F=H.f.map(i=>{ const [q,a,o]=qParse(x.qs[i]); return Object.assign(mc(q,a,o),{tl:'find'}); });
@@ -10212,7 +10223,7 @@ function pQ(q, n, marks){ if (marks===true) marks=qMarks(q);
   else if (q.type==='sent'){ h=pr(`<b>Answer in a full sentence.</b> ${pClean(q.qtext||q.prompt)}`)+(BK()?(q.starter?`<p class="bstartp">Start like this: <i>${pE(q.starter)}</i></p>`:''):pLines(q.open?3:2));
     a=q.keyText?q.keyText:q.open?'Own opinion with a reason from the text, in a full sentence.':`${pE(q.answer)} <small>(in a full sentence, with a capital letter and a full stop)</small>`; }
   else { h=pr(pClean(q.prompt))+pLines(1); a=pE(q.answer||''); }
-  if (BK()) marks=0;
+  if (BK() && !B_SHOWMK) marks=0;
   return {q:`<div class="pq"><span class="pqn">${n}.</span><div class="pqb">${h}</div>${marks?`<span class="pmk">(${marks})</span>`:''}</div>`, a:`<li value="${n}">${a}${marks?` <b class="pkm">(${marks})</b>`:''}</li>`};
 }
 /* A list of questions, printing each reading text once, before its first question */
@@ -10336,7 +10347,22 @@ function pWeekDoc(w){
 }
 
 /* ----- Tests and checks ----- */
+// The printed term test is a 50-mark formal assessment: spelling 10, language 15, comprehension 25
+function buildTermPaper(t){ const qs=buildTest(t), A=qs.filter(q=>q.sec==='A'), ps=TP(t.passage), lv=testLv(t), weeks=YEAR.filter(y=>y.w>=t.from && y.w<=t.to);
+  const B=[]; let bm=0; const seen=new Set();
+  qs.filter(q=>q.sec==='B').forEach(q=>{ const m=qMarks(q); if (bm+m<=15){ B.push(q); bm+=m; seen.add(qKey(q)); } });
+  const skills=uniq(weeks.flatMap(y=>y.skills)).filter(x=>!/^r-/.test(x)); let g=0;
+  while (bm<15 && g++<600){ const sk=rnd(skills); let q; try { q=makeQ(sk, lv); } catch(e){ continue; } if (!TEST_TYPES.includes(q.type)||q.passage||q.speak||qMarks(q)>15-bm) continue; const k=qKey(q); if (seen.has(k)) continue; seen.add(k); q.skill=sk; q.lv=lv; q.sec='B'; B.push(q); bm+=qMarks(q); }
+  const C=qs.filter(q=>q.sec==='C'); let cm=qTotal(C); const used=new Set(C.map(q=>String(q.qtext||q.prompt))), add=q=>{ q.sec='C'; C.push(q); cm+=qMarks(q); used.add(String(q.qtext||q.prompt)); };
+  fsPick(ps, 3).forEach(x=>{ if (cm+2<=20 && !used.has(String(x[0]))) add(Object.assign(sentQ(ps, x), {tl:'infer', lv:ps.lv})); });
+  const k=DEEP_KIND(ps.type), sum=Object.assign(sentQ(ps, [k==='story'?'Summarise the story in three sentences of your own: the beginning, the middle and the end.':'Summarise the text in three sentences of your own.', '', null, ''], {tl:'find', marks:3, lv:ps.lv, keyText:'Three sentences in the learner\'s own words that give the main events or ideas in order (1 mark each).'}));
+  add(sum);
+  ps.qs.forEach(([q,a,o,e])=>{ if (cm<25 && !used.has(String(q))) add(Object.assign(mc(q,a,o,e,{passage:ps}), {skill:'r-comp', lv:ps.lv})); });
+  if (cm<25){ sum.marks+=25-cm; sum.keyText=`Sentences in the learner's own words that give the main events or ideas in order (1 mark each, ${sum.marks} marks).`; cm=25; }
+  const judge=C.filter(q=>q.tl==='judge'), rest=C.filter(q=>q.tl!=='judge');
+  return [...A, ...B, ...rest, ...judge]; }
 function pTestDoc(t){
+  if (!t.check) return pTermPaperDoc(t);
   const qs=buildTest(t), A=qs.filter(q=>q.sec==='A'), B=qs.filter(q=>q.sec==='B'), C=qs.filter(q=>q.sec==='C'), ps=C[0]&&C[0].passage;
   const ra=pQs(A,1,1), rb=pQs(B,A.length+1,1), rc=pQs(C.map(q=>Object.assign({},q,{passage:null})),A.length+B.length+1,1), tot=qs.length;
   const info=t.check?(t.id==='base'?'Term 1 · Week 1':`Term 3 · Week ${YEAR[t.week-1].tw}`):`Term ${t.term} · Week 8${pRange(t.week)?' · '+pRange(t.week):''}`;
@@ -10351,6 +10377,22 @@ function pTestDoc(t){
     body:pKeyBlock('Section A: read each word, then the sentence, then the word again', `<ol class="pkeyl">${A.map(q=>`<li><b>${pE(q.answer)}</b> · <i>${pE(q.clue.replace('______', q.answer))}</i></li>`).join('')}</ol>`)
       +pKeyBlock('Section B: Language', rb.k)+pKeyBlock('Section C: Reading', rc.k)+pKeyBlock('Converting marks to CAPS levels', levels)});
   return {title:t.title, sheets:[paper, memo], regen:t.check?null:()=>pTestDoc(t)};
+}
+function pTermPaperDoc(t){
+  const qs=buildTermPaper(t), A=qs.filter(q=>q.sec==='A'), B=qs.filter(q=>q.sec==='B'), C=qs.filter(q=>q.sec==='C'), ps=TP(t.passage);
+  const ra=pQs(A,1,true), rb=pQs(B,A.length+1,true), rc=pQs(C.map(q=>Object.assign({},q,{passage:null})),A.length+B.length+1,true), ta=qTotal(A), tb=qTotal(B), tc=qTotal(C), tot=ta+tb+tc;
+  const info=`Term ${t.term} · Week ${TEST_WEEK}${pRange(t.week)?' · '+pRange(t.week):''}`;
+  const cover=`<table class="ptab pcover"><tr><th>Time</th><td>1 hour</td><th>Total</th><td><b>${tot} marks</b></td></tr>
+    <tr><th>Sections</th><td colspan="3">A: Spelling (${ta}) · B: Language (${tb}) · C: Reading comprehension (${tc})</td></tr></table>
+    <ul class="pinstr"><li>Answer <b>all</b> the questions in pen.</li><li>Read every question carefully before you answer.</li><li>For multiple choice, circle the letter of the best answer.</li><li>Answer the written questions in full sentences.</li><li>Check your work when you have finished.</li></ul>`;
+  const marksBox=`<table class="ptab pmarks"><tr><th>Section A</th><th>Section B</th><th>Section C</th><th>Total</th><th>%</th><th>Level</th></tr><tr><td>/ ${ta}</td><td>/ ${tb}</td><td>/ ${tc}</td><td><b>/ ${tot}</b></td><td></td><td></td></tr></table>`;
+  const paper=pSheet({kind:'Formal assessment', info, learner:true, marks:tot, title:`${pE(t.title)}: language and comprehension`, sub:`Covers Term ${t.term}, weeks 1 to ${TEST_WEEK-1}.`,
+    body:cover+pSec('Section A: Spelling',`${ta} marks`)+`<p class="pinst">Your teacher will read each word and a sentence. Write the word on the line.</p>${ra.h}`+pSec('Section B: Language',`${tb} marks`)+rb.h+pSec('Section C: Reading comprehension',`${tc} marks`)+`<p class="pinst">Read the text carefully, then answer the questions.</p>${pPassage(ps)}${rc.h}`+marksBox});
+  const levels=`<table class="ptab"><tr><th>Mark out of ${tot}</th><th>%</th><th>CAPS level</th></tr>${CAPS_LEVELS.map(([m,l,d],i)=>{ const hi=i?CAPS_LEVELS[i-1][0]-1:100; return `<tr><td>${Math.ceil(m*tot/100)} to ${Math.floor(hi*tot/100)}</td><td>${m} to ${hi}</td><td>${l} · ${pE(d)}</td></tr>`; }).join('')}</table>`;
+  const memo=pSheet({kind:'Memorandum', info, key:true, title:`Memorandum: ${pE(t.title)}`, sub:`${tot} marks · marks next to each answer`,
+    body:pKeyBlock('Section A: read each word, then the sentence, then the word again', `<ol class="pkeyl">${A.map(q=>`<li><b>${pE(q.answer)}</b> · <i>${pE(q.clue.replace('______', q.answer))}</i></li>`).join('')}</ol>`)
+      +pKeyBlock(`Section B: Language (${tb} marks)`, rb.k)+pKeyBlock(`Section C: Reading comprehension (${tc} marks)`, rc.k+MARK_NOTE_F)+pKeyBlock('Converting marks to CAPS levels', levels)});
+  return {title:t.title, sheets:[paper, memo], regen:()=>pTestDoc(t)};
 }
 /* ----- Listening ----- */
 function pListenDoc(id){ const x=LISTEN.find(l=>l.id===id);
@@ -10518,20 +10560,37 @@ let B_ACT = null;
 const bActNext = () => B_ACT ? `${B_ACT.x?'Challenge':B_ACT.s?'Support':'Activity'} ${B_ACT.w}.${++B_ACT.n}` : '';
 let B_LAB = {};   // this week's activity numbers for reading, language and writing, so the support book can point to them
 const bActT = A => A ? `<i class="bactn">${A}</i>` : '';
-const WH = {lang:['📒','Language book'], write:['✍️','Writing book'], book:['📘','In this book'], both:['📘','This book + language book']};
+const WH = {lang:['📒','Language book'], write:['✍️','Writing book'], book:['📘','In this book'], talk:['🎤','Speaking'], both:['📘','This book + language book']};
 const bWh = k => k&&WH[k] ? `<span class="bwh bwh-${k}">${bIc(WH[k][0])}${WH[k][1]}</span>` : '';
 // Only formal assessment tasks carry marks in the books; everything else is practice
 const bTot = (n, pre, wh) => BK() ? `${bWh(wh)}${pre||''}` : `${bWh(wh)}${pre?pre+' · ':''}<b class="btot">Total: ${n} mark${n===1?'':'s'}</b>`;
 const bTotF = (n, pre, wh) => `${bWh(wh)}<span class="bformal">Formal assessment</span>${pre?pre+' · ':''}<b class="btot">Total: ${n} mark${n===1?'':'s'}</b>`;
 const bWq = () => '';
-// Formal assessment each term: the term test (Week 8), two published pieces of writing (one essay, one transactional), one oral and the inquiry
+// Formal assessment each term, following the school's plan (with the term test added and the weights recalculated)
 const ESSAY_T = new Set(['story','describe','recount','diary','poem']);
 const pubOf = w => WCYCLE(w)==='revise' ? YEAR[w-2].write : WCYCLE(w)==='full' ? YEAR[w-1].write : null;
+const ASSESS_PLAN = [
+ {k:'listen', n:'Listening comprehension', each:10, wt:10, tw:[2,5,9,12], how:'Listening activity in the learner book: the text is read twice, then 10 marks of questions.'},
+ {k:'prep', n:'Prepared reading', each:20, wt:10, tw:[2,4,6,10,12], how:'Learners practise part of the week\'s reading text and read it to you. Reading-aloud rubric (4 criteria, 5 marks each).'},
+ {k:'unprep', n:'Unprepared reading', each:20, wt:5, tw:[6,13], how:'Learners read an unseen text aloud. The texts are at the back of this guide. Reading-aloud rubric.'},
+ {k:'oral', n:'Prepared oral', each:20, wt:5, tw:[], how:'A planned talk. Oral rubric at the back of this guide.'},
+ {k:'uoral', n:'Unprepared oral', each:20, wt:5, tw:[5], how:'Learners pick a topic card, think for a minute, then talk for 1 to 2 minutes. Oral rubric.'},
+ {k:'write', n:'Writing', each:25, wt:25, tw:[], how:'The published copy in the writing book. Writing rubric (5 criteria, 5 marks each).'},
+ {k:'comp', n:'Reading comprehension', each:0, wt:15, tw:[3,7,11], how:'The reading activity in the learner book, marked with the memo in the week\'s answers.'},
+ {k:'sgp', n:'Spelling, grammar and punctuation', each:0, wt:10, tw:[], how:'Ongoing: the weekly spelling test (15 marks) and the dictations (6 marks).'},
+ {k:'test', n:'Term test: language and comprehension', each:50, wt:15, tw:[], how:'Week 8 paper: spelling 10, language 15, comprehension 25. Paper and memo near the back of this guide.'}];
 const FORMAL = {};
-function formalOf(t){ if (FORMAL[t]) return FORMAL[t]; const ws=YEAR.filter(y=>y.term===t), pubs=ws.filter(y=>pubOf(y.w) && !['about','acrostic'].includes(pubOf(y.w)));
-  const e=pubs.find(y=>ESSAY_T.has(pubOf(y.w))), x=pubs.find(y=>!ESSAY_T.has(pubOf(y.w))), os=ws.filter(y=>pOralWeek(y.w)).sort((a,b)=>Math.abs(a.tw-10)-Math.abs(b.tw-10));
-  return FORMAL[t]={write:[e,x].filter(Boolean).map(y=>y.w), oral:os[0]?os[0].w:0}; }
-const isFormal = (k, w) => k==='oral' ? formalOf(YEAR[w-1].term).oral===w : formalOf(YEAR[w-1].term).write.includes(w);
+function formalOf(t){ if (FORMAL[t]) return FORMAL[t]; const ws=YEAR.filter(y=>y.term===t), W=tw=>(t-1)*WEEKS_PER_TERM+tw;
+  const pubs=ws.filter(y=>pubOf(y.w) && !['about','acrostic'].includes(pubOf(y.w))), e=pubs.find(y=>ESSAY_T.has(pubOf(y.w))), x=pubs.find(y=>!ESSAY_T.has(pubOf(y.w)));
+  const third=[...pubs].reverse().find(y=>y.tw>=9 && ![e,x].includes(y) && ![e,x].filter(Boolean).map(z=>pubOf(z.w)).includes(pubOf(y.w))) || [...pubs].reverse().find(y=>![e,x].includes(y));
+  const os=ws.filter(y=>pOralWeek(y.w)).sort((a,b)=>Math.abs(a.tw-10)-Math.abs(b.tw-10));
+  const f={write:[e,x,third].filter(Boolean).map(y=>y.w).sort((a,b)=>a-b), oral:os[0]?[os[0].w]:[], test:[W(TEST_WEEK)]};
+  ASSESS_PLAN.forEach(p=>{ if (p.tw.length) f[p.k]=p.tw.map(W).filter(w=>p.k!=='listen'||pListenWeek(w)); });
+  f.sgp=ws.map(y=>y.w);
+  return FORMAL[t]=f; }
+const isFormal = (k, w) => (formalOf(YEAR[w-1].term)[k]||[]).includes(w);
+const fKey = (k, w) => { const f=formalOf(YEAR[w-1].term)[k]||[], p=ASSESS_PLAN.find(x=>x.k===k); return `${p.n}${f.length>1?' '+(f.indexOf(w)+1)+' of '+f.length:''}`; };
+let B_SHOWMK = false;   // per-question marks are shown only in formal tasks
 // a list of headings to use in the exercise book (on a worksheet, a table to fill in)
 const bPlanT = items => BK() ? `<div class="bheads"><small>${bIc('✏️')} Use these headings:</small>${items.map(x=>`<span>${x}</span>`).join('')}</div>` : `<table class="ptab pplan bplan">${items.map(x=>`<tr><th>${x}</th><td></td></tr>`).join('')}</table>`;
 const qMarks = q => q.marks || (q.type==='sent'||q.type==='order' ? 2 : q.type==='edit' ? (q.n||1) : q.type==='match' ? ((q.pairs||[]).length||1) : q.type==='sort' ? ((q.items||[]).length||1) : 1);
@@ -10563,8 +10622,9 @@ function bSpellWork(w, keys, guide){ const sw=SPELL_WEEKS[w-1], kind=SPELL_WORK[
   else { const ss=shuffle(spellAll(sw).filter(x=>x[1])).slice(0,3); tot=ss.length*2; key=`<p>Check the spelling word, the capital letter and the punctuation in each sentence. The sentences are in this week's notes.</p>`;
     guide.push(`<div class="gscript">${bSec('spell',`${A}: Dictation. Read each sentence twice, slowly`,'three sentences')}<ol class="pkeyl">${ss.map(([wd,t])=>`<li>${pE(t)} <small>(${pE(wd)})</small></li>`).join('')}</ol></div>`);
     body=`<p class="pinst">Your teacher reads three sentences. Listen, then write each one in your language book. <b class="pmkr">(2 marks each)</b></p>`; }
-  keys.push(pKeyBlock(`${A}: ${kind==='abc'?'Alphabetical order':kind==='gaps'?'Missing letters':'Dictation'}`, key));
-  return pBlk('spell', bKeep(bSec('spell',`${bActT(A)}${kind==='abc'?'Word order: ABC':kind==='gaps'?'Missing letters':'Dictation'}`, bTot(tot, '', 'lang'))+body)); }
+  const F=kind==='dict';
+  keys.push(pKeyBlock(`${A}: ${kind==='abc'?'Alphabetical order':kind==='gaps'?'Missing letters':'Dictation'}${F?` (${tot} marks, formal assessment: spelling, grammar and punctuation)`:''}`, F?`<p>For each sentence: 1 mark for the spelling word spelt correctly, 1 for a capital letter and correct punctuation.</p>`:key));
+  return pBlk('spell', bKeep(bSec('spell',`${bActT(A)}${kind==='abc'?'Word order: ABC':kind==='gaps'?'Missing letters':'Dictation'}`, F?bTotF(tot, '', 'lang'):bTot(tot, '', 'lang'))+body)); }
 const readCore = w => { const ps=PS(YEAR[w-1].passage), fs=fsPick(ps,1).map(x=>sentQ(ps,x))[0];
   const all=ps.qs.map(([q,a,o,e])=>Object.assign(mc(q,a,o,e),{skill:'r-comp'})).filter(q=>!fs || String(q.prompt)!==String(fs.qtext));
   const nF=B_TRIM>=3?3:4, nI=B_TRIM>=3?1:2, fnd=all.filter(q=>thinkLevel(q)==='find'), oth=all.filter(q=>thinkLevel(q)!=='find'), F=fnd.slice(0,nF), I=[...oth, ...fnd.slice(nF)].slice(0, nI+nF-F.length);
@@ -10573,13 +10633,14 @@ const readCore = w => { const ps=PS(YEAR[w-1].passage), fs=fsPick(ps,1).map(x=>s
     sum=(k==='info'||k==='purpose')&&B_TRIM<5 ? sentQ(ps, ['Summarise the text in three sentences of your own: what it is about and the two most important ideas.', '', null, ''], {tl:'find', marks:3, keyText:'Three sentences in the learner\'s own words: what the text is about (1) and two important ideas (1 each).'}) : null;
   return [...F, ...I, ...(fs?[Object.assign(fs,{tl:'infer'})]:[]), ...(sum?[sum]:[]), judgeQ(ps), ...(B_TRIM>=4?[]:[enjoy])].map(q=>Object.assign(q,{passage:null})); };
 const ENJOY_Q = {story:'Which part of the story did you enjoy most? Explain why.', info:'Would you recommend this text to a friend? Give a reason.', poem:'Which picture in the poem do you like best? Explain why.', personal:'Which part of this text did you find most interesting? Why?', purpose:'Did this text change your mind about anything? Explain.'};
+const MARK_NOTE_F = `<p class="small">Full-sentence answers: 1 mark for the right answer and 1 for a correct full sentence. <b>Judge it</b>: 1 mark for a clear opinion and 1 for a reason from the text. Summary: 1 mark for what the text is about and 1 for each important idea.</p>`;
 const MARK_NOTE = `<p class="small">Full-sentence answers: the right answer, written as a full sentence. <b>Judge it</b>: a clear opinion and a reason from the text.</p>`;
-function bRead(w, keys, guide){ const y=YEAR[w-1], ps=PS(y.passage), qs=readCore(w), r=pQs(qs,1,true), tot=qTotal(qs), A=bActNext(), dq=DEEP_Q[DEEP_KIND(ps.type)]||DEEP_Q.info;
-  keys.push(pKeyBlock(`${A}: Reading, “${pE(ps.title)}”`, r.k+MARK_NOTE+`<p class="small"><b>Finished early</b> (bonus, not marked): own answer, with details from the text.</p>`));
+function bRead(w, keys, guide){ const y=YEAR[w-1], ps=PS(y.passage), qs=readCore(w), F=isFormal('comp', w); B_SHOWMK=F; let r; try { r=pQs(qs,1,true); } finally { B_SHOWMK=false; } const tot=qTotal(qs), A=bActNext(), dq=DEEP_Q[DEEP_KIND(ps.type)]||DEEP_Q.info;
+  keys.push(pKeyBlock(`${A}: Reading, “${pE(ps.title)}”${F?` (${tot} marks, formal assessment: ${fKey('comp', w)})`:''}`, r.k+(F?MARK_NOTE_F:MARK_NOTE)+`<p class="small"><b>Finished early</b> (bonus, not marked): own answer, with details from the text.</p>`));
   guide.push(`<div class="gscript">${bSec('deep','Talk about it: think deeper','discuss in class')}<ol class="gol">${dq.map(q=>`<li>${pClean(q)}</li>`).join('')}</ol><p class="small">Learners then make their own questions about the text: one <b>Find it</b> (the answer is in the text), one <b>Work it out</b> (use clues) and one <b>Judge it</b> (an opinion with a reason). Swap and answer.</p></div>`);
   B_LAB.read=A;
-  return pBlk('read', bSec('read',`${bActT(A)}Reading: ${pE(ps.title)}`, bTot(tot, pE(pCap(ps.type)), 'lang'))+`<p class="pinst">Read the text twice: once for fun, then again for the details. The key words under the text will help. Write all your answers in your language book; for multiple choice, write the letter.</p>${pPassage(ps)}${bKeyWords(ps)}${r.h}`)
-    +bTalk(w, keys)+bWordWork(w, keys)+(B_TRIM>=7?'':pBlk('read', bEarly(y.tw%2 ? `<p class="bep">${pE(dq[0])} <small>(language book)</small></p>${pLines(3)}` : `<p class="bep">${DEEP_KIND(ps.type)==='story'?'Draw the most exciting moment in the text. Add a caption.':DEEP_KIND(ps.type)==='poem'?'Draw the picture the poem puts in your head. Label three things.':'Draw and label a picture of the most interesting thing you learnt.'}</p><div class="bdraw grow"></div>`)));
+  return pBlk('read', bSec('read',`${bActT(A)}Reading: ${pE(ps.title)}`, (F?bTotF(tot, pE(pCap(ps.type)), 'lang'):bTot(tot, pE(pCap(ps.type)), 'lang')))+`<p class="pinst">${F?'<b>Formal assessment: reading comprehension.</b> ':''}Read the text twice: once for fun, then again for the details. The key words under the text will help. Write all your answers in your language book; for multiple choice, write the letter.</p>${pPassage(ps)}${bKeyWords(ps)}${r.h}`)
+    +(isFormal('prep', w)?bPrepRead(w, keys):bTalk(w, keys))+bWordWork(w, keys)+(B_TRIM>=7?'':pBlk('read', bEarly(y.tw%2 ? `<p class="bep">${pE(dq[0])} <small>(language book)</small></p>${pLines(3)}` : `<p class="bep">${DEEP_KIND(ps.type)==='story'?'Draw the most exciting moment in the text. Add a caption.':DEEP_KIND(ps.type)==='poem'?'Draw the picture the poem puts in your head. Label three things.':'Draw and label a picture of the most interesting thing you learnt.'}</p><div class="bdraw grow"></div>`)));
 }
 function bLesson(k, tip, short){ if (short && B_TRIM>=6) return `<p class="blq">${bIc('🧩')}<span><b>${pE(pNoEmoji(k.name))}:</b> ${pClean(k.learn.rule)}</span></p>`; return `<div class="blesson${short?' short':''}"><div class="blh">${bIc('🧩')}<b>${pE(pNoEmoji(k.name))}</b></div><div class="blg"><div class="blr">${pClean(k.learn.rule)}</div>${!short&&k.learn.ex&&k.learn.ex.length?`<div class="blx"><b>For example</b>${k.learn.ex.slice(0,3).map(e=>`<span>${pClean(e)}</span>`).join('')}</div>`:''}</div></div>${tip&&k.learn.tip?bPlume(pClean(k.learn.tip), 'grad', 'right'):''}`; }
 function bLang(w, keys){ const y=YEAR[w-1], sk=y.skills, A=bActNext(); B_LAB.lang=A; let n=1, tot=0; const hs=[], ks=[], gold=[];
@@ -10599,10 +10660,10 @@ function bLang(w, keys){ const y=YEAR[w-1], sk=y.skills, A=bActNext(); B_LAB.lan
 function bMap(w, keys){ const s=novelMap(w); if (!s) return ''; const M=MAPS[s.m], tot=mapMarks(s), A=bActNext(), src=s.src==='read'?'About the reading text':(novelWeek(w)?`About ${pE(novelWeek(w).n.title)}`:'About the term theme');
   keys.push(pKeyBlock(`${A}: ${M.n}, “${pE(s.t)}”`, `<p>Look for sensible ideas in the right places on the map (about ${tot}).${s.m==='circle'?' The frame says where the ideas came from.':''}</p>`));
   return pBlk('map', `<div class="bmapw">${bSec('map',`${bActT(A)}${M.n}: ${pE(s.t)}`, bTot(tot, src, 'lang'))}<div class="bmapt"><div><p class="pinst">${pE(M.how)} <b class="pmkr">(1 mark for each idea)</b></p>${bPlume('Copy this map into your language book. Make it big: use a whole page, and use a ruler for straight lines.', 'round')}</div><div class="bmapm">${pMapSVG(s)}</div></div></div>`); }
-function bListen(w, keys, guide){ const li=pListenWeek(w); if (!li) return '';
-  const qs=listenSet(li, B_TRIM>=5), r=pQs(qs,1,true), tot=qTotal(qs), A=bActNext();
-  guide.push(`<div class="gscript">${bSec('listen',`${A}: Listening, ${pE(li.title)}`,`${pE(li.kind)} · read it twice`)}<div class="ppsg"><p>${pE(li.text)}</p></div><p class="pkh">Answers</p>${r.k}${MARK_NOTE}</div>`);
-  return pBlk('listen', bKeep(bSec('listen',`${bActT(A)}Listening: ${pE(li.title)}`, bTot(tot, pE(li.kind), 'lang'))+bPlume('Your teacher reads the text twice. Jot <b>key words</b> in your language book as you listen, then write your answers there too. For multiple choice, write the letter.', 'beanie'))+r.h);
+function bListen(w, keys, guide){ const li=pListenWeek(w); if (!li) return ''; const F=isFormal('listen', w);
+  const qs=F?listenSetF(li):listenSet(li, B_TRIM>=5); B_SHOWMK=F; let r; try { r=pQs(qs,1,true); } finally { B_SHOWMK=false; } const tot=qTotal(qs), A=bActNext();
+  guide.push(`<div class="gscript">${bSec('listen',`${A}: Listening, ${pE(li.title)}${F?` (${tot} marks, formal assessment: ${fKey('listen', w)})`:''}`,`${pE(li.kind)} · read it twice`)}<div class="ppsg"><p>${pE(li.text)}</p></div><p class="pkh">Answers</p>${r.k}${F?MARK_NOTE_F:MARK_NOTE}</div>`);
+  return pBlk('listen', bKeep(bSec('listen',`${bActT(A)}Listening: ${pE(li.title)}`, (F?bTotF(tot, pE(li.kind), 'lang'):bTot(tot, pE(li.kind), 'lang')))+bPlume('Your teacher reads the text twice. Jot <b>key words</b> in your language book as you listen, then write your answers there too. For multiple choice, write the letter.', 'beanie'))+r.h);
 }
 function bListenDraw(w, guide){ const d=LISTEN_DRAW[w-1]; if (!d) return ''; const A=bActNext();
   guide.push(`<div class="gscript">${bSec('draw',`${A}: Listen and draw, ${pE(d.t)}`,'read it twice, slowly')}<div class="ppsg"><p>${pE(d.s)}</p></div><p class="pkh">Look for these details</p><div class="pcheck">${d.k.map(x=>`<span><span class="pbox"></span>${pE(x)}</span>`).join('')}</div></div>`);
@@ -10646,7 +10707,7 @@ function bWrite(w, keys, guide){ const y=YEAR[w-1], t=WT(y.write), prompt=y.prom
   const task=`<div class="bkeep"><div class="pxprompt"><b>Your task ${tlTag('create')}</b>${pE(prompt)}</div></div>`;
   if (cyc==='revise'){ const p=YEAR[w-2], t0=WT(p.write), A=bActNext(), B=bActNext(), qm=qwMin(t), c0=bChecks(t0).slice(0,5).map(pE), F=isFormal('write', w);
     B_LAB.write=B; B_LAB.publish=A;
-    keys.push(pKeyBlock(F?`${A}: Make it better, ${pE(t0.title)} (25 marks, formal assessment). Mark the published copy with the rubric`:`${A}: Make it better, ${pE(t0.title)}. Use the rubric for feedback`, pRubric()));
+    keys.push(pKeyBlock(F?`${A}: Make it better, ${pE(t0.title)} (25 marks, formal assessment: ${fKey('write', w)}). Mark the published copy with the rubric`:`${A}: Make it better, ${pE(t0.title)}. Use the rubric for feedback`, pRubric()));
     keys.push(pKeyBlock(`${B}: Quick write, ${pE(t.title)}`, `<p>Give feedback on ideas, structure, vocabulary, sentences and spelling.</p>`));
     guide.push(`<div class="gscript">${bSec('write',`${A}: Make it better, then publish`,'about an hour')}<ol class="gol"><li>Put a draft on the board (your own, or a learner's with permission). Model two stars and a wish: each star names something specific that works, and the wish names one thing to change.</li><li>Partners swap writing books and write two stars and a wish under the draft (10 minutes).</li><li>Learners revise on the draft in a different colour, using the checklist (15 minutes), and underline their best change.</li><li>Edit with CUPS: capitals, usage, punctuation and spelling (10 minutes).</li><li>Learners publish a neat final copy in their writing books, or type it. ${F?'This piece is a formal assessment: mark it out of 25 with the rubric.':'Give feedback with the rubric (not a formal mark).'}</li></ol><p class="small"><b>${B}: Quick write.</b> ${pE(prompt)} About 20 minutes, at least ${qm} words.</p></div>`);
     return pBlk('write', bSec('write',`${bActT(A)}Make it better: ${pE(t0.title)}`, (F?bTotF(25, 'Step 2: revise and publish', 'write'):bTot(25, 'Step 2: revise and publish', 'write')))
@@ -10664,7 +10725,7 @@ function bWrite(w, keys, guide){ const y=YEAR[w-1], t=WT(y.write), prompt=y.prom
   const A=bActNext(), full=cyc==='full', F=full&&isFormal('write', w), tot=full?25:10, dm=Math.min(5, checks.length)+1, pm=10-dm, lines=wLinesFor(t);
   B_LAB.write=A;
   if (m) guide.push(gModel(m));
-  if (full) keys.push(pKeyBlock(F?`${A}: Writing, ${pE(t.title)} (25 marks, formal assessment). Marking rubric`:`${A}: Writing, ${pE(t.title)}. Use the rubric for feedback`, pRubric()));
+  if (full) keys.push(pKeyBlock(F?`${A}: Writing, ${pE(t.title)} (25 marks, formal assessment: ${fKey('write', w)}). Marking rubric`:`${A}: Writing, ${pE(t.title)}. Use the rubric for feedback`, pRubric()));
   else { keys.push(pKeyBlock(`${A}: Writing, plan and first draft: ${pE(t.title)}`, `<p>Check that the plan has an idea in each part, and that the draft shows the checklist points and has at least ${t.min} words. Next week learners revise, edit and publish it.</p>`));
     guide.push(`<div class="gscript">${bSec('write',`${A}: Plan and first draft`,'step 1 of 2')}<p class="small">Read the model text together and talk about what makes it good. Learners plan, then write a first draft in their writing books, on every second line so there is room for changes. It is a draft, so crossing out is fine. Next week they get feedback, revise and publish it.</p></div>`); }
   const head=pBlk('write', bSec('write',`${bActT(A)}Writing: ${pE(t.title)}`, (F?bTotF(25, pE(t.type), 'write'):bTot(tot, full?pE(t.type):'Step 1: plan and draft', 'write')))+(m?bModel(m):'')+task);
@@ -10675,6 +10736,24 @@ function bWrite(w, keys, guide){ const y=YEAR[w-1], t=WT(y.write), prompt=y.prom
 }
 const bWriteSay = w => { const y=YEAR[w-1], t=WT(y.write), c=WCYCLE(w); return c==='full' ? `Plan, write and check: ${t.title}` : c==='draft' ? `Model text, plan and first draft: ${t.title}` : `Revise, edit and publish: ${WT(YEAR[w-2].write).title}. Quick write: ${t.title}`; };
 
+/* Reading aloud and speaking, for the formal assessments */
+const RA_CRIT = [['Fluency and pace','smooth, not too fast or too slow'],['Pronunciation','every word clear and correct'],['Expression and tone','your voice matches the meaning'],['Punctuation','pause at full stops and commas; questions sound like questions']];
+function bPrepRead(w, keys){ const ps=PS(YEAR[w-1].passage), A=bActNext();
+  keys.push(pKeyBlock(`${A}: Prepared reading (20 marks, formal assessment: ${fKey('prep', w)})`, `<p>Learners read their prepared part of “${pE(ps.title)}” to you, alone or in a small group, during the week. Mark with the reading-aloud rubric in the CAPS map: ${RA_CRIT.map(([c])=>c.toLowerCase()).join(', ')} (5 marks each).</p>`));
+  return pBlk('read', bKeep(bSec('talk',`${bActT(A)}Prepared reading`, bTotF(20, '', 'talk'))+`<p class="pinst">Choose a part of “${pE(ps.title)}” that is about 100 to 150 words long. Practise reading it aloud at home at least three times, to someone at home if you can. This week you read it to your teacher. You get up to 5 marks for each of these:</p>${bTick(RA_CRIT.map(([c,d])=>`<b>${c}:</b> ${d}`))}`)); }
+const UNSEEN = {1:['camp','rockpools'], 2:['marimba','robot'], 3:['solar','heritageday']};
+const unseenText = id => { const ps=PS(id); if (!ps) return null; const out=[]; let n=0; for (const p of ps.text){ const t=p.replace(/\n/g,' '); if (n>=110) break; out.push(t); n+=t.split(/\s+/).length; } return {title:ps.title, paras:out, words:n}; };
+function bUnprepRead(w, keys, guide){ const t=YEAR[w-1].term, i=formalOf(t).unprep.indexOf(w), u=unseenText(UNSEEN[t][i]), A=bActNext();
+  keys.push(pKeyBlock(`${A}: Unprepared reading (20 marks, formal assessment: ${fKey('unprep', w)})`, `<p>Each learner reads “${pE(u?u.title:'')}” aloud to you, without practising first (about ${u?u.words:0} words). Give them a minute to read it silently. Mark with the reading-aloud rubric. The text to print is at the back of this guide.</p>`));
+  if (u) guide.push(`<div class="gscript">${bSec('talk',`${A}: Unprepared reading text`,'print it from the back of this guide')}<div class="ppsg"><p><b>${pE(u.title)}</b></p>${u.paras.map(p=>`<p>${pE(p)}</p>`).join('')}</div></div>`);
+  return pBlk('talk', bKeep(bSec('talk',`${bActT(A)}Unprepared reading`, bTotF(20, '', 'talk'))+`<p class="pinst">This week your teacher gives you a short text you have not seen before. You get a minute to read it silently, then you read it aloud. Use what you practise every week: ${RA_CRIT.map(([c])=>c.toLowerCase()).join(', ')}.</p>`)); }
+const TOPICS = {1:['My favourite place in my home','The best day of my holidays','An animal I would like to be','If I were principal for a day','My favourite meal and how it is made','Something I am good at','A person I admire','The best book I have read','What makes a good friend','A country I would love to visit','My favourite sport or game','Something that makes me laugh'],
+ 2:['A time I was brave','My dream job','The most useful invention','If I could have a superpower','A tradition in my family','The best gift I have ever given','Why we should look after the environment','My favourite season, and why','A place in South Africa everyone should visit','What I would do with R1 000','A lesson I learnt the hard way','The best thing about Grade 5'],
+ 3:['Should children have cell phones?','My hero','The best school outing ever','If animals could talk','What I would change about our town','My perfect Saturday','A skill everyone should learn','The best film I have seen','How to be a good teammate','What I will remember about Grade 5','A food I never want to eat again','My plans for the holidays']};
+function bUnprepOral(w, keys, guide){ const t=YEAR[w-1].term, A=bActNext();
+  keys.push(pKeyBlock(`${A}: Unprepared talk (20 marks, formal assessment: unprepared oral)`, `<p>Each learner picks a topic card, thinks for one minute, then talks for one to two minutes. Mark with the oral rubric at the back of this guide: ${ORAL_RUBRIC.map(([k,n])=>pE(n.toLowerCase())).join(', ')} (5 marks each).</p>`));
+  guide.push(`<div class="gscript">${bSec('oral',`${A}: Topic cards for the unprepared talk`,'cut them out, one per card')}<div class="gtopics">${TOPICS[t].map(x=>`<span>${pE(x)}</span>`).join('')}</div></div>`);
+  return pBlk('talk', bKeep(bSec('oral',`${bActT(A)}Unprepared talk`, bTotF(20, '', 'talk'))+`<p class="pinst">This week your teacher gives you a topic card. You get one minute to think, then you talk for one to two minutes. Marks: ${ORAL_RUBRIC.map(([k,n])=>pE(n.toLowerCase())).join(', ')} (5 each).</p>${bTick(['Start with a strong first sentence that says what you will talk about','Give two or three ideas, each with an example','Look at your audience and speak clearly','End with a closing sentence'])}`)); }
 /* Word work: the key words from the reading text, every week */
 function bWordWork(w, keys){ const ps=PS(YEAR[w-1].passage), g=Object.entries(GLOSS[ps.id]||{}); if (g.length<4) return '';
   const pick=shuffle(g.slice()).slice(0,4), qs=[{type:'match', prompt:'Match each key word to its meaning, without looking at the box.', pairs:pick}], A=bActNext(), r=pQs(qs, 1, true), tot=qTotal(qs)+3;
@@ -10764,19 +10843,23 @@ function bSupWeek(w, skeys, acts){ const y=YEAR[w-1], ps=PS(y.passage), t=WT(y.w
   } finally { B_ACT=null; }
 }
 const B_BUDGET = 7.5;   // pages a week the learner book aims for; trimming only takes away extras
-function gFormal(t){ const f=formalOf(t), W=w=>YEAR[w-1], test=TESTS.find(x=>x.term===t && !x.check);
-  const rows=[[TEST_WEEK, 'Term test', 'Reading comprehension (Section C), language and spelling. The paper and memo are near the back of this guide.', 30],
-    ...f.write.map(w=>[W(w).tw, `Writing: ${pE(WT(pubOf(w)).title)}`, 'The published copy in the writing book, marked with the writing rubric: ideas, structure, vocabulary, sentences and spelling (5 each).', 25]),
-    ...(f.oral?[[W(f.oral).tw, `Oral: ${pE(pOralWeek(f.oral).title)}`, 'Marked with the oral rubric at the back of this guide.', 20]]:[])].sort((a,b)=>a[0]-b[0]);
-  rows.push(['2 to 11', `Inquiry: ${pE(INQUIRY[t-1].type)}`, 'Five steps, each marked with one row of the inquiry rubric (4 marks each).', 20]);
-  const tot=rows.reduce((a,r)=>a+r[3],0);
-  return pSheet({kind:"Teacher's guide", info:`Term ${t} · Formal assessment`, key:true, cls:'bguide', title:`Term ${t}: formal assessment`, sub:'The tasks to mark and record this term',
-    body:`<p>Only these tasks are marked and recorded. They show "Formal assessment" and their total in the learner book. Everything else in the books is practice: check it and give feedback, but there are no marks to record.</p>
-      <table class="ptab"><tr><th class="n">Week</th><th>Task</th><th>How it is marked</th><th class="n">Marks</th></tr>${rows.map(([w,n,h,m])=>`<tr><td class="n"><b>${w}</b></td><td><b>${n}</b></td><td>${h}</td><td class="n">${m}</td></tr>`).join('')}<tr><td></td><td colspan="2"><b>Total for the term</b></td><td class="n"><b>${tot}</b></td></tr></table>
-      <p class="small">The other published pieces and talks are marked with the same rubrics for feedback only, so learners always know how to improve. Spelling tests, Remember? quizzes, the term review and the extension and support books are informal.</p>`}); }
+function gFormal(t){ const f=formalOf(t), W=w=>YEAR[w-1].tw;
+  const rows=ASSESS_PLAN.map(p=>{ const ws=p.k==='sgp'?[]:f[p.k]||[], n=p.k==='sgp'?'Every week':ws.map(W).join(', '), m=p.k==='comp'?'Marks as set':p.k==='sgp'?'15 a week + dictations':p.each&&ws.length?`${ws.length} × ${p.each}`:'';
+    const extra=p.k==='write'?ws.map(w=>pE(WT(pubOf(w)).title)).join(', '):p.k==='oral'&&ws[0]?pE(pOralWeek(ws[0]).title):'';
+    return `<tr><td><b>${p.n}</b>${extra?`<br><small>${extra}</small>`:''}</td><td class="n">${n}</td><td class="n">${m}</td><td class="n"><b>${p.wt}%</b></td><td><small>${p.how}</small></td></tr>`; }).join('');
+  return pSheet({kind:"Teacher's guide", info:`Term ${t} · Formal assessment`, key:true, cls:'bguide pcompact', title:`Term ${t}: formal assessment`, sub:'The school\'s plan, with the 50-mark term test added and the weights recalculated',
+    body:`<p class="small">Only these tasks are marked and recorded. They show "Formal assessment" and their total in the learner book. Everything else is practice: check it and give feedback, but there are no marks to record.</p>
+      <table class="ptab gform"><tr><th>Assessment area</th><th class="n">Weeks</th><th class="n">Marks</th><th class="n">Weight</th><th>How</th></tr>${rows}<tr><td><b>Total</b></td><td></td><td></td><td class="n"><b>${ASSESS_PLAN.reduce((a,p)=>a+p.wt,0)}%</b></td><td></td></tr></table>
+      <div class="psec"><span>How the weights changed</span></div><p class="small">The school's plan totalled 100% without a term test. Adding the term test (15%) meant taking 5% each from listening comprehension (15% to 10%), reading comprehension (20% to 15%) and spelling, grammar and punctuation (15% to 10%). Prepared reading, unprepared reading, both orals and writing keep their weights.</p>
+      <div class="psec"><span>Working out the term mark</span></div><p class="small">For each area, add the learner's marks and divide by the total possible marks, then multiply by the weight. Add the nine results to get the term mark out of 100. Example: listening 34 out of 40 is 85%, and 85% of 10 is 8.5.</p>`}); }
+function gMarkSheet(t){ const f=formalOf(t), cols=[...f.listen.map((w,i)=>['L'+(i+1),10]), ...f.prep.map((w,i)=>['PR'+(i+1),20]), ...f.unprep.map((w,i)=>['UR'+(i+1),20]), ...f.oral.map(()=>['PO',20]), ...f.uoral.map(()=>['UO',20]), ...f.write.map((w,i)=>['W'+(i+1),25]), ...f.comp.map((w,i)=>['RC'+(i+1),'']), ['SGP %',''], ['Test',50], ['Term %','']];
+  const names=Object.keys(DB.profiles||{}).sort(), rows=names.length?names:Array(30).fill('');
+  return pSheet({kind:"Teacher's guide", info:`Term ${t} · Mark sheet`, key:true, land:true, cls:'bguide gmarks', title:`Term ${t}: formal assessment mark sheet`, sub:'L listening · PR prepared reading · UR unprepared reading · PO prepared oral · UO unprepared oral · W writing · RC reading comprehension · SGP spelling, grammar and punctuation (%)',
+    body:`<table class="ptab gms"><tr><th class="n">#</th><th>Learner</th>${cols.map(([c,m])=>`<th class="n">${c}${m?`<br><small>/${m}</small>`:''}</th>`).join('')}</tr>${rows.map((n,i)=>`<tr><td class="n">${i+1}</td><td>${pE(n)}</td>${cols.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`}); }
+function gUnseen(t){ return (UNSEEN[t]||[]).map((id,i)=>{ const u=unseenText(id); if (!u) return null; return pSheet({kind:'Unprepared reading', info:`Term ${t} · Week ${YEAR[formalOf(t).unprep[i]-1].tw}`, cls:'gunseen', title:pE(u.title), sub:'Read it silently first, then read it aloud to your teacher.', body:u.paras.map(p=>`<p>${pE(p)}</p>`).join('')}); }).filter(Boolean); }
 function gWriting(t){ const ws=YEAR.filter(y=>y.term===t);
   return pSheet({kind:"Teacher's guide", info:`Term ${t} · Writing and support`, key:true, cls:'bguide pcompact', title:'Writing over two weeks, support and review',
-    body:`<p>Good writers draft, get feedback and improve their work, so writing runs in two-week cycles. In odd weeks learners read a model text in their book ("A good example to aim for"), plan and write a first draft. In even weeks they get two stars and a wish from a partner, revise, edit with CUPS and publish a final copy in their writing books. Even weeks also have a quick write on that week's text type. Week ${WEEKS_PER_TERM} has one full piece. Two published pieces a term are formal assessments, marked out of 25 with the rubric; the rest get feedback with the rubric, not marks.</p>
+    body:`<p>Good writers draft, get feedback and improve their work, so writing runs in two-week cycles. In odd weeks learners read a model text in their book ("A good example to aim for"), plan and write a first draft. In even weeks they get two stars and a wish from a partner, revise, edit with CUPS and publish a final copy in their writing books. Even weeks also have a quick write on that week's text type. Week ${WEEKS_PER_TERM} has one full piece. Three published pieces a term are formal assessments, marked out of 25 with the rubric; the rest get feedback with the rubric, not marks.</p>
       <table class="ptab"><tr><th class="n">Week</th><th>Writing in the learner book</th><th class="n">Formal</th></tr>${ws.map(y=>`<tr><td class="n"><b>${y.tw}</b></td><td>${pE(bWriteSay(y.w))}</td><td class="n" style="white-space:nowrap">${isFormal('write', y.w)?'<b>25 marks</b>':''}</td></tr>`).join('')}</table>
       <div class="psec"><span>Two stars and a wish</span></div><p class="small">Model it with a draft on the board. A star names something specific that works ("Your simile made me nervous"), not "It was nice". The wish names one thing to change ("I wish you told us where it happens"). Learners act on the wish when they revise.</p>
       <div class="psec"><span>Support for learners who find English hard</span></div>
@@ -10784,18 +10867,18 @@ function gWriting(t){ const ws=YEAR.filter(y=>y.term===t);
       <div class="psec"><span>Remembering and reviewing</span></div><p class="small"><b>Remember?</b> (usually Friday, before the spelling test) asks three questions on earlier weeks: a word from last week's text, a language point from about three weeks ago and a spelling word from two weeks ago. Coming back to work after a gap helps learners keep it. The <b>term review</b> at the back of the learner book covers the whole term and ends with "I can". Its answers follow the week plans.</p>`}); }
 
 function bOral(w, guide){ const o=pOralWeek(w); if (!o) return ''; const A=bActNext(), F=isFormal('oral', w);
-  guide.push(`<div class="gscript">${bSec('oral',`${A}: Oral task, ${pE(o.title)}${F?' (20 marks, formal assessment)':''}`, F?'mark with the oral rubric':'practice talk: feedback with the rubric')}<p>${pE(o.brief)}</p><p class="small">Give learners time to plan in class. Mark each talk with the oral rubric: ${ORAL_RUBRIC.map(([k,n])=>pE(n)).join(', ')} (5 marks each). The oral marking sheet is at the back of this guide.</p></div>`);
-  return pBlk('oral', bKeep(bSec('oral',`${bActT(A)}Oral: ${pE(o.title)}`, (F?bTotF(20, '', 'write'):bTot(20, '', 'write')))+`<p class="pinst">${pE(o.brief)} Plan your talk in your writing book. ${F?`This is a formal assessment. Marks: ${ORAL_RUBRIC.map(([k,n])=>pE(n.toLowerCase())).join(', ')} (5 each).`:'This is a practice talk: you get feedback, not a mark.'}</p>${bPlanT(o.plan.map(pE))}`));
+  guide.push(`<div class="gscript">${bSec('oral',`${A}: Oral task, ${pE(o.title)}${F?' (20 marks, formal assessment: prepared oral)':''}`, F?'mark with the oral rubric':'practice talk: feedback with the rubric')}<p>${pE(o.brief)}</p><p class="small">Give learners time to plan in class. Mark each talk with the oral rubric: ${ORAL_RUBRIC.map(([k,n])=>pE(n)).join(', ')} (5 marks each). The oral marking sheet is at the back of this guide.</p></div>`);
+  return pBlk('oral', bKeep(bSec('oral',`${bActT(A)}Oral: ${pE(o.title)}`, (F?bTotF(20, '', 'write'):bTot(20, '', 'write')))+`<p class="pinst">${pE(o.brief)} Plan your talk in your writing book. ${F?`This is your formal prepared oral. Marks: ${ORAL_RUBRIC.map(([k,n])=>pE(n.toLowerCase())).join(', ')} (5 each).`:'This is a practice talk: you get feedback, not a mark.'}</p>${bPlanT(o.plan.map(pE))}`));
 }
 function bFriday(w, keys, guide){ const sw=SPELL_WEEKS[w-1], all=spellAll(sw), long=[...all].map(x=>x[0]).sort((a,b)=>b.length-a.length)[0]||'', A=bActNext();
-  keys.push(pKeyBlock(`${A}: Spelling test`, `<p>The words and sentences to read are in this week's teacher notes.</p>`));
+  keys.push(pKeyBlock(`${A}: Spelling test (${all.length} marks, formal assessment: spelling, grammar and punctuation)`, `<p>1 mark for each word spelt correctly. The words and sentences to read are in this week's teacher notes.</p>`));
   guide.push(`<div class="gscript">${bSec('test',`${A}: Spelling test. Read each word, the sentence, then the word again`,`${all.length} words`)}<ol class="pkeyl">${all.map(([wd,s])=>`<li><b>${pE(wd)}</b> · <i>${pE(s)}</i></li>`).join('')}</ol></div>`);
-  return pBlk('spelltest', bKeep(bSec('test',`${bActT(A)}Spelling test`, bTot(all.length, '', 'lang'))+`<p class="pinst">Write the numbers 1 to ${all.length} in your language book. Your teacher reads each word, a sentence, then the word again.</p>`))
+  return pBlk('spelltest', bKeep(bSec('test',`${bActT(A)}Spelling test`, bTotF(all.length, '', 'lang'))+`<p class="pinst">Write the numbers 1 to ${all.length} in your language book. Your teacher reads each word, a sentence, then the word again.</p>`))
     +bLook(w)+(B_TRIM>=7?'':pBlk('spelltest', bEarly(`<p class="bep">How many words can you make from the letters in <b class="bbig">${pE(long.toUpperCase())}</b>? Each word needs at least 3 letters. Write them in your language book.</p>`)));
 }
 function bWeek(w, guideOut){ const y=YEAR[w-1], keys=[], guide=[]; B_ACT={w:y.tw, n:0}; B_LAB={};
   let body;
-  try { body=`${bOpener(w)}${bSpell(w, keys)}${bRead(w, keys, guide)}${bLang(w, keys)}${inqPhase(w)?bInquiry(w, inqPhase(w), guide, keys):hatsWeek(w)?bHats(w, keys, guide):bookMap(w)?bMap(w, keys):''}${bookListen(w)?bListen(w, keys, guide):''}${bookDraw(w)?bListenDraw(w, guide):''}${bWrite(w, keys, guide)}${bOral(w, guide)}${bSpellWork(w, keys, guide)}${bRemember(w, keys)}${bFriday(w, keys, guide)}`; }
+  try { body=`${bOpener(w)}${bSpell(w, keys)}${bRead(w, keys, guide)}${bLang(w, keys)}${inqPhase(w)?bInquiry(w, inqPhase(w), guide, keys):hatsWeek(w)?bHats(w, keys, guide):bookMap(w)?bMap(w, keys):''}${bookListen(w)?bListen(w, keys, guide):''}${bookDraw(w)?bListenDraw(w, guide):''}${bWrite(w, keys, guide)}${bOral(w, guide)}${isFormal('uoral', w)?bUnprepOral(w, keys, guide):''}${isFormal('unprep', w)?bUnprepRead(w, keys, guide):''}${bSpellWork(w, keys, guide)}${bRemember(w, keys)}${bFriday(w, keys, guide)}`; }
   finally { B_ACT=null; }
   const plan=(o=>{ PRT.book=false; try { return pWeekPlanSheet(w, true); } finally { PRT.book=o; } })(PRT.book); plan.key=true; plan.h=plan.h.replace('class="psheet', 'class="psheet pkey');
   guideOut.push({w, plan, guide, keys, acts:Object.assign({}, B_LAB)});
@@ -10819,9 +10902,9 @@ const bWho = t => { const I=INQUIRY[t-1];
 const bTable = (rows, cols, n) => BK() ? `<div class="bheads"><small>${bIc('✏️')} Make a table with these columns:</small>${cols.map(c=>`<span>${c}</span>`).join('')}</div>` : `<table class="ptab bnotes2"><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${Array.from({length:n},()=>`<tr>${cols.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`;
 const INQ_CRIT = {wonder:'Asking questions', find:'Finding out', sort:'Thinking', create:'Creating', share:'Sharing and reflecting'};
 function bInquiry(w, ph, guide, keys){ const A=bActNext(), y=YEAR[w-1], t=y.term, I=INQUIRY[t-1], P=INQ_PH[ph], steps=Object.values(INQ_WEEKS), n=steps.indexOf(ph)+1;
-  if (keys) keys.push(pKeyBlock(`${A}: Inquiry, ${P.n} (4 marks, formal assessment)`, `<p>Mark with the inquiry rubric, row "${INQ_CRIT[ph]}": 1 not yet, 2 developing, 3 achieved, 4 excellent. The five steps add up to the inquiry mark out of 20.</p>`));
+  if (keys) keys.push(pKeyBlock(`${A}: Inquiry, ${P.n}`, `<p>Give feedback with the inquiry rubric, row "${INQ_CRIT[ph]}": not yet, developing, achieved or excellent.</p>`));
   guide.push(`<div class="gscript">${bSec('inq',`Inquiry step ${n}: ${P.n}`, pE(I.type))}<p>${pE(INQ_TEACH[ph][t-1])}</p><p class="small">The term's inquiry plan, the learning wall and the inquiry rubric are at the front of this guide.</p></div>`);
-  const head=bSec('inq',`${bActT(A)}Inquiry: ${P.n}`, bTotF(4, `Step ${n} of 5 · ${INQ_CRIT[ph]}${ph==='share'?' · inquiry 20 marks':''}`, 'lang'))+`<div class="binqbar">${steps.map(k=>`<span class="${k===ph?'on':''}">${bIc(INQ_PH[k].ic)} ${INQ_PH[k].n}</span>`).join('')}</div>`;
+  const head=bSec('inq',`${bActT(A)}Inquiry: ${P.n}`, bTot(4, `Step ${n} of 5 · ${INQ_CRIT[ph]}`, 'lang'))+`<div class="binqbar">${steps.map(k=>`<span class="${k===ph?'on':''}">${bIc(INQ_PH[k].ic)} ${INQ_PH[k].n}</span>`).join('')}</div>`;
   let body='';
   if (ph==='wonder'){
     if (t===1) body=bEQ(t)+bWho(t)+`<p class="bmini">${bIc('🗺️')} Circle map: what do I already know?${BK()?' Copy it into your language book.':''}</p>${bCircle(['Children and animals','in wartime'])}<p class="bmini">${bIc('❓')} I wonder…</p>${bStickies(3,'I wonder…')}`+bWall('your best wonder on a sticky note');
@@ -10896,12 +10979,12 @@ function gHats(t){ const H=HATS_TERM[t-1];
 }
 function gCaps(t, lv, tl){ const ws=YEAR.filter(y=>y.term===t), pct=(c,k)=>{ const n=(c.find||0)+(c.infer||0)+(c.judge||0)+(c.create||0); return n?Math.round(100*(c[k]||0)/n)+'%':'–'; }, high=c=>{ const n=(c.find||0)+(c.infer||0)+(c.judge||0)+(c.create||0); return n?Math.round(100*((c.judge||0)+(c.create||0))/n)+'%':'–'; };
   const lis=ws.filter(y=>bookListen(y.w)).map(y=>pListenWeek(y.w)), ors=ws.map(y=>[y,pOralWeek(y.w)]).filter(x=>x[1]), wr=ws.map(y=>WT(y.write).title);
-  const rows=[['Listening and speaking', `${lis.length} listening texts with questions at three levels, and Listen and draw every second week. Orals: ${ors.map(([y,o])=>`${pE(o.title)} (Week ${y.tw})`).join(', ')}. Talk partner every week. Six Thinking Hats (Week ${HATS_WEEK}) and inquiry sharing (Week 11).`, `Formal: oral in Week ${YEAR[formalOf(t).oral-1].tw} (oral rubric). The other talks get feedback, not marks.`],
-    ['Reading aloud', 'Talk partner every week: learners read aloud to a partner, who ticks voice, speed, expression and pausing.', 'Assess during group guided reading with the reading-aloud rubric below.'],
-    ['Reading and viewing', `${ws.length} texts: ${uniq(ws.map(y=>PS(y.passage).type)).map(pE).join(', ')}. A thinking map every second week, and inquiry research.`, `Formal: term test, Week ${TEST_WEEK} (Section C). The inquiry (20 marks) is also formal.`],
+  const rows=[['Listening and speaking', `${lis.length} listening texts with questions at three levels, and Listen and draw every second week. Orals: ${ors.map(([y,o])=>`${pE(o.title)} (Week ${y.tw})`).join(', ')}. Talk partner every week. Six Thinking Hats (Week ${HATS_WEEK}) and inquiry sharing (Week 11).`, `Formal: listening (Weeks ${formalOf(t).listen.map(w=>YEAR[w-1].tw).join(', ')}), prepared oral (Week ${formalOf(t).oral.map(w=>YEAR[w-1].tw).join(', ')}) and unprepared oral (Week ${formalOf(t).uoral.map(w=>YEAR[w-1].tw).join(', ')}).`],
+    ['Reading aloud', 'Talk partner most weeks: learners read aloud to a partner, who ticks voice, speed, expression and pausing.', `Formal: prepared reading (Weeks ${formalOf(t).prep.map(w=>YEAR[w-1].tw).join(', ')}) and unprepared reading (Weeks ${formalOf(t).unprep.map(w=>YEAR[w-1].tw).join(', ')}), with the reading-aloud rubric below.`],
+    ['Reading and viewing', `${ws.length} texts: ${uniq(ws.map(y=>PS(y.passage).type)).map(pE).join(', ')}. A thinking map every second week, and inquiry research.`, `Formal: reading comprehension (Weeks ${formalOf(t).comp.map(w=>YEAR[w-1].tw).join(', ')}) and the term test (Week ${TEST_WEEK}).`],
     ['Reflecting on independent reading', 'My reading log and "Reflect on a book I read" at the back of the learner book.', 'Check the log every two weeks and give feedback on the reflection.'],
-    ['Writing and presenting', `Over two weeks: model text, plan and first draft, then partner feedback, revising, editing and publishing. Text types: ${uniq(wr).map(pE).join(', ')}. Quick writes in the even weeks.`, `Formal: the published pieces in Weeks ${formalOf(t).write.map(w=>YEAR[w-1].tw).join(' and ')} (25 each, writing rubric). Other writing gets feedback.`],
-    ['Language structures and conventions', 'A short lesson and practice most days, the spelling list and the Friday spelling test.', 'Formal: term test Sections A and B. Spelling tests and practice are informal.']];
+    ['Writing and presenting', `Over two weeks: model text, plan and first draft, then partner feedback, revising, editing and publishing. Text types: ${uniq(wr).map(pE).join(', ')}. Quick writes in the even weeks.`, `Formal: the published pieces in Weeks ${formalOf(t).write.map(w=>YEAR[w-1].tw).join(', ')} (25 each, writing rubric). Other writing gets feedback.`],
+    ['Language structures and conventions', 'A short lesson and practice most days, the spelling list and the Friday spelling test.', 'Formal, ongoing: weekly spelling tests and dictations; term test Sections A and B.']];
   return pSheet({kind:"Teacher's guide", info:`Term ${t} · CAPS`, key:true, cls:'bguide pcompact', title:`Term ${t}: CAPS map and thinking levels`, sub:'Where this term covers CAPS for Grade 5 English Home Language',
     body:`<p class="small">CAPS gives Home Language 6 hours a week in the Intermediate Phase. Over a two-week cycle that is listening and speaking 2 hours, reading and viewing 5 hours, writing and presenting 4 hours and language 1 hour, with language also taught inside the other skills. The learner book is planned for about 5 to 6 hours a week; learners write in their language and writing books.</p>
       <table class="ptab gcaps"><tr><th>CAPS skill</th><th>Where it is this term</th><th>Assessment</th></tr>${rows.map(([a,b,c])=>`<tr><th>${a}</th><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
@@ -11024,7 +11107,7 @@ function pTermBuild(t, seed){
   const rkey=pSheet({kind:"Teacher's guide", info:`Term ${t} · Term review`, key:true, cls:'bguide', title:'Term review: answers and spelling words', sub:'At the back of the learner book, before the reading log', body:rguide.join('')+rkeys.join('')});
   const test=TESTS.find(x=>x.term===t && !x.check), tdoc=test?pTestDoc(test).sheets.map(s=>Object.assign(s,{key:true, h:s.key?s.h:s.h.replace('class="psheet','class="psheet pkey')})):[];
   const orals=pOralDoc(t).sheets.filter(s=>s.key);
-  const guideSheets=[gcover, gCaps(t, lvc, tlv), gFormal(t), gWriting(t), ...planner, gInquiry(t), gHats(t), ...guide, rkey, xkey, skey, ...tdoc, ...orals];
+  const guideSheets=[gcover, gCaps(t, lvc, tlv), gFormal(t), gMarkSheet(t), gWriting(t), ...planner, gInquiry(t), gHats(t), ...guide, rkey, xkey, skey, ...tdoc, ...orals, ...gUnseen(t)];
   const doc=(title, sheets, which)=>({title, sheets, regenLabel:'🔀 New version (then reprint all four)', regen:()=>{ const s=Math.floor(Math.random()*1e9)+1; (DB.bookSeed||(DB.bookSeed={}))[t]=s; save(); return pTermDoc(t, s)[which]; }});
   return {levels:lvc, testLevels:tlv, fit:fits.map((f,i)=>({w:ws[i].tw, trim:f.L, pages:+(f.mm/hbox).toFixed(1), xtrim:xfits[i].L, xpages:xfits[i].P.pages.length, strim:sfits[i].L, spages:+(sfits[i].mm/hbox).toFixed(1)})), review:RL.pages.length, learner:doc(`Term ${t}: learner book`, [bCover(t), ...book].map(s=>Object.assign(s,{key:false})), 'learner'),
     extension:doc(`Term ${t}: extension book`, [bCover(t,'ext'), ...xbook].map(s=>Object.assign(s,{key:false})), 'extension'),
