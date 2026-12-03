@@ -1049,7 +1049,129 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .mboard.dark .btn.ghost{background:rgba(255,255,255,.12);color:#fff}
 .mbstage .meme.big{max-width:min(100%,calc((100vh - 190px)*4/3))}
 .mbname{text-align:center;font-weight:800;font-size:20px;margin-top:8px}
-.vt{border:2.2px solid var(--vc,#1f2756);border-radius:3.5mm;overflow:hidden;margin:1.5mm 0 3mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:'Lexend',sans-serif;color:#1d2433;font-size:10pt;line-height:1.35}.vt *{box-sizing:border-box}.vt p{margin:0}.vth{background:var(--vc);color:#fff;text-align:center;padding:2mm 3mm 2.4mm}.vth .k{font:700 8pt 'Lexend',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.92}.vth .t{font:800 24pt/1.02 'Baloo 2','Lexend',sans-serif}.vth .s{font:600 10pt 'Lexend',sans-serif;margin-top:.6mm}.vtb{display:flex;gap:4mm;padding:3mm 5mm;align-items:center}.vtrow{display:grid;grid-template-columns:22mm 1fr;gap:1.4mm 3mm;font-size:10pt;line-height:1.35}.vtrow b.l{font:700 7.8pt 'Lexend',sans-serif;letter-spacing:.12em;color:var(--vc);text-transform:uppercase;padding-top:.7mm}.vtsp{font-size:8pt;color:#4b5563;padding:1.4mm 5mm 2mm;border-top:1px dashed #cbd5e1}.vtslog{font:800 13pt/1.15 'Baloo 2',sans-serif;color:var(--vc)}.vtt{width:100%;border-collapse:collapse;font-size:9.6pt}.vtt th{background:var(--vc);color:#fff;text-align:left;padding:1.1mm 2mm;font-size:8.4pt;letter-spacing:.04em}.vtt td{padding:1.1mm 2mm;border-bottom:1px solid #e5e7eb}.vtt tr:nth-child(even) td{background:#f8fafc}.vtburst{flex:0 0 30mm;height:30mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.vtkey{display:grid;grid-template-columns:1fr;gap:.6mm;margin-top:1mm}.vtkey span{display:flex;align-items:center;gap:2mm}.vtkey i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:5.2mm;height:4.6mm;border-radius:1mm;font-weight:700;font-size:8.6pt}</style>
+.vt{border:2.2px solid var(--vc,#1f2756);border-radius:3.5mm;overflow:hidden;margin:1.5mm 0 3mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:'Lexend',sans-serif;color:#1d2433;font-size:10pt;line-height:1.35}.vt *{box-sizing:border-box}.vt p{margin:0}.vth{background:var(--vc);color:#fff;text-align:center;padding:2mm 3mm 2.4mm}.vth .k{font:700 8pt 'Lexend',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.92}.vth .t{font:800 24pt/1.02 'Baloo 2','Lexend',sans-serif}.vth .s{font:600 10pt 'Lexend',sans-serif;margin-top:.6mm}.vtb{display:flex;gap:4mm;padding:3mm 5mm;align-items:center}.vtrow{display:grid;grid-template-columns:22mm 1fr;gap:1.4mm 3mm;font-size:10pt;line-height:1.35}.vtrow b.l{font:700 7.8pt 'Lexend',sans-serif;letter-spacing:.12em;color:var(--vc);text-transform:uppercase;padding-top:.7mm}.vtsp{font-size:8pt;color:#4b5563;padding:1.4mm 5mm 2mm;border-top:1px dashed #cbd5e1}.vtslog{font:800 13pt/1.15 'Baloo 2',sans-serif;color:var(--vc)}.vtt{width:100%;border-collapse:collapse;font-size:9.6pt}.vtt th{background:var(--vc);color:#fff;text-align:left;padding:1.1mm 2mm;font-size:8.4pt;letter-spacing:.04em}.vtt td{padding:1.1mm 2mm;border-bottom:1px solid #e5e7eb}.vtt tr:nth-child(even) td{background:#f8fafc}.vtburst{flex:0 0 30mm;height:30mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.vtkey{display:grid;grid-template-columns:1fr;gap:.6mm;margin-top:1mm}.vtkey span{display:flex;align-items:center;gap:2mm}.vtkey i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:5.2mm;height:4.6mm;border-radius:1mm;font-weight:700;font-size:8.6pt}
+/* ===== Textbook look: school navy and gold, calm boxes, no decoration ===== */
+:is(.bbook,.bguide){--icf:#ece4cc}
+:is(.bbook,.bguide) .bdood{display:none!important}
+:is(.bbook,.bguide) .bhdi>path,:is(.bbook,.bguide) .bhdi>circle{fill:var(--icf)}
+:is(.bbook,.bguide) .bhdi>g:first-of-type>path{stroke:#25304a}
+:is(.bbook,.bguide) .bsh{background:none;border:0;border-bottom:1.3px solid #1f2756;border-radius:0;padding:0 0 1.2mm;gap:2mm}
+:is(.bbook,.bguide) .bsh>b{color:#1f2756;font:700 13pt/1.2 'Lexend',sans-serif}
+.bguide .bsh>b{font-size:11.5pt}
+:is(.bbook,.bguide) .bsh>.bic{width:6.2mm;height:6.2mm}
+:is(.bbook,.bguide) .bsh>span{color:#4b5563;font-size:9pt}
+.bbook .bsh .bbadge{display:none}
+.bbook .btalkh b~.bic{display:none}
+:is(.bbook,.bguide) .bactn{background:#1f2756;color:#fff;border-radius:1mm;font:700 8.6pt 'Lexend',sans-serif;padding:.3mm 1.8mm}
+:is(.bbook,.bguide) .bwh{background:#fff;color:#374151;border:1px solid #cbd5e1;border-radius:1mm;font-weight:600;padding:0 1.8mm 0 1mm}
+:is(.bbook,.bguide) .bformal{border-radius:1mm}
+:is(.bbook,.bguide) .ptl{border-color:#94a3b8;color:#475569;border-width:1px;border-radius:1mm;padding:0 1.6mm}
+:is(.bbook,.bguide) .ptl .bic{display:none}
+.bbook .bhd{border-bottom:1.4px solid #1f2756;padding-bottom:1.8mm;position:relative}
+.bbook .bhd::after{content:'';position:absolute;left:0;right:0;bottom:-2.6px;border-bottom:.7px solid #a4924c}
+.bbook .bhds b{font:700 12pt 'Lexend',sans-serif;color:#1f2756}
+.bbook .btab{border-radius:1.2mm;font:600 9.2pt 'Lexend',sans-serif;padding:1mm 3mm}
+.bbook .bft{border-top:1px solid #d5dae3}
+.bbook .bweek,.bbook .bxweek{border:1.3px solid #1f2756;border-radius:2mm}
+.bbook .bwtop{background:#1f2756}
+.bbook .bwnum{background:#fff;color:#1f2756;box-shadow:none;border-radius:1.6mm}
+.bbook .bwnum b{font:700 20pt/1 'Lexend',sans-serif}
+.bbook .bwtop.small .bwnum b{font-size:16pt}
+.bbook .bwtt b{font:700 18pt/1.1 'Lexend',sans-serif}
+.bbook .bwtop.small .bwtt b{font-size:15pt}
+.bbook .bwcart{transform:none}
+.bbook .bwbody{background:#fff}
+.bbook .bwplume{display:none}
+.bbook .bwgoals>b{font:700 11pt 'Lexend',sans-serif;color:#1f2756}
+:is(.bbook,.bguide) .bhabit{background:#f6f7fa;border-top:1px solid #d5dae3;color:#1f2937}
+.bbook .bhello .bhabit{border:1px solid #cbd5e1;border-radius:1.6mm}
+.bbook .bplume .bplh{display:none}
+.bbook .bbub2{background:none;border:0;border-left:2.4px solid #a4924c;border-radius:0;padding:.3mm 0 .3mm 3mm;color:#1f2937;font-size:10.4pt}
+.bbook .bbub2::before{display:none}
+.bbook :is(.bhello>.bplume,.bplume.bintro) .bplh{display:block}
+.bbook :is(.bhello>.bplume,.bplume.bintro) .bbub2{background:#f6f7fa;border:1px solid #cbd5e1;border-radius:2mm;padding:2mm 3.4mm;font-size:11pt}
+:is(.bbook,.bguide) .blesson{border:1px solid #cbd5e1;border-radius:1.6mm}
+:is(.bbook,.bguide) .blh{background:#eef1f6;color:#1f2756;font:700 11.5pt 'Lexend',sans-serif;border-bottom:1px solid #cbd5e1}
+:is(.bbook,.bguide) .blx{border-left:1px solid #e2e8f0;background:#fafbfc}
+:is(.bbook,.bguide) .blx>b{color:#7a6a35}
+:is(.bbook,.bguide) .bwords{border:1px solid #cbd5e1;background:#f8f9fb;border-radius:1.6mm}
+:is(.bbook,.bguide) .bwords>div>b,:is(.bbook,.bguide) .bwords dt{color:#1f2756}
+.bbook .ppsg{border:1px solid #cbd5e1;background:#fff;border-radius:1.6mm}
+.bbook .ppsgh span{color:#7a6a35}
+.bbook .psec{background:#f4f6fa;border-left:3px solid #1f2756;color:#1f2756}
+.bbook .pxprompt{border-color:#cbd5e1;background:#f8f9fb}
+.bbook .pxprompt b{color:#1f2756}
+:is(.bbook,.bguide) .bearly{border:1px solid #cbd5e1;background:#f8f9fb;border-radius:1.6mm}
+:is(.bbook,.bguide) .beh b{font:700 11.5pt 'Lexend',sans-serif;color:#1f2756}
+:is(.bbook,.bguide) .beh small{color:#6b7280}
+:is(.bbook,.bguide) .bdraw{border:1px solid #94a3b8;background:#fff;border-radius:1.6mm}
+:is(.bbook,.bguide) .bdraw span{color:#6b7280;font-weight:500}
+:is(.bbook,.bguide) .bmodel{border:1px solid #d6c58f;background:#fffdf8;border-radius:1.6mm}
+:is(.bbook,.bguide) .bmodh b,:is(.bbook,.bguide) .bmodh small,:is(.bbook,.bguide) .bmodn>b,:is(.bbook,.bguide) .bmn>b{color:#7a6a35}
+:is(.bbook,.bguide) .bmodn{border-left:1px solid #e5dcc0}
+:is(.bbook,.bguide) .bmodc{border-radius:1.6mm}
+:is(.bbook,.bguide) .bbankw{border:1px solid #cbd5e1;background:#f8f9fb;border-radius:1.6mm}
+:is(.bbook,.bguide) .bbankw>b{color:#1f2756}
+:is(.bbook,.bguide) .bbankw span{border:1px solid #d5dae3;border-radius:1mm}
+:is(.bbook,.bguide) .bbef{color:#1f2756}
+:is(.bbook,.bguide) .bfr{border:1px solid #cbd5e1;border-radius:1.6mm}
+:is(.bbook,.bguide) .bfrh b{color:#1f2756}
+:is(.bbook,.bguide) .bself{border:1px solid #cbd5e1;background:#fff;border-radius:1.6mm}
+:is(.bbook,.bguide) .bself>b{font:700 11.5pt 'Lexend',sans-serif;color:#1f2756}
+:is(.bbook,.bguide) .bself td,:is(.bbook,.bguide) .bfaces td{border-color:#d5dae3}
+:is(.bbook,.bguide) .bself td small,:is(.bbook,.bguide) .bfaces td small{color:#374151}
+:is(.bbook,.bguide) .btalk{border:1px solid #cbd5e1;background:#fff;border-radius:1.6mm}
+:is(.bbook,.bguide) .btalkh b{font:700 11.5pt 'Lexend',sans-serif;color:#1f2756}
+:is(.bbook,.bguide) .btalkh .btot{color:#1f2756}
+:is(.bbook,.bguide) .bsticky{background:#fffbea;border:1px solid #e6dcb4;box-shadow:none;transform:none;border-radius:1mm}
+:is(.bbook,.bguide) .bstk .bsticky:nth-child(2){transform:none}
+:is(.bbook,.bguide) .bsticky small{color:#5c4d1a}
+:is(.bbook,.bguide) .bwall{background:none;border:0;border-left:2.4px solid #a4924c;border-radius:0;padding:.3mm 0 .3mm 3mm}
+:is(.bbook,.bguide) .binqbar span{background:#f4f6fa;color:#64748b;opacity:1;border-radius:1mm}
+:is(.bbook,.bguide) .binqbar span.on{background:#1f2756;color:#fff}
+:is(.bbook,.bguide) .binqbar .bic{display:none}
+:is(.bbook,.bguide) .bwho>div{border:1px solid #cbd5e1;background:#fff;border-radius:1mm}
+:is(.bbook,.bguide) .bwho .bwhol,:is(.bbook,.bguide) .bwho b{color:#1f2756}
+:is(.bbook,.bguide) .beq,:is(.bbook,.bguide) .bhatq{background:#f4f6fa;color:#1f2756;border:1px solid #cbd5e1;border-left:3px solid #1f2756;border-radius:1.6mm}
+:is(.bbook,.bguide) .beq b{font:700 13pt/1.2 'Lexend',sans-serif}
+:is(.bbook,.bguide) .beq small{opacity:1;color:#6b7280}
+:is(.bbook,.bguide) .bhatc{border:1px solid #cbd5e1;border-radius:1.6mm}
+:is(.bbook,.bguide) .bhatc b{font:700 11pt 'Lexend',sans-serif;color:#1f2756}
+:is(.bbook,.bguide) .bcard{border:1px solid #cbd5e1;background:#fff;border-radius:1.6mm}
+:is(.bbook,.bguide) .bcard b{font:700 10.6pt 'Lexend',sans-serif;color:#1f2756}
+:is(.bbook,.bguide) .btrust{background:#f8f9fb;border:1px solid #cbd5e1;border-radius:1.6mm}
+:is(.bbook,.bguide) .btop{border:1.4px solid #1f2756;color:#1f2756;border-radius:1.6mm}
+:is(.bbook,.bguide) .btop:after{border-left:1.4px solid #1f2756}
+:is(.bbook,.bguide) .bbr{border-top:1.4px solid #1f2756}
+:is(.bbook,.bguide) .bbr>div{border:1px solid #cbd5e1;border-radius:1.6mm}
+:is(.bbook,.bguide) .bbr b{color:#1f2756;border-bottom:1px solid #cbd5e1}
+:is(.bbook,.bguide) .bheads,:is(.bbook,.bguide) .bwhere,:is(.bbook,.bguide) .bmarks,:is(.bbook,.bguide) .blevels,:is(.bbook,.bguide) .b6c,:is(.bbook,.bguide) .bstkn{background:#f8f9fb;border:1px solid #cbd5e1;border-radius:1.6mm}
+:is(.bbook,.bguide) .bheads small{color:#1f2756}
+:is(.bbook,.bguide) .bheads span{border-color:#d5dae3}
+:is(.bbook,.bguide) .bstkt{color:#4b5563}
+:is(.bbook,.bguide) .bnotes{border:1px solid #cbd5e1;border-radius:1.6mm}
+:is(.bbook,.bguide) .bnotes b{color:#1f2756}
+:is(.bbook,.bguide) .blq{border-left-color:#1f2756;background:#f8f9fb}
+:is(.bbook,.bguide) .bspl>span{border:1px solid #cbd5e1;background:#fff;border-radius:1mm}
+:is(.bbook,.bguide) .bsteps span{background:#f4f6fa;color:#1f2756;border-radius:1mm}
+:is(.bbook,.bguide) .bsteps b{background:#1f2756}
+:is(.bbook,.bguide) .bspell2 td:nth-child(4){border-left:2px solid #94a3b8}
+:is(.bbook,.bguide) .bstar{color:#a4924c}
+:is(.bbook,.bguide) .bqml span{color:#1f2756}
+:is(.bbook,.bguide) .bws.key td.on{background:#e8e2cc}
+:is(.bbook,.bguide) .bfill{border:1px solid #d5dae3;background:#fff;border-radius:1.6mm}
+:is(.bbook,.bguide) .bfill.none,:is(.bbook,.bguide) .bfill.bfe{border:0;background:none}
+:is(.bbook,.bguide) .bjkt{font:700 11pt 'Lexend',sans-serif;color:#1f2756}
+:is(.bbook,.bguide) .bjoke span{color:#6b7280}
+:is(.bbook,.bguide) .bcomic div{border-width:1.3px;border-radius:1.6mm}
+:is(.bbook,.bguide) .bmapm{border:1px solid #d5dae3;border-radius:1.6mm}
+:is(.bbook,.bguide) .blegend>div{background:#fff;border:1px solid #cbd5e1;border-left:3px solid #1f2756;border-radius:1.6mm}
+:is(.bbook,.bguide) .blegend b{color:#1f2756;font:700 10.4pt/1.2 'Lexend',sans-serif}
+:is(.bbook,.bguide) .blog .bstars5{color:#a4924c}
+.bbook .bcvt b{font-family:'Lexend',sans-serif;font-weight:700}
+.bbook .bcvfoot{font-family:'Lexend',sans-serif;font-weight:600}
+.bbook .bcvpics img{border-radius:2mm}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -9918,6 +10040,20 @@ function dgWrap(t, maxW, size){ const per=Math.max(4, Math.floor(maxW/(size*0.56
 function dgT(x, y, t, o={}){ const s=o.s||13, lines=o.w?dgWrap(t,o.w,s):[String(t)], lh=s*1.22;
   return `<text x="${x}" y="${y}" font-size="${s}" font-weight="${o.b===false?500:o.b||700}" fill="${o.c||DG.navy}" text-anchor="${o.a||'middle'}"${o.i?' font-style="italic"':''} font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">${lines.map((l,i)=>`<tspan x="${x}" dy="${i?lh:0}">${dgEsc(l)}</tspan>`).join('')}</text>`; }
 const dgLines = (t, w, s) => (w?dgWrap(t,w,s||13):[t]).length;
+/* Fit a label inside a circle: wrap it, shrink it if needed, and centre it, so it never spills into the writing space */
+function circFit(t, r, maxS=16, minS=8.5, k=0.64){ const words=String(t).split(/\s+/).filter(Boolean);
+  const wrap=(n, s)=>{ const lh=s*1.18, H=n*lh; if (H>1.55*r) return null;
+    const room=[...Array(n)].map((_,i)=>{ const top=-H/2+i*lh, d=Math.max(Math.abs(top), Math.abs(top+lh)); return d>=r?0:2*Math.sqrt(r*r-d*d)*0.86; });
+    const lines=[]; let cur='';
+    for (const w of words){ const c=cur?cur+' '+w:w; if (c.length*s*k<=room[lines.length]) { cur=c; continue; }
+      if (!cur || lines.length+1>=n) return null; lines.push(cur); cur=w; if (cur.length*s*k>room[lines.length]) return null; }
+    if (cur) lines.push(cur); return lines; };
+  // prefer three lines or fewer at a good size; only then allow more lines and smaller type
+  for (const [nMax, floor] of [[3, Math.max(minS, maxS*0.66)], [5, minS]])
+    for (let s=maxS; s>=floor; s-=0.5) for (let n=1; n<=nMax; n++){ const L=wrap(n, s); if (L) return {s, lh:s*1.18, lines:L}; }
+  return {s:minS, lh:minS*1.18, lines:dgWrap(t, r*1.3, minS)}; }
+function circT(cx, cy, r, t, o={}){ const f=circFit(t, r, o.s||16, o.min||8.5, o.k||0.64), y0=cy-(f.lines.length-1)*f.lh/2+f.s*0.36;
+  return `<text x="${cx}" y="${y0.toFixed(1)}" font-size="${f.s}" font-weight="${o.b||700}" fill="${o.c||DG.navy}" text-anchor="middle" font-family="${o.f||'system-ui,-apple-system,Segoe UI,Roboto,sans-serif'}">${f.lines.map((l,i)=>`<tspan x="${cx}" dy="${i?f.lh.toFixed(1):0}">${dgEsc(l)}</tspan>`).join('')}</text>`; }
 const dgSvg = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" class="dgm" role="img" aria-label="${dgEsc(label)}">${body}</svg>`;
 const dgFig = (title, svg, note) => `<figure class="dgfig"><figcaption>📐 ${title}</figcaption>${svg}${note?`<p class="small muted dgnote">${note}</p>`:''}</figure>`;
 const dgArrow = (x1,y1,x2,y2,c=DG.grey,w=2) => { const a=Math.atan2(y2-y1,x2-x1), L=8, p1=[x2-L*Math.cos(a-0.45), y2-L*Math.sin(a-0.45)], p2=[x2-L*Math.cos(a+0.45), y2-L*Math.sin(a+0.45)];
@@ -10281,13 +10417,13 @@ function pMapSVG(s){
     L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#1f2756" stroke-width="1.6"/>`,
     A=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#1f2756" stroke-width="2.2" marker-end="url(#pma)"/>`,
     svg=(h,b)=>`<svg class="pmap" viewBox="0 0 ${W} ${h}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2756"/></marker></defs>${b}</svg>`;
-  if (s.m==='circle') return svg(470, Rr(10,10,680,450,'#fff',true)+T(30,40,'Frame: where did my ideas come from?',{a:'start',s:13,c:'#6b7280',w:400,b:600})+C(350,245,195)+C(350,245,70,'#f6f3ea')+T(350,250,s.c,{w:120,s:16}));
+  if (s.m==='circle') return svg(470, Rr(10,10,680,450,'#fff',true)+T(30,40,'Frame: where did my ideas come from?',{a:'start',s:13,c:'#6b7280',w:400,b:600})+C(350,245,195)+C(350,245,74,'#f6f3ea')+circT(350,245,74,s.c,{s:17}));
   if (s.m==='bubble'){ let b=''; const pts=[0,60,120,180,240,300].map(a=>[350+235*Math.cos(a*Math.PI/180), 235+165*Math.sin(a*Math.PI/180)]);
-    pts.forEach(([x,y])=>{ b+=L(350,235,x,y); }); b+=C(350,235,78,'#f6f3ea')+T(350,240,s.c,{w:130,s:16}); pts.forEach(([x,y])=>{ b+=C(x,y,62); }); return svg(470,b); }
+    pts.forEach(([x,y])=>{ b+=L(350,235,x,y); }); b+=C(350,235,78,'#f6f3ea')+circT(350,235,78,s.c,{s:17}); pts.forEach(([x,y])=>{ b+=C(x,y,62); }); return svg(470,b); }
   if (s.m==='double'){ let b=''; const A1=[200,235], B1=[500,235], mid=[[350,90],[350,235],[350,380]], la=[[60,140],[60,330]], rb=[[640,140],[640,330]];
     mid.forEach(([x,y])=>{ b+=L(A1[0],A1[1],x,y)+L(B1[0],B1[1],x,y); }); la.forEach(([x,y])=>b+=L(A1[0],A1[1],x,y)); rb.forEach(([x,y])=>b+=L(B1[0],B1[1],x,y));
-    b+=C(A1[0],A1[1],70,'#f6f3ea')+T(A1[0],A1[1]+5,s.a,{w:110,s:15})+C(B1[0],B1[1],70,'#f6f3ea')+T(B1[0],B1[1]+5,s.b,{w:110,s:15});
-    [...mid,...la,...rb].forEach(([x,y])=>b+=C(x,y,52)); b+=T(350,30,'The same',{s:12,c:'#6b7280'})+T(60,72,`Only ${s.a}`,{s:11.5,c:'#6b7280',w:120})+T(640,72,`Only ${s.b}`,{s:11.5,c:'#6b7280',w:120});
+    b+=C(A1[0],A1[1],70,'#f6f3ea')+circT(A1[0],A1[1],70,s.a,{s:16})+C(B1[0],B1[1],70,'#f6f3ea')+circT(B1[0],B1[1],70,s.b,{s:16});
+    [...mid,...la,...rb].forEach(([x,y])=>b+=C(x,y,52)); b+=T(350,30,'The same',{s:12,c:'#6b7280'})+T(78,62,`Only ${s.a}`,{s:11,c:'#6b7280',w:130})+T(622,62,`Only ${s.b}`,{s:11,c:'#6b7280',w:130});
     return svg(450,b); }
   if (s.m==='tree'){ const n=s.cats.length, cw=(W-40)/n; let b=Rr(250,12,200,56,'#f6f3ea')+T(350,46,s.c,{w:180,s:16})+L(350,68,350,92)+L(20+cw/2,92,20+cw*(n-.5),92);
     s.cats.forEach((c,i)=>{ const x=20+cw*i+cw/2; b+=L(x,92,x,112)+Rr(x-cw/2+10,112,cw-20,46,'#eef1f6')+T(x,141,c,{w:cw-30,s:14.5}); [0,1,2].forEach(j=>b+=L(x-cw/2+20,205+j*62,x+cw/2-20,205+j*62)); b+=L(x,158,x,180); });
@@ -10961,7 +11097,7 @@ function bWeek(w, guideOut){ const y=YEAR[w-1], keys=[], guide=[]; B_ACT={w:y.tw
 const TALK_Q = {story:'Which character would you most like to meet, and why? Tell your partner.', info:'Tell your partner the three most important facts, in your own words.', poem:'Read your favourite line aloud. Tell your partner why you chose it.', personal:'Tell your partner about a time when something similar happened to you.', purpose:'Did the text change your mind? Tell your partner why or why not.'};
 function bTalk(w, keys){ const ps=PS(YEAR[w-1].passage), A=bActNext();
   if (keys) keys.push(pKeyBlock(`${A}: Talk partner`, `<p>Partners tick each reading-aloud skill they hear. Use the reading-aloud rubric in the CAPS map when you assess reading aloud.</p>`));
-  return pBlk('read', `<div class="btalk"><div class="btalkh">${bIc('🤝')}<b>${bActT(A)}Talk partner</b>${bIc(SIXC.collab[0])}${bIc(SIXC.comm[0])}<span class="btalkw">${bWh('book')}</span></div><p><b>1.</b> Read the first part of the text aloud to your partner, then swap. Tick for your partner <b class="pmkr">(1 mark each)</b>:</p><div class="pcheck">${['Clear voice','Good speed','Expression','Pauses at full stops'].map(x=>`<span><span class="pbox"></span>${x}</span>`).join('')}</div><p><b>2.</b> ${pE(TALK_Q[DEEP_KIND(ps.type)]||TALK_Q.info)}</p></div>`); }
+  return pBlk('read', `<div class="btalk"><div class="btalkh">${bIc('🤝')}<b>${bActT(A)}Talk partner</b>${bIc(SIXC.collab[0])}${bIc(SIXC.comm[0])}<span class="btalkw">${bWh('book')}</span></div><p><b>1.</b> Read the first part of the text aloud to your partner, then swap. Tick for your partner<b class="pmkr"> (1 mark each)</b>:</p><div class="pcheck">${['Clear voice','Good speed','Expression','Pauses at full stops'].map(x=>`<span><span class="pbox"></span>${x}</span>`).join('')}</div><p><b>2.</b> ${pE(TALK_Q[DEEP_KIND(ps.type)]||TALK_Q.info)}</p></div>`); }
 function bLook(w){ const h=habitOf(w), items=['Spelling','Reading','Language','Writing', bookListen(w)?'Listening':'Listen and draw'];
   return `<div class="blook">${bSec('look','Look back','not marked: just for me')}<div class="blookg"><div><table class="bfaces"><tr>${items.map(x=>`<td><small>${x}</small><div>${bIc('😃')}${bIc('🙂')}${bIc('😐')}</div></td>`).join('')}</tr></table>
     <div class="bhabq">${bIc(h.ic)}<span><b>${pE(h.n)}.</b> How did I show this habit this week? Tell your partner.</span></div></div>
@@ -11007,7 +11143,8 @@ function bInquiry(w, ph, guide, keys){ const A=bActNext(), y=YEAR[w-1], t=y.term
   }
   return pBlk('inq', head+(BK()?body.replace(/<span class="pbox"><\/span>/g,''):body));
 }
-function bCircle([a,b]){ return `<svg class="bcmap" viewBox="0 0 520 210" aria-hidden="true"><rect x="4" y="4" width="512" height="202" rx="10" fill="none" stroke="#0891b2" stroke-width="2.4" stroke-dasharray="8 6"/><text x="16" y="24" font-size="12" fill="#0e7490" font-family="Lexend,sans-serif">Frame: where did my ideas come from?</text><circle cx="260" cy="110" r="94" fill="#f0fbfe" stroke="#0891b2" stroke-width="3"/><circle cx="260" cy="110" r="42" fill="#fff" stroke="#0891b2" stroke-width="3"/><text x="260" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e7490" font-family="Lexend,sans-serif">${pE(a)}</text><text x="260" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0e7490" font-family="Lexend,sans-serif">${pE(b||'')}</text></svg>`; }
+function bCircle(parts){ const t=[].concat(parts).filter(Boolean).join(' ');
+  return `<svg class="bcmap" viewBox="0 0 520 210" aria-hidden="true"><rect x="4" y="4" width="512" height="202" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 5"/><text x="16" y="26" font-size="12" fill="#6b7280" font-family="Lexend,sans-serif"><tspan x="16">Frame: where did</tspan><tspan x="16" dy="15">my ideas come from?</tspan></text><circle cx="260" cy="110" r="94" fill="#fff" stroke="#1f2756" stroke-width="2"/><circle cx="260" cy="110" r="50" fill="#f6f3ea" stroke="#1f2756" stroke-width="2"/>${circT(260,110,50,t,{s:13,min:8,f:'Lexend,sans-serif'})}</svg>`; }
 const hatSVG = h => `<svg class="bhat" viewBox="0 0 64 46" aria-hidden="true"><ellipse cx="32" cy="39" rx="29" ry="5.5" fill="${h.c}" stroke="${h.s}" stroke-width="2.2"/><path d="M15 38 V15 Q15 6 32 6 Q49 6 49 15 V38 Z" fill="${h.c}" stroke="${h.s}" stroke-width="2.2"/><rect x="15" y="27" width="34" height="5" fill="${h.k==='black'?'#6b7280':h.s}" opacity="${h.k==='white'?.35:.55}"/></svg>`;
 function bHats(w, keys, guide){ const y=YEAR[w-1], H=HATS_TERM[y.term-1], A=bActNext();
   keys.push(pKeyBlock(`${A}: Six Thinking Hats`, `<p>Look for a relevant idea under each hat, and a blue-hat decision with a reason.</p>`));
@@ -11124,7 +11261,7 @@ function bCover(t, kind){ const ws=YEAR.filter(y=>y.term===t), pics=ws.map(y=>y.
       <p class="bcredit">Photos: Wikimedia Commons, credited under each picture. Plume, the icons and the doodles were drawn for this book.</p>`});
 }
 function bHello(){ return `<div class="bhello">${bPlume(`<b>Hi! I'm Plume.</b> This book is full of reading, writing, spelling, listening and drawing. Every week has the same parts, so you will always know what comes next. When you finish early, look for the ${bIc('🚀')} <b>Finished early?</b> boxes. Look out for these signs:`, 'grad')}
-  <div class="blegend">${[['rem','Remember?','Quiz on earlier weeks'],['spell','Spelling','New words to learn'],['read','Reading','A text and questions'],['words','Word work','Use the key words'],['lang','Language','Learn it, then practise it'],['map','Thinking map','Sort your ideas'],['listen','Listening','Listen, then answer'],['draw','Listen and draw','Draw what you hear'],['write','Writing','Plan, write, check'],['test','Spelling test','Every Friday'],['talk','Talk partner','Read aloud and talk'],['inq','Inquiry','Wonder, find out, share'],['hats','Thinking hats','Six ways to think'],['look','Look back','Think about my week'],['review','Term review','At the back of the book']].map(([k,n,d])=>`<div class="b-${k}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div><div class="bwhere"><b>Where do I write?</b> Every activity is done in one place, shown next to its title: ${bWh('lang')} ${bWh('write')} ${bWh('book')} In this book you only circle, tick, match and draw. In your exercise books, write the date, the activity number and the question numbers each time.</div><div class="bmarks"><b>Activities and marks.</b> Every activity has a number, like <i class="bactn bex">Activity 3.2</i>. Most activities are practice, so they have no marks. Only <span class="bformal">Formal assessment</span> tasks are marked, and they show their total, like <b class="btot">Total: 25 marks</b>. ${bIc('🚀')} <b>Finished early?</b> boxes are bonus work, and <b>Look back</b> is just for you.</div><div class="blevels"><b>How deep is my thinking?</b> Every question has a label.<div>${TLV.map(L=>`<span>${tlTag(L.k)}<small>${TL_SAY[L.k]}</small></span>`).join('')}</div></div><div class="b6c"><b>Skills for life</b> These badges show the skills you use:<div>${Object.values(SIXC).map(([e,n])=>`<span>${bIc(e)} ${n}</span>`).join('')}</div></div><div class="bhabit">${bIc('🧠')}<span><b>Habits of mind.</b> Each week has a habit, such as persisting or asking good questions. Look for it on the first page of the week, and think about it on Friday.</span></div></div>`; }
+  <div class="blegend">${[['rem','Remember?','Quiz on earlier weeks'],['spell','Spelling','New words to learn'],['read','Reading','A text and questions'],['words','Word work','Use the key words'],['lang','Language','Learn it, then practise it'],['map','Thinking map','Sort your ideas'],['listen','Listening','Listen, then answer'],['draw','Listen and draw','Draw what you hear'],['write','Writing','Plan, write, check'],['test','Spelling test','Every Friday'],['talk','Talk partner','Read aloud and talk'],['inq','Inquiry','Wonder, find out, share'],['hats','Thinking hats','Six ways to think'],['look','Look back','Think about my week'],['review','Term review','At the back of the book']].map(([k,n,d])=>`<div class="b-${k}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div><div class="bwhere"><b>Where do I write?</b> Every activity is done in one place, shown next to its title: ${bWh('lang')} ${bWh('write')} ${bWh('book')} In this book you only circle, tick, match and draw. In your exercise books, write the date, the activity number and the question numbers each time.</div><div class="bmarks"><b>Activities and marks.</b> Every activity has a number, like <i class="bactn bex">Activity 3.2</i>. Most activities are practice, so they have no marks. Only <span class="bformal">Formal assessment</span> tasks are marked, and they show their total, like <b class="btot">Total: 25 marks</b>. ${bIc('🚀')} <b>Finished early?</b> boxes are bonus work, and <b>Look back</b> is just for you.</div><div class="blevels"><b>How deep is my thinking?</b> Every question has a label.<div>${TLV.map(L=>`<span>${tlTag(L.k)}<small>${TL_SAY[L.k]}</small></span>`).join('')}</div></div><div class="b6c"><b>Skills for life.</b> Every week you practise ${(n=>n.slice(0,-1).join(', ')+' and '+n[n.length-1])(Object.values(SIXC).map(([e,n])=>n.toLowerCase()))}.</div><div class="bhabit">${bIc('🧠')}<span><b>Habits of mind.</b> Each week has a habit, such as persisting or asking good questions. Look for it on the first page of the week, and think about it on Friday.</span></div></div>`; }
 function bContents(t, ext){ const ws=YEAR.filter(y=>y.term===t), sup=ext==='sup';
   return `<div class="bcontents">${bSec('check', sup?'Help in this book':ext?'Challenges in this book':'What is in this book')}<table class="ptab bctab"><tr><th class="n">Week</th><th>Dates</th><th>Theme</th>${sup?'<th>Reading</th><th>Writing frame</th>':ext?'<th>Creative challenge</th>':'<th>Reading</th><th>Writing</th>'}<th class="n">Page</th></tr>${ws.map(y=>`<tr><td class="n"><b>${y.tw}</b></td><td><small>${pRange(y.w)}</small></td><td><b>${pE(y.theme)}</b>${!ext&&inqPhase(y.w)?`<br><small>${bIc('🧭')} Inquiry: ${INQ_PH[inqPhase(y.w)].n}</small>`:!ext&&hatsWeek(y.w)?`<br><small>${bIc('🧠')} Six Thinking Hats</small>`:''}</td>${sup?`<td>${pE(PS(y.passage).title)}</td><td>${pE(WT(y.write).title)}</td>`:ext?`<td>${pE(EXT_CREATE[(y.w-1)%EXT_CREATE.length][0])}</td>`:`<td>${pE(PS(y.passage).title)}</td><td>${WCYCLE(y.w)==='revise'?`<small>Publish:</small> ${pE(WT(YEAR[y.w-2].write).title)}<br><small>Quick write:</small> ${pE(WT(y.write).title)}`:`${pE(WT(y.write).title)}${WCYCLE(y.w)==='draft'?' <small>(draft)</small>':''}`}</td>`}<td class="n bpg" data-pgw="${y.tw}"></td></tr>`).join('')}${ext?'':`<tr><td class="n"></td><td></td><td colspan="3"><b>Term review</b> and <b>my reading log</b></td><td class="n bpg" data-pgw="99"></td></tr>`}</table></div>`; }
 const bPages = (P, t, kind) => P.pages.map((h,i)=>pSheet({kind, cls:'bbook bpg', head:bHead(t, P.pageWeek[i], kind==='Extension book'?'Extension':''), footHtml:bFoot(t),
@@ -11168,8 +11305,8 @@ function pTermBuild(t, seed){
   const P=join(bPaginate(`<div class="bfront">${bHello()}${goals}${bContents(t)}</div>`, ws[0].w, head, foot, 1), [{P:WP}]);
   const lvc={}; fits.forEach(f=>Object.entries(f.tlc||{}).forEach(([k,v])=>lvc[k]=(lvc[k]||0)+v));
   const tqs=(q=>q?buildTest(q).filter(x=>x.sec==='C'):[])(TESTS.find(x=>x.term===t && !x.check)), tlv={}; tqs.forEach(q=>{ const k=thinkLevel(q); tlv[k]=(tlv[k]||0)+1; });
-  const E=join(bPaginate(`<div class="bfront">${bPlume('<b>You finished early? Brilliant!</b> Each week has two pages of challenges. Do them in any order, and ask your teacher to check your work.', 'wizard')}${bContents(t, true)}</div>`, ws[0].w, xhead, foot, 2), xfits);
-  const S=join(bPaginate(`<div class="bfront">${bPlume('<b>This book helps you with the main activities in your learner book.</b> Each week (about two pages) has the key words, reading questions with three choices and a hint, a language reminder, and a writing frame with sentence starters. Each activity tells you which learner book activity it helps with.', 'round')}${bContents(t, 'sup')}</div>`, ws[0].w, shead, foot, 4), [{P:SP}]);
+  const E=join(bPaginate(`<div class="bfront">${bPlume('<b>You finished early? Brilliant!</b> Each week has two pages of challenges. Do them in any order, and ask your teacher to check your work.', 'wizard', 'bintro')}${bContents(t, true)}</div>`, ws[0].w, xhead, foot, 2), xfits);
+  const S=join(bPaginate(`<div class="bfront">${bPlume('<b>This book helps you with the main activities in your learner book.</b> Each week (about two pages) has the key words, reading questions with three choices and a hint, a language reminder, and a writing frame with sentence starters. Each activity tells you which learner book activity it helps with.', 'round', 'bintro')}${bContents(t, 'sup')}</div>`, ws[0].w, shead, foot, 4), [{P:SP}]);
   const book=bPages(P, t, 'Learner book'), xbook=bPages(E, t, 'Extension book'), sbook=bPages(S, t, 'Support book');
   const guide=gw.flatMap(({w, plan, guide, keys})=>{ const y=YEAR[w-1]; return [plan, pSheet({kind:"Teacher's guide", info:pWk(w), key:true, cls:'bguide', title:`Week ${y.tw}: scripts, discussion and answers`, sub:pE(y.theme),
     body:`${guide.join('')}<div class="psec"><span>Answers: learner book</span></div>${keys.join('')}`})]; });
