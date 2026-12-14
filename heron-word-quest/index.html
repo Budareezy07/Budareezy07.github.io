@@ -1171,6 +1171,31 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .bbook .bcvt b{font-family:'Lexend',sans-serif;font-weight:700}
 .bbook .bcvfoot{font-family:'Lexend',sans-serif;font-weight:600}
 .bbook .bcvpics img{border-radius:2mm}
+/* ===== Dyslexia-friendly type: Lexend only, no italics or capitals, 1.5 line spacing, 12pt reading text (13pt and wider spacing in the support book) ===== */
+.bbook{--rt:12pt;--rs:11pt;font-size:var(--rt);line-height:1.5}
+.bbook.bsupb{--rt:13pt;--rs:12pt;letter-spacing:.025em;word-spacing:.1em}
+.bbook.bsupb .bws td,.bbook.bsupb .bscr span,.bbook.bsupb .pol{letter-spacing:0;word-spacing:0}
+.bbook *{font-style:normal!important}
+.bbook .bstartp i,.bbook .bfrh i,.bbook .bbub2 i{font-weight:600;color:#1f2756}
+.bbook .bhds span,.bbook .bwnum small,.bbook .blx>b,.bbook .bcvt small,.bbook .beq small,.bbook .bwho small,.bbook .bmn>b,.bbook .ppsgh span,.bbook .pxprompt b,.bbook .pschool b,.bbook .pschool span,.bbook .pkind b,.bbook th,.bbook .plx>div>b,.bbook .pkeytag,.bbook .ptag{text-transform:none!important;letter-spacing:normal!important}
+.bbook .ppsgh b,.bbook .pschool b,.bbook .bmt>b,.bbook .pxtitle{font-family:'Lexend',sans-serif!important}
+.bbook .pinst,.bbook .popts.cw,.bbook .bchk,.bbook .bbub2,.bbook .blq,.bbook .bmodt,.bbook .bfp,.bbook .blr,.bbook .bfrh,.bbook .bstartp,.bbook .bmini,.bbook .bep,.bbook .bstepp,.bbook .bjoke,.bbook .blx,.bbook .btalk,.bbook .ptab td,.bbook .pcheck,.bbook .psec,.bbook .bspl>span,.bbook .bmodt>b,.bbook .bhello>.bplume .bbub2,.bbook .bplume.bintro .bbub2{font-size:var(--rt)}
+.bbook .bwords dl div,.bbook .bwords2 dl div,.bbook .bwgoals li,.bbook .bcard,.bbook .bheads span,.bbook .bbankw,.bbook .bbankw span,.bbook .bctab td,.bbook .bhabit,.bbook .bhabq,.bbook .bmodn,.bbook .bstkt,.bbook .bsticky,.bbook .bhatc small,.bbook .bmarks,.bbook .bwhere,.bbook .blevels,.bbook .b6c,.bbook .bwall,.bbook .bstkn,.bbook .bwho b,.bbook .bsteps span,.bbook .bjoke span{font-size:var(--rs)}
+.bbook .bsh>span{font-size:10pt}
+.bbook .bsh>span .btot{font-size:10.5pt}
+.bbook .bwh,.bbook .bactn,.bbook .ptl,.bbook .pmk,.bbook .bformal,.bbook .bctab small,.bbook .bfaces td small,.bbook .binqbar span,.bbook .pxprompt b,.bbook .blx>b,.bbook .beq small,.bbook .bwho small,.bbook .blegend small{font-size:9.5pt}
+.bbook .btab,.bbook .pol,.bbook .pmkr,.bbook .bwtt small,.bbook .beh small,.bbook .blevels small{font-size:10pt}
+.bbook .bwnum small,.bbook .ppsgh span,.bbook .bsteps b,.bbook .bspl small,.bbook .bft,.bbook .bhds span{font-size:9pt}
+/* lists, options and tables are short separate items, so they can sit a little closer than running text */
+.bbook .popts,.bbook .bchk,.bbook .pcheck,.bbook .bwords dl,.bbook .ptab,.bbook .bctab,.bbook .bspl,.bbook .bbankw,.bbook .bheads,.bbook .bwgoals,.bbook .bfaces,.bbook .bself table{line-height:1.35}
+.bbook .pq{margin:0 0 4mm}
+.bbook .bjk1 .bjoke{font-size:11pt;line-height:1.3}
+/* front pages: icons sit beside the legend titles, and the contents table is compact, so the goals share the hello page and the contents fit on one page */
+.bbook .blegend>div{display:grid;grid-template-columns:auto 1fr;column-gap:1.8mm;align-items:start;padding:1.6mm 2mm}
+.bbook .blegend .bic{grid-row:span 2;width:6.5mm;height:6.5mm;margin:0}
+.bbook .bctab td,.bbook .bctab th{padding:.6mm 1.6mm}
+.bbook .bctab tr>td{font-size:10.5pt}
+.bbook .bwhere{line-height:1.5}
 </style>
 </head>
 <body>
@@ -10700,6 +10725,7 @@ function bOpener(w){ const y=YEAR[w-1], ps=PS(y.passage), sw=SPELL_WEEKS[w-1], l
 }
 /* How much a week is trimmed to fit its pages (set by pTermBuild while it fits each week). */
 let B_TRIM = 0;
+let B_CLS = '';   // extra class on the sheets of the book being built ('bsupb' for the support book)
 /* Activity numbers and marks: every task in the books has a number, marks for each question and a total */
 let B_ACT = null;
 const bActNext = () => B_ACT ? `${B_ACT.x?'Challenge':B_ACT.s?'Support':'Activity'} ${B_ACT.w}.${++B_ACT.n}` : '';
@@ -10751,7 +10777,7 @@ function bSpell(w, keys){ const sw=SPELL_WEEKS[w-1], n=3, A=bActNext();
   const all=[...sw.words.map(x=>[x[0],0]), ...(sw.stretch||[]).map(x=>[x[0],1])];
   keys.push(pKeyBlock(`${A}: Spelling sentences`, `<p>Each sentence uses a spelling word correctly, spelt correctly, with a capital letter and a full stop.</p>`));
   return pBlk('spell', bSec('spell',`${bActT(A)}Spelling: learn your words`, bTot(n, `Pattern: ${pE(sw.pat)}`, 'lang'))
-    +`<p class="pinst">Every word has <b>${pE(sw.pat)}</b>. <span class="bstar">★</span> = stretch word.</p><div class="bspl">${all.map((x,i)=>`<span><small>${i+1}</small><b>${pE(x[0])}</b>${x[1]?'<i class="bstar">★</i>':''}</span>`).join('')}</div>`
+    +`<p class="pinst">Every word has <b>${pE(sw.pat)}</b>. <span class="bstar">★</span> = stretch word.</p><div class="bspl" style="grid-template-columns:repeat(auto-fill,minmax(calc(${Math.max(...all.map(x=>x[0].length+(x[1]?2:0)))*1.15}ch + 14mm),1fr))">${all.map((x,i)=>`<span><small>${i+1}</small><b>${pE(x[0])}</b>${x[1]?'<i class="bstar">★</i>':''}</span>`).join('')}</div>`
     +bKeep(`<div class="bsteps">${['Look','Say','Cover','Write','Check'].map((x,i)=>`<span><b>${i+1}</b>${x}</span>`).join('')}</div><p class="bstepp">In your language book, learn each word with <b>look, say, cover, write, check</b>. Then write ${n} sentences, each with one of your words. <b class="pmkr">(1 mark each)</b></p>`));
 }
 // a second spelling activity each week, in the language book: alphabetical order, missing letters or dictation
@@ -11264,7 +11290,7 @@ function bHello(){ return `<div class="bhello">${bPlume(`<b>Hi! I'm Plume.</b> T
   <div class="blegend">${[['rem','Remember?','Quiz on earlier weeks'],['spell','Spelling','New words to learn'],['read','Reading','A text and questions'],['words','Word work','Use the key words'],['lang','Language','Learn it, then practise it'],['map','Thinking map','Sort your ideas'],['listen','Listening','Listen, then answer'],['draw','Listen and draw','Draw what you hear'],['write','Writing','Plan, write, check'],['test','Spelling test','Every Friday'],['talk','Talk partner','Read aloud and talk'],['inq','Inquiry','Wonder, find out, share'],['hats','Thinking hats','Six ways to think'],['look','Look back','Think about my week'],['review','Term review','At the back of the book']].map(([k,n,d])=>`<div class="b-${k}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div><div class="bwhere"><b>Where do I write?</b> Every activity is done in one place, shown next to its title: ${bWh('lang')} ${bWh('write')} ${bWh('book')} In this book you only circle, tick, match and draw. In your exercise books, write the date, the activity number and the question numbers each time.</div><div class="bmarks"><b>Activities and marks.</b> Every activity has a number, like <i class="bactn bex">Activity 3.2</i>. Most activities are practice, so they have no marks. Only <span class="bformal">Formal assessment</span> tasks are marked, and they show their total, like <b class="btot">Total: 25 marks</b>. ${bIc('🚀')} <b>Finished early?</b> boxes are bonus work, and <b>Look back</b> is just for you.</div><div class="blevels"><b>How deep is my thinking?</b> Every question has a label.<div>${TLV.map(L=>`<span>${tlTag(L.k)}<small>${TL_SAY[L.k]}</small></span>`).join('')}</div></div><div class="b6c"><b>Skills for life.</b> Every week you practise ${(n=>n.slice(0,-1).join(', ')+' and '+n[n.length-1])(Object.values(SIXC).map(([e,n])=>n.toLowerCase()))}.</div><div class="bhabit">${bIc('🧠')}<span><b>Habits of mind.</b> Each week has a habit, such as persisting or asking good questions. Look for it on the first page of the week, and think about it on Friday.</span></div></div>`; }
 function bContents(t, ext){ const ws=YEAR.filter(y=>y.term===t), sup=ext==='sup';
   return `<div class="bcontents">${bSec('check', sup?'Help in this book':ext?'Challenges in this book':'What is in this book')}<table class="ptab bctab"><tr><th class="n">Week</th><th>Dates</th><th>Theme</th>${sup?'<th>Reading</th><th>Writing frame</th>':ext?'<th>Creative challenge</th>':'<th>Reading</th><th>Writing</th>'}<th class="n">Page</th></tr>${ws.map(y=>`<tr><td class="n"><b>${y.tw}</b></td><td><small>${pRange(y.w)}</small></td><td><b>${pE(y.theme)}</b>${!ext&&inqPhase(y.w)?`<br><small>${bIc('🧭')} Inquiry: ${INQ_PH[inqPhase(y.w)].n}</small>`:!ext&&hatsWeek(y.w)?`<br><small>${bIc('🧠')} Six Thinking Hats</small>`:''}</td>${sup?`<td>${pE(PS(y.passage).title)}</td><td>${pE(WT(y.write).title)}</td>`:ext?`<td>${pE(EXT_CREATE[(y.w-1)%EXT_CREATE.length][0])}</td>`:`<td>${pE(PS(y.passage).title)}</td><td>${WCYCLE(y.w)==='revise'?`<small>Publish:</small> ${pE(WT(YEAR[y.w-2].write).title)}<br><small>Quick write:</small> ${pE(WT(y.write).title)}`:`${pE(WT(y.write).title)}${WCYCLE(y.w)==='draft'?' <small>(draft)</small>':''}`}</td>`}<td class="n bpg" data-pgw="${y.tw}"></td></tr>`).join('')}${ext?'':`<tr><td class="n"></td><td></td><td colspan="3"><b>Term review</b> and <b>my reading log</b></td><td class="n bpg" data-pgw="99"></td></tr>`}</table></div>`; }
-const bPages = (P, t, kind) => P.pages.map((h,i)=>pSheet({kind, cls:'bbook bpg', head:bHead(t, P.pageWeek[i], kind==='Extension book'?'Extension':''), footHtml:bFoot(t),
+const bPages = (P, t, kind) => P.pages.map((h,i)=>pSheet({kind, cls:'bbook bpg'+(kind==='Support book'?' bsupb':''), head:bHead(t, P.pageWeek[i], kind==='Extension book'?'Extension':''), footHtml:bFoot(t),
   body:h.replace(/data-pgw="(\d+)"><\/td>/g,(m,k)=>`data-pgw="${k}">${P.weekPage[k]!=null?P.weekPage[k]+2:''}</td>`)}));
 /* ----- The whole term: learner book, extension book and teacher's guide ----- */
 function pTermDoc(t, seed){ seed=seed||((DB.bookSeed||{})[t])||t*1009; return withSeed(seed, ()=>pTermBuild(t, seed)); }
@@ -11276,9 +11302,11 @@ function pTermBuild(t, seed){
   // answers and teacher notes follow the activity numbers in the book (some activities float to fill a page)
   const ordA=ks=>{ let last=0; return ks.map((s,i)=>{ const m=typeof s==='string'&&s.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,160).match(/(?:Activity|Challenge) \d+\.(\d+)\b/); if (m) last=+m[1]; return [last,i,s]; }).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]); };
   const R={}, fixL=s=>typeof s==='string'?s.replace(/(Activity|Challenge) (\d+)\.(\d+)\b/g, m=>R[m]||m):s, fixG=g=>g.map(x=>typeof x==='string'?fixL(x):Object.assign({}, x, {guide:ordA((x.guide||[]).map(fixL)), keys:ordA((x.keys||[]).map(fixL)), acts:Object.fromEntries(Object.entries(x.acts||{}).map(([k,v])=>[k,fixL(v)]))}));
-  const fitFlow=(build, maxL, budget)=>ws.map(y=>{ let f=null;
-    for (let L=0; L<=maxL; L++){ B_TRIM=L; B_TLC={}; const g=[], h=withSeed(seed*31+y.w*977, ()=>build(y.w, g)), tlc=B_TLC; B_TLC=null; f={g, L, tlc, h, mm:bMeasureH(h)}; if (f.mm<=budget) break; }
-    B_TRIM=0; return f; });
+  const fitFlow=(build, maxL, budget, slack=0)=>ws.map(y=>{ const tries=[];
+    for (let L=0; L<=maxL; L++){ B_TRIM=L; B_TLC={}; const g=[], h=withSeed(seed*31+y.w*977, ()=>build(y.w, g)), tlc=B_TLC; B_TLC=null; const f={g, L, tlc, h, mm:bMeasureH(h)}; tries.push(f); if (f.mm<=budget) break; }
+    B_TRIM=0; const last=tries[tries.length-1]; if (last.mm<=budget) return last;
+    // still over the budget at the deepest trim: cutting further only saves a little, so keep the fullest version that is nearly as short
+    const best=Math.min(...tries.map(f=>f.mm)); return tries.find(f=>f.mm<=best+slack)||last; });
   const fitWeeks=(build, hd, lim, maxL, salt)=>ws.map(y=>{ let f=null;
     for (let L=0; L<=maxL; L++){ B_TRIM=L; B_TLC=salt?null:{}; const g=[], h=withSeed(seed*31+y.w*977+salt, ()=>build(y.w, g)), tlc=B_TLC; B_TLC=null; f={g, L, tlc, P:bPaginate(h, ws[0].w, hd, foot, y.w*3+salt, {float:!salt, relabel:true})}; if (f.P.pages.length<=lim) break; }
     B_TRIM=0;
@@ -11290,7 +11318,7 @@ function pTermBuild(t, seed){
   const join=(F, fits)=>{ const P={pages:[...F.pages], pageWeek:[...F.pageWeek], weekPage:{}};
     fits.forEach(({P:Q})=>{ Object.entries(Q.weekPage).forEach(([k,v])=>P.weekPage[k]=P.pages.length+v); P.pages.push(...Q.pages); P.pageWeek.push(...Q.pageWeek); }); return P; };
   let fits, xfits, sfits, SP; const rkeys=[], rguide=[], shead=bHead(t, 0, 'Support'); PRT.book=true;
-  let RL, WP, hbox; try { hbox=bPageH(head, foot); fits=fitFlow(bWeek, 8, B_BUDGET*hbox*0.94);
+  let RL, WP, hbox; try { hbox=bPageH(head, foot); fits=fitFlow(bWeek, 8, B_BUDGET*hbox*0.94, 0.2*hbox);
     // the term review and the reading log follow straight on from the last week, so no paper is lost
     const RV=withSeed(seed*7+t, ()=>bReview(t, rkeys, rguide)+bReadingLog());
     WP=bPaginate(fits.map(f=>f.h).join('')+RV, ws[0].w, head, foot, 3, {float:true, relabel:true});
@@ -11298,15 +11326,15 @@ function pTermBuild(t, seed){
     xfits=fitWeeks(bExtWeek, xhead, 2, 4, 5);
     const actsOf=w=>(fits.flatMap(f=>f.g).find(x=>x.w===w)||{}).acts||{};
     // support book: the weeks flow on from each other, with nothing trimmed
-    sfits=ws.map(y=>{ B_TRIM=0; const g=[], h=withSeed(seed*31+y.w*977+7, ()=>bSupWeek(y.w, g, actsOf(y.w))); return {g, h, L:0, mm:bMeasureH(h)}; });
-    SP=bPaginate(sfits.map(f=>f.h).join(''), ws[0].w, shead, foot, 7); } finally { PRT.book=false; B_TRIM=0; B_TLC=null; }
+    B_CLS='bsupb'; sfits=ws.map(y=>{ B_TRIM=0; const g=[], h=withSeed(seed*31+y.w*977+7, ()=>bSupWeek(y.w, g, actsOf(y.w))); return {g, h, L:0, mm:bMeasureH(h)}; });
+    SP=bPaginate(sfits.map(f=>f.h).join(''), ws[0].w, shead, foot, 7); } finally { PRT.book=false; B_TRIM=0; B_TLC=null; B_CLS=''; }
   const gw=fits.flatMap(f=>f.g), ekeys=xfits.flatMap(f=>f.g);
   const goals=`<div class="bgoals">${bSec('check','My goals for this term', bWh('lang'))}<p class="pinst">On the first page of your language book, write three things you want to get better at this term, and three books you want to read.</p></div>`;
   const P=join(bPaginate(`<div class="bfront">${bHello()}${goals}${bContents(t)}</div>`, ws[0].w, head, foot, 1), [{P:WP}]);
   const lvc={}; fits.forEach(f=>Object.entries(f.tlc||{}).forEach(([k,v])=>lvc[k]=(lvc[k]||0)+v));
   const tqs=(q=>q?buildTest(q).filter(x=>x.sec==='C'):[])(TESTS.find(x=>x.term===t && !x.check)), tlv={}; tqs.forEach(q=>{ const k=thinkLevel(q); tlv[k]=(tlv[k]||0)+1; });
   const E=join(bPaginate(`<div class="bfront">${bPlume('<b>You finished early? Brilliant!</b> Each week has two pages of challenges. Do them in any order, and ask your teacher to check your work.', 'wizard', 'bintro')}${bContents(t, true)}</div>`, ws[0].w, xhead, foot, 2), xfits);
-  const S=join(bPaginate(`<div class="bfront">${bPlume('<b>This book helps you with the main activities in your learner book.</b> Each week (about two pages) has the key words, reading questions with three choices and a hint, a language reminder, and a writing frame with sentence starters. Each activity tells you which learner book activity it helps with.', 'round', 'bintro')}${bContents(t, 'sup')}</div>`, ws[0].w, shead, foot, 4), [{P:SP}]);
+  const S=(()=>{ B_CLS='bsupb'; try { return join(bPaginate(`<div class="bfront">${bPlume('<b>This book helps you with the main activities in your learner book.</b> Each week (about two pages) has the key words, reading questions with three choices and a hint, a language reminder, and a writing frame with sentence starters. Each activity tells you which learner book activity it helps with.', 'round', 'bintro')}${bContents(t, 'sup')}</div>`, ws[0].w, shead, foot, 4), [{P:SP}]); } finally { B_CLS=''; } })();
   const book=bPages(P, t, 'Learner book'), xbook=bPages(E, t, 'Extension book'), sbook=bPages(S, t, 'Support book');
   const guide=gw.flatMap(({w, plan, guide, keys})=>{ const y=YEAR[w-1]; return [plan, pSheet({kind:"Teacher's guide", info:pWk(w), key:true, cls:'bguide', title:`Week ${y.tw}: scripts, discussion and answers`, sub:pE(y.theme),
     body:`${guide.join('')}<div class="psec"><span>Answers: learner book</span></div>${keys.join('')}`})]; });
@@ -11363,7 +11391,7 @@ function bFiller(h, n, w){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1], hm=h/MM;
     if (hm<34) return `<div class="bfill bjk1"><div class="bjoke"><b><i class="bjkt">${bIc(BSECS.check)}Joke corner</i>${pE(j[0])}</b><span>${pE(j[1])}</span></div></div>`;
     return box('check','Joke corner',`<div class="bjoke"><b>${pE(j[0])}</b><span>${pE(j[1])}</span></div>`,'small'); }
   if (hm<62 && n%2) return box('spell','Bubble letters',`<p class="bfp">Write your favourite word from this week (${pE(sw.words.slice(0,3).map(x=>x[0]).join(', '))}…) in big bubble letters. Colour it in!</p><div class="bfspace"></div>`);
-  if (hm<62 && BK()) return box('draw','Draw a word',`<p class="bfp">Choose a key word from this week's reading text. Draw a picture that shows what it means.</p><div class="bfspace"></div>`);
+  if (hm<62 && B_TEXT) return box('draw','Draw a word',`<p class="bfp">Choose a key word from this week's reading text. Draw a picture that shows what it means.</p><div class="bfspace"></div>`);
   if (hm<62) return box('lang','Word collector',`<p class="bfp">Write a new word you learnt this week, what it means, and a sentence that uses it.</p>${pLines(Math.max(1, Math.floor((hm-24)/8.5)))}`);
   if (n%2) return box('draw','Finish the doodle',`<p class="bfp">${pE(B_SQUIGGLE_SAY[n%B_SQUIGGLE_SAY.length])}</p><div class="bfspace bsq"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${B_SQUIGGLES[n%B_SQUIGGLES.length]}" fill="none" stroke="#25304a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
   const d=n%3===0?`Draw something from “${pE(PS(y.passage).title)}”.`:B_DOODLES[n%B_DOODLES.length];
@@ -11384,9 +11412,9 @@ function bUnits(root){ const out=[], SPLIT=['pblk','pblock2','bfront'], BOX=['pp
   return out;
 }
 /* The usable height of a book page, and the height of some book content, for fitting a week before it is paged. */
-function bPageH(head, foot){ const box=document.createElement('div'); box.className='pdoc bmeasure'; box.innerHTML=`<section class="psheet bbook">${head}<div class="bmbody"><p>x</p></div>${foot}</section>`; document.body.appendChild(box);
+function bPageH(head, foot){ const box=document.createElement('div'); box.className='pdoc bmeasure'; box.innerHTML=`<section class="psheet bbook ${B_CLS}">${head}<div class="bmbody"><p>x</p></div>${foot}</section>`; document.body.appendChild(box);
   try { const sh=box.querySelector('.psheet'), body=box.querySelector('.bmbody'); return 277*MM-(sh.getBoundingClientRect().height-body.getBoundingClientRect().height)-2*MM; } finally { box.remove(); } }
-function bMeasureH(html){ const box=document.createElement('div'); box.className='pdoc bmeasure'; box.innerHTML=`<section class="psheet bbook"><div class="bmbody">${html}</div></section>`; document.body.appendChild(box);
+function bMeasureH(html){ const box=document.createElement('div'); box.className='pdoc bmeasure'; box.innerHTML=`<section class="psheet bbook ${B_CLS}"><div class="bmbody">${html}</div></section>`; document.body.appendChild(box);
   try { box.querySelectorAll('.bopt').forEach(x=>x.remove()); return box.querySelector('.bmbody').getBoundingClientRect().height; } finally { box.remove(); } }   // bonus boxes only fill spare space, so they do not count
 /* A "Finished early?" box that did not fit, cut down to the space left: fewer writing lines, or a smaller drawing box. */
 function bShortEarly(u, room){ const el=u.el, pl=el.querySelector('.plines'), dr=el.querySelector('.bdraw'), q=el.querySelector('.pq');
@@ -11400,7 +11428,7 @@ function bShortEarly(u, room){ const el=u.el, pl=el.querySelector('.plines'), dr
   return c.outerHTML; }
 function bPaginate(html, w0, head, foot, n0, opt={}){ B_JK=(n0||0)*5;
   const box=document.createElement('div'); box.className='pdoc bmeasure';
-  box.innerHTML=`<section class="psheet bbook">${head||pHead('Learner book','Term')}<div class="bmbody">${html}</div>${foot||pFoot()}</section>`;
+  box.innerHTML=`<section class="psheet bbook ${B_CLS}">${head||pHead('Learner book','Term')}<div class="bmbody">${html}</div>${foot||pFoot()}</section>`;
   document.body.appendChild(box);
   try {
     const sh=box.querySelector('.psheet'), body=box.querySelector('.bmbody'), units=bUnits(body);
