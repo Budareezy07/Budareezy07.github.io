@@ -1076,6 +1076,40 @@ body.is-offline:after{content:'Offline · your work is saved on this device';pos
 .bkey{background:var(--sc);color:#fff;font:700 8.6pt 'Lexend',sans-serif;border-radius:1mm;padding:.3mm 1.8mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 :is(.bbook,.bguide) .blegend>div[class*="bstr-"]{border-left:3px solid var(--sc)}
 :is(.bbook,.bguide) .blegend>div[class*="bstr-"] b{color:var(--sc)}
+/* the quest look: photo quest map, crew cards, riddles and puzzles, Plume's photo */
+.bcvph{width:62mm;height:62mm;flex:none;border-radius:50%;overflow:hidden;border:1.8mm solid #fff;box-shadow:0 .8mm 3mm rgba(15,23,42,.3),0 0 0 .4mm #cbd5e1;background:#e5e7eb;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bcvph img{width:100%;height:100%;object-fit:cover;display:block}.bcvph.sm{width:44mm;height:44mm}
+img.bplhp{border-radius:50%;object-fit:cover;border:.7mm solid #fff;box-shadow:0 .4mm 1.4mm rgba(15,23,42,.28),0 0 0 .3mm #cbd5e1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qpage .qhead h2{font:700 22pt/1.1 'Lexend',sans-serif;color:#1f2756;margin:0 0 1.5mm}.qpage .qhead p{font:400 11.5pt/1.45 'Lexend',sans-serif;color:#374151;margin:0 0 4mm}
+.qtrail{position:relative;width:180mm;height:198mm;margin:0 auto}.qline{position:absolute;inset:0;width:100%;height:100%}
+.qs{position:absolute;transform:translate(-50%,-50%);width:40mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.qsph{width:25mm;height:25mm;border-radius:50%;overflow:hidden;border:1.2mm solid #fff;box-shadow:0 .6mm 2mm rgba(15,23,42,.28),0 0 0 .35mm #cbd5e1;background:#e5e7eb;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qsph img{width:100%;height:100%;object-fit:cover;display:block}
+.qsn{position:absolute;left:5.2mm;top:-1mm;width:7.4mm;height:7.4mm;border-radius:50%;background:#1f2756;color:#fff;font:700 10.5pt/7.4mm 'Lexend',sans-serif;text-align:center;box-shadow:0 0 0 .6mm #fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qss{position:absolute;right:5mm;top:-1.6mm;width:8mm;height:8mm}
+.qst{font:700 9pt/1.25 'Lexend',sans-serif;color:#1f2937;margin-top:1.2mm;max-width:38mm;background:#fff;padding:.4mm 1.4mm;border-radius:1.2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qtw{font:700 7.4pt 'Lexend',sans-serif;font-style:normal;background:#fde68a;border:.3mm solid #c9a227;border-radius:1mm;padding:.2mm 1.6mm;margin-top:.8mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qstart .qsph,.qend .qsph{width:29mm;height:29mm;border-color:#fde68a}.qend .qst{color:#92400e;font-size:10pt}.qstart .qst{color:#1f2756}
+.qplm{display:flex;align-items:center;gap:4mm;border:1.3px solid #e2d6b8;background:#fbf6e9;border-radius:3mm;padding:3mm;margin:0 0 5mm;font:400 12pt/1.45 'Lexend',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qplm .qplmi{width:44mm;height:28mm;object-fit:cover;border-radius:2mm;flex:none}.qplm b{color:#1f2756}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.qcrw{border:1.3px solid #d5dae3;border-radius:3mm;overflow:hidden;background:#fff}.qcrw .qcp{display:block;width:100%;height:31mm;object-fit:cover}
+.qcrt{padding:2.4mm 3.4mm 3mm}.qcrt b{font:700 15pt 'Lexend',sans-serif;color:#1f2756}.qcrt small{display:inline-block;margin-left:2mm;font:700 8.6pt 'Lexend',sans-serif;color:#92400e;background:#fef3c7;border-radius:1mm;padding:.2mm 1.6mm;vertical-align:.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qcrt p{font:400 10.8pt/1.4 'Lexend',sans-serif;margin:1mm 0 0;color:#374151}
+.qme{display:flex;gap:5mm;align-items:center;margin-top:5mm;border:1.6px dashed #94a3b8;border-radius:3mm;padding:4mm}.qmec{width:40mm;height:31mm;border-radius:2mm;border:1.4px solid #1f2937;background:#fff;flex:none;display:flex;align-items:flex-end;justify-content:center}.qmec small{font:500 7.5pt 'Lexend',sans-serif;color:#9ca3af;padding-bottom:1.2mm}
+.qme b{font:700 15pt 'Lexend',sans-serif;color:#1f2756}.qme p{font:400 11.5pt/1.45 'Lexend',sans-serif;margin:1mm 0 2.5mm}.qmen{font:600 11.5pt 'Lexend',sans-serif;border-bottom:1.2px solid #94a3b8;padding:2.5mm 0 3mm;width:90mm}
+.qtip{display:flex;gap:2.5mm;align-items:center;margin-top:5mm;border:1.3px dashed #c9a227;border-radius:3mm;padding:3mm 4mm;font:500 11pt/1.4 'Lexend',sans-serif;background:#fffbeb;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bhook{display:flex;align-items:center;gap:3mm;margin-top:3mm;border:1.3px dashed #c9a227;background:#fffbeb;border-radius:3mm;padding:2.5mm 3mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bhkq{width:10mm;height:10mm;border-radius:50%;background:#c9a227;color:#fff;font:700 17pt/10mm 'Lexend',sans-serif;text-align:center;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bhkb{flex:1}.bhkb b{display:block;font:700 9pt 'Lexend',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#92400e}.bhkb span{font:500 12pt/1.4 'Lexend',sans-serif}
+.bhka,.bhka2{transform:rotate(180deg);font:600 8.5pt 'Lexend',sans-serif;color:#6b7280;align-self:flex-end;white-space:nowrap}
+.bsay{margin:2mm 0 3mm;break-inside:avoid}.bsayb{background:#f1f5f9;border:1px solid #cbd5e1;border-left:1.2mm solid #94a3b8;border-radius:2.4mm;padding:1.8mm 3mm;font:400 11.5pt/1.45 'Lexend',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bsayb b{display:block;font:700 9pt 'Lexend',sans-serif;color:#1f2756}
+.ppic.big{float:none;width:100%;margin:0 0 3mm}.ppic.big img{height:64mm}
+.bmatch{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 20mm;margin:1mm 0 2mm}.bml,.bmr{display:flex;align-items:center;gap:2mm;border:1.2px solid #94a3b8;border-radius:2mm;padding:1.6mm 2.4mm;font:400 11.5pt/1.35 'Lexend',sans-serif}.bml span{flex:1}.bmr span{flex:1}.bml i,.bmr i{width:2.8mm;height:2.8mm;border-radius:50%;background:#1f2756;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bnote{background:#fef9c3;border:1px solid #e5d27a;border-radius:1.5mm;padding:3mm 4mm;margin:1mm 0 2mm;box-shadow:1.2mm 1.2mm 0 #f3e8a6;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bnoteh b{font:700 9.5pt 'Lexend',sans-serif;color:#92400e}.bnote p{font:400 14pt/1.7 'Lexend',sans-serif;margin:1mm 0 0;letter-spacing:.02em;word-spacing:.15em}
+.bstones{position:relative;margin:1mm 0 2mm;height:66mm;border-radius:2.5mm;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bstph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bstn{position:absolute;transform:translate(-50%,-50%);background:#fff;border:.4mm solid #1f2937;border-radius:5mm;padding:1.2mm 3.4mm;font:700 11.5pt 'Lexend',sans-serif;color:#1f2937;box-shadow:0 .7mm 1.8mm rgba(0,0,0,.35);white-space:nowrap}
+.bsts,.bstf{position:absolute;bottom:2mm;font:700 9pt 'Lexend',sans-serif;font-style:normal;color:#fff;background:#166534;border-radius:1.2mm;padding:.5mm 2mm}.bsts{left:2mm}.bstf{right:2mm}
+.bwhunt{display:flex;gap:5mm;align-items:flex-start;margin-top:3mm}.bwhg{border-collapse:collapse;flex:none;width:auto!important;table-layout:fixed}.bwhg td{width:7mm!important;height:7mm;border:1px solid #cbd5e1;text-align:center;font:600 11.5pt 'Lexend',sans-serif;color:#1f2937;padding:0}.bwhl{display:flex;flex-direction:column;gap:1.6mm;font:400 11.5pt 'Lexend',sans-serif}.bwhl b{font:700 10pt 'Lexend',sans-serif;color:#1f2756}.bwhl span{display:flex;align-items:center;gap:1.5mm}
+.bfun{display:flex;gap:4.5mm;align-items:flex-start;margin-top:1mm}.bfunj{display:flex;flex-direction:column;gap:2mm;width:60mm;flex:none}.bfunj .bsay{margin:0}.bfunp{width:60mm;height:31mm;object-fit:cover;border-radius:2.5mm;display:block}.bfun .bwhunt{margin-top:0;gap:4mm}.bfun .bwhg td{width:6.2mm!important;height:6.2mm;font-size:10.5pt}.bfunj .bsayb span{display:block}.bhka2{display:block;text-align:right;margin-top:1mm}
+.bqstamp{display:flex;align-items:center;gap:2mm;margin-top:2mm;background:#fffbeb;border:1px dashed #c9a227;border-radius:2mm;padding:1.4mm 2.4mm;font:500 10.5pt/1.35 'Lexend',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qcred{font:400 8.5pt/1.45 'Lexend',sans-serif;color:#4b5563;margin:1mm 0 0;padding-left:4mm;columns:2;column-gap:8mm}.qcred li{break-inside:avoid;margin-bottom:.6mm}.qcred b{font-weight:600;color:#374151}
 th.pstr{border-left:1.1mm solid var(--sc)!important;color:var(--sc)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 :is(.bbook,.bguide) .bwh{background:#fff;color:#374151;border:1px solid #cbd5e1;border-radius:1mm;font-weight:600;padding:0 1.8mm 0 1mm}
 :is(.bbook,.bguide) .bformal{border-radius:1mm}
@@ -10434,7 +10468,7 @@ const pBlk = (sec, html) => `<div class="pblk" data-sec="${sec}">${html}</div>`;
 const pSec = (t, right) => `<div class="psec"><span>${t}</span>${right?`<span>${right}</span>`:''}</div>`;
 function pPassage(ps){
   const line = l => { if (isHeadLine(l)) return `<b>${pE(l)}</b>`; const sp=l.match(/^([A-Z][A-Z0-9 .']{1,30}):\s+(.*)$/); return sp?`<b>${pE(sp[1])}:</b> ${pE(sp[2])}`:pE(l); };
-  const pc=PIC[ps.id]&&picsOn()?PIC[ps.id]:null, fig=pc?`<figure class="ppic${PIC_FIT.has(ps.id)?' fit':''}"><img src="${picLocal(ps.id)}"${picPos(ps.id)} alt="" onerror="${picErr(ps.id,960,'this.parentNode.remove()')}"><figcaption>${pE(picCredit(pc))}</figcaption></figure>`:'';
+  const pc=PIC[ps.id]&&picsOn()?PIC[ps.id]:null, fig=pc?`<figure class="ppic${PIC_FIT.has(ps.id)?' fit':''}${B_QUEST?' big':''}"><img src="${picLocal(ps.id)}"${picPos(ps.id)} alt="" onerror="${picErr(ps.id,960,'this.parentNode.remove()')}"><figcaption>${pE(picCredit(pc))}</figcaption></figure>`:'';
   return `<div class="ppsg ${ps.type==='poem'?'poem':''}"><div class="ppsgh"><b>${pE(ps.title)}</b><span>${pE(ps.type||'')}</span></div>${fig}${ps.text.map(x=>`<p>${x.split('\n').map(line).join('<br>')}</p>`).join('')}</div>`;
 }
 /* One question on paper, and its answer for the memo */
@@ -10793,7 +10827,7 @@ const bSec = (k, title, right) => { const st=PRT.book&&SEC_STRAND[k]&&/class="ba
 const bKeep = h => `<div class="bkeep">${h}</div>`;
 const bDraw = (txt, cls='') => `<div class="bdraw ${cls}"><span>${bIc('🖍️')} ${txt}</span></div>`;
 const PLUME_HATS = ['grad','round','wizard','cap','beanie','party','chef','crown'];
-const bPlume = (tip, hat='grad', side='') => `<div class="bplume ${side}">${heronSVG(Object.assign({}, PLUME_LOOK, {hat}), 'bplh')}<div class="bbub2">${tip}</div></div>`;
+const bPlume = (tip, hat='grad', side='') => `<div class="bplume ${side}">${qPic('hero','bplh bplhp')}<div class="bbub2">${tip}</div></div>`;   // Plume is a real grey heron
 const bEarly = (body, title='Finished early?') => `<div class="bearly bopt">${bDood('star','beds')}<div class="beh">${bIc('🚀')}<b>${title}</b><small>Try this challenge</small></div>${body}</div>`;
 const MODEL_FOR = {about:'about', advert:'advert', story:'story', report:'report', letter:'letter', persuade:'persuade', describe:'describe', instr:'instr', recount:'recount', poem:'poem', diary:'diary', review:'review', news:'recount'};
 const DRAW_WRITE = new Set(['story','poem','acrostic','describe','advert','diary','recount','news','about','dialogue']);
@@ -10805,7 +10839,7 @@ function bOpener(w){ const y=YEAR[w-1], ps=PS(y.passage), sw=SPELL_WEEKS[w-1], l
     ...y.skills.filter(k=>!/^r-/.test(k)).slice(0,2).map(k=>['🧩',`learn about <b>${pSN(k).toLowerCase()}</b>`]),
     ['✍️',WCYCLE(w)==='revise'?`publish my <b>${pE(wNoun(WT(YEAR[w-2].write)))}</b>${LIGHT()>=2?'':', and a quick write'}`:`write ${/^[aeiou]/.test(wNoun(WT(y.write)))?'an':'a'} <b>${pE(wNoun(WT(y.write)))}</b>${WCYCLE(w)==='draft'?' (first draft)':''}`], bookListen(w)?['🎧',`listen to <b>${pE(li.title)}</b>`]:null, bookDraw(w)?['🎨','listen and draw']:null, o?['🎤',`give a talk: <b>${pE(o.title)}</b>`]:null, inqPhase(w)?['🧭',`inquiry: <b>${INQ_PH[inqPhase(w)].n.toLowerCase()}</b>`]:hatsWeek(w)?['🧠','think with the <b>Six Thinking Hats</b>']:null].filter(Boolean);
   return `<div class="bweek"><div class="bwtop">${bDood('star','bwd1')}${bDood('sparkle','bwd2')}${bDood('swirl','bwd3')}<div class="bwnum"><small>Week</small><b>${y.tw}</b></div><div class="bwtt"><small>Term ${y.term}${pRange(w)?' · '+pRange(w):''}</small><b>${pE(y.theme)}</b></div>${hdIcon(y.icon,'bwcart')}</div>
-    <div class="bwbody"><div class="bwgoals"><b>This week I will…</b><ul>${goals.map(([e,g])=>`<li>${bIc(e)}<span>${g}</span></li>`).join('')}</ul></div>${heronSVG(Object.assign({}, PLUME_LOOK, {hat:PLUME_HATS[w%PLUME_HATS.length]}), 'bwplume')}</div>${(h=>`<div class="bhabit">${bIc(h.ic)}<span><b>Habit of the week: ${pE(h.n)}.</b> ${pE(h.i)}</span></div>`)(habitOf(w))}</div>`;
+    <div class="bwbody"><div class="bwgoals"><b>This week I will…</b><ul>${goals.map(([e,g])=>`<li>${bIc(e)}<span>${g}</span></li>`).join('')}</ul></div>${heronSVG(Object.assign({}, PLUME_LOOK, {hat:PLUME_HATS[w%PLUME_HATS.length]}), 'bwplume')}</div>${(h=>`<div class="bhabit">${bIc(h.ic)}<span><b>Habit of the week: ${pE(h.n)}.</b> ${pE(h.i)}</span></div>`)(habitOf(w))}${QWK(w)&&QWK(w).hook?bHook(QWK(w).hook):''}</div>`;
 }
 /* How much a week is trimmed to fit its pages (set by pTermBuild while it fits each week). */
 let B_TRIM = 0;
@@ -10879,7 +10913,7 @@ function bGapWord(wd, pat){ const lw=wd.toLowerCase(), pl=String(pat).toLowerCas
   for (const p of patBits(pat)){ if (p.includes('-')){ const [x,y]=p.split('-'), re=new RegExp(`${x}([^aeiou])${y}$`); if (re.test(lw)) return lw.replace(re, (m0,c)=>`_${c}_`); }
     else if (p.length>=2 && lw.includes(p)){ const i=lw.indexOf(p); return lw.slice(0,i)+'_'.repeat(p.length)+lw.slice(i+p.length); } }
   const m=Math.floor(lw.length/2); return lw.slice(0,m-1)+'__'+lw.slice(m+1); }
-function bSpellWork(w, keys, guide){ const sw=SPELL_WEEKS[w-1], kind=SPELL_WORK[(YEAR[w-1].tw-1)%3], A=bActNext(); let body='', tot=0, key='';
+function bSpellWork(w, keys, guide){ if (QWK(w) && QUEST_STONES[w] && SPELL_WORK[(YEAR[w-1].tw-1)%3]==='abc') return bStonesAct(w, keys); const sw=SPELL_WEEKS[w-1], kind=SPELL_WORK[(YEAR[w-1].tw-1)%3], A=bActNext(); let body='', tot=0, key='';
   if (kind==='abc'){ const ws=shuffle(sw.words.map(x=>x[0])).slice(0,8); tot=ws.length; key=`<p>${[...ws].sort((a,b)=>a.localeCompare(b)).map(pE).join(', ')}</p>`;
     body=`<p class="pinst">Write these words in alphabetical order. <b class="pmkr">(1 mark each)</b></p><div class="pbank">${ws.map(x=>`<span>${pE(x)}</span>`).join('')}</div>`; }
   else if (kind==='gaps'){ const ws=shuffle(sw.words.slice()).slice(0,8); tot=ws.length; key=`<p>${ws.map(x=>pE(x[0])).join(', ')}</p>`;
@@ -10966,7 +11000,7 @@ function bRead(w, keys, guide){ const y=YEAR[w-1], ps=PS(y.passage), qs=readCore
   keys.push(pKeyBlock(`${A}: Reading, “${pE(ps.title)}”${F?` (${tot} marks, formal assessment: ${fKey('comp', w)}, Part A)`:''}`, r.k+(F?MARK_NOTE_F:MARK_NOTE)+`<p class="small"><b>Finished early</b> (bonus, not marked): own answer, with details from the text.</p>`));
   guide.push(`<div class="gscript">${bSec('deep','Talk about it: think deeper','discuss in class')}<ol class="gol">${dq.map(q=>`<li>${pClean(q)}</li>`).join('')}</ol><p class="small">Learners then make their own questions about the text: one <b>Find it</b> (the answer is in the text), one <b>Work it out</b> (use clues) and one <b>Judge it</b> (an opinion with a reason). Swap and answer.</p></div>`);
   B_LAB.read=A;
-  return pBlk('read', bSec('read',`${bActT(A)}Reading: ${pE(ps.title)}`, (F?bTotF(tot, pE(pCap(ps.type)), 'lang'):bTot(tot, pE(pCap(ps.type)), 'lang')))+`<p class="pinst">${F?'<b>Formal assessment: reading comprehension, Part A.</b> ':''}Read the text twice, then answer the questions.</p>${pPassage(ps)}${bKeyWords(ps)}${r.h}`)
+  return pBlk('read', bSec('read',`${bActT(A)}Reading: ${pE(ps.title)}`, (F?bTotF(tot, pE(pCap(ps.type)), 'lang'):bTot(tot, pE(pCap(ps.type)), 'lang')))+`<p class="pinst">${F?'<b>Formal assessment: reading comprehension, Part A.</b> ':''}Read the text twice, then answer the questions.</p>${QWK(w)&&QWK(w).before?bSay(QWK(w).before[0], `<span>${pE(QWK(w).before[1])}</span>`, 'bbefore'):''}${pPassage(ps)}${bKeyWords(ps)}${r.h}`)
     +(F?bVisual(w, keys)+bLangCheck(w, keys):'')
     +(isFormal('prep', w)?bPrepRead(w, keys):F||LIGHT()>=2?'':bTalk(w, keys))+(LIGHT()?'':bWordWork(w, keys))+(B_TRIM>=7?'':pBlk('read', bEarly(y.tw%2 ? `<p class="bep">${pE(tq?tq.s[0]:dq[0])} <small>(language book)</small></p>${pLines(3)}` : `<p class="bep">${DEEP_KIND(ps.type)==='story'?'Draw the most exciting moment in the text. Give your picture a title.':DEEP_KIND(ps.type)==='poem'?'Draw the picture the poem puts in your head. Label three things.':'Draw and label a picture of the most interesting thing you learnt.'}</p><div class="bdraw grow"></div>`)));
 }
@@ -10992,7 +11026,7 @@ const bFrRow = (p, s) => { p=String(p); s=String(s||'…'); const base=p.replace
 function bLesson(k, tip, short){ if (short && B_TRIM>=6) return `<p class="blq">${bIc('🧩')}<span><b>${pE(pNoEmoji(k.name))}:</b> ${pClean(k.learn.rule)}</span></p>`; return `<div class="blesson${short?' short':''}"><div class="blh">${bIc('🧩')}<b>${pE(pNoEmoji(k.name))}</b></div><div class="blg"><div class="blr">${pClean(k.learn.rule)}</div>${!short&&k.learn.ex&&k.learn.ex.length?`<div class="blx"><b>For example</b>${k.learn.ex.slice(0,3).map(e=>`<span>${pClean(e)}</span>`).join('')}</div>`:''}</div></div>${tip&&k.learn.tip?bPlume(pTip(k.learn.tip), 'grad', 'right'):''}`; }
 // Practice questions with different answers, so a set never asks for "simile" three times in a row
 const pickVaried = (cand, n) => { const seen=new Set(), out=[]; cand.forEach(q=>{ const a=JSON.stringify(q.answer).toLowerCase(); if (out.length<n && !seen.has(a)){ out.push(q); seen.add(a); } }); cand.forEach(q=>{ if (out.length<n && !out.includes(q)) out.push(q); }); return out.sort((a,b)=>cand.indexOf(a)-cand.indexOf(b)); };
-function bLang(w, keys){ const y=YEAR[w-1], sk=y.skills, A=bActNext(); B_LAB.lang=A; let n=1, tot=0; const hs=[], ks=[], gold=[]; const used=new Set(), edits=[], pfUsed=new Set(termWeeksBefore(w).flatMap(x=>PF_LOG[x]||[])), prevL=new Set([...pfUsed, ...termWeeksBefore(w).flatMap(x=>[...(LANG_USED[x]||[])])]); LANG_USED[w]=used;
+function bLang(w, keys){ if (QWK(w)&&QUEST_MATCH[w]) return bLangQuest(w, keys); const y=YEAR[w-1], sk=y.skills, A=bActNext(); B_LAB.lang=A; let n=1, tot=0; const hs=[], ks=[], gold=[]; const used=new Set(), edits=[], pfUsed=new Set(termWeeksBefore(w).flatMap(x=>PF_LOG[x]||[])), prevL=new Set([...pfUsed, ...termWeeksBefore(w).flatMap(x=>[...(LANG_USED[x]||[])])]); LANG_USED[w]=used;
   const NQ=LIGHT()>=2?4:B_TRIM>=3?5:6, full=B_TRIM>=8?0:B_TRIM>=4?1:B_TRIM>=1?2:9;
   sk.forEach((sid,i)=>{ const per=Math.max(1, Math.floor(NQ/sk.length)+(i<NQ%sk.length?1:0)), k=SK(sid), all0=pSkillQs(sid, Math.max(2, Math.ceil(per/2))+2).filter(q=>!q.passage), all=[...all0.filter(q=>!prevL.has(qKey(q))), ...all0.filter(q=>prevL.has(qKey(q)))], core=pickVaried([...all.filter(q=>q.lv===1), ...all.filter(q=>q.lv===2)], per), r=pQs(core, n, true); n+=core.length;
     const g=all.find(q=>q.lv===3); if (g) gold.push(g); core.forEach(q=>{ used.add(qKey(q)); if (q.type==='edit') edits.push(q); });
@@ -11003,11 +11037,12 @@ function bLang(w, keys){ const y=YEAR[w-1], sk=y.skills, A=bActNext(); B_LAB.lan
     if (!core.length){ tot+=2; ks.push(`<p class="pkh">${pE(pNoEmoji(k.name))}</p><p>${FB?FB[1]:'Two correct examples from the text, in full sentences (1 mark each).'}</p>`); }
     const prac=core.length?r.h:`<p class="pinst">${FB?FB[0]:`Go back to “${T}”.${k.out?` Show that ${pE(k.out.replace(/^I can /,'you can ').replace(/\.$/,''))}.`:''} Write two examples in full sentences.`} <b class="pmkr">(2 marks)</b></p>${pLines(3)}`;
     hs.push(`<div class="pblock2">${bLesson(k, i===0 && B_TRIM<2, i>=full)}${i>=full&&B_TRIM>=6?'':pSec(`Practise: ${pE(pNoEmoji(k.name))}`)}${prac}</div>`); if (core.length) ks.push(`<p class="pkh">${pE(pNoEmoji(k.name))}</p>${r.k}`); });
-  const pfAll=sk.includes('w-edit')?[]:pSkillQs('w-edit', 8).filter(q=>q.lv===2 && !q.passage), pf=[pfAll.find(q=>!pfUsed.has(qKey(q)))||pfAll[0]].filter(Boolean), pr=pQs(pf, n, true); n+=pf.length; PF_LOG[w]=[...pf, ...edits].map(qKey);
+  const pz=QWK(w)&&QWK(w).puz, pfAll=sk.includes('w-edit')||pz?[]:pSkillQs('w-edit', 8).filter(q=>q.lv===2 && !q.passage), pf=[pfAll.find(q=>!pfUsed.has(qKey(q)))||pfAll[0]].filter(Boolean), pr=pQs(pf, n, true); n+=pf.length; PF_LOG[w]=[...pf, ...edits].map(qKey);
   if (pf.length){ tot+=qTotal(pf); hs.push(`<div class="pblock2">${pSec('Proofread')}${pr.h}</div>`); ks.push(`<p class="pkh">Proofread</p>${pr.k}`); }
   const gq=B_TRIM>=7?[]:gold.slice(0,1), gr=pQs(gq, n); gq.forEach(q=>used.add(qKey(q)));
   keys.push(pKeyBlock(`${A}: Language`, ks.join('')+(gq.length?`<p class="pkh">Finished early (bonus, not marked)</p>${gr.k}`:'')));
-  return pBlk('gram', bSec('lang',`${bActT(A)}Language`, bTot(tot, pE(y.lang||''), 'lang'))+hs.join('')+(gq.length?bEarly(`<p class="bep">${bIc('🏆')} A gold-level question:</p>${gr.h}`):''));
+  if (pz) keys.push(pKeyBlock(`Crew puzzle: ${qPuzName(pz)}`, `<p>${pE(pz.key)}</p>`));
+  return pBlk('gram', bSec('lang',`${bActT(A)}Language`, bTot(tot, pE(y.lang||''), 'lang'))+hs.join('')+(gq.length?bEarly(`<p class="bep">${bIc('🏆')} A gold-level question:</p>${gr.h}`):''))+(pz?bCrewPuzzle(pz):'');
 }
 function bMap(w, keys){ const s=novelMap(w); if (!s) return ''; const M=MAPS[s.m], tot=mapMarks(s), A=bActNext(), src=s.src==='read'?'About the reading text':(novelWeek(w)?`About ${pE(novelWeek(w).n.title)}`:'About the term theme');
   keys.push(pKeyBlock(`${A}: ${M.n}, “${pE(s.t)}”`, `<p>Look for sensible ideas in the right places on the map (about ${tot}).${s.m==='circle'?' The frame says where the ideas came from.':''}</p>`));
@@ -11024,7 +11059,7 @@ function bListenDraw(w, guide){ const d=LISTEN_DRAW[w-1]; if (!d) return ''; con
 /* ----- Imagine: one short creative task a week about the week's text. Not marked. ----- */
 const bImagineHTML = (w, A) => { const m=IMG[w]; if (!m) return ''; const [t, p, kind]=m;
   const space = kind==='draw' ? '<div class="bdraw bimgd"></div>' : kind==='comic' ? `<div class="bimgc">${'<div></div>'.repeat(4)}</div>` : '';
-  return pBlk('imag', bKeep(bSec('idea', `${bActT(A)}Imagine: ${pE(t)}`, `${bWh(kind==='write'?'write':'book')}not marked`)+`<div class="bimgp">${bPlume(`${pE(p)} ${tlTag('create')}`, 'wizard')}</div>${space}`)); };
+  return pBlk('imag', bKeep(bSec('idea', `${bActT(A)}Imagine: ${pE(t)}`, `${bWh(kind==='write'?'write':'book')}not marked`)+`<div class="bimgp${space?' bglue':''}">${bPlume(`${pE(p)} ${tlTag('create')}`, 'wizard')}</div>${space}`)); };   // the task stays with its drawing space
 function bImagine(w, keys, guide){ const m=IMG[w]; if (!m) return ''; const A=bActNext(); B_LAB.imag=A;
   if (guide) guide.push(`<div class="gscript">${bSec('idea',`${A}: Imagine, ${pE(m[0])}`,'about 15 minutes · not marked')}<p class="small">${pE(m[1])} <i>Give learners a minute to think before they start, then let them share with a partner. Praise ideas that are original and use details from the text.</i></p></div>`);
   return bImagineHTML(w, A); }
@@ -11074,14 +11109,15 @@ const WPLAN = {
 const wtFor = (w, id) => { const y=YEAR[w-1], t=WT(id||y.write), o=(!id||id===y.write) && WPLAN[w]; if (!o) return t;
   return Object.assign({}, t, {plan:o.plan, frame:o.s, bank:o.bank, nodiag:true, checks:o.ck || (txt=>[['Has a title', /^\s*\S[^\n]{0,70}\n/.test(txt||'')], ['A paragraph for each part of the plan', String(txt||'').split(/\n\s*\n/).filter(x=>x.trim()).length>=3], ['Includes a fact with a number or a date', /\d/.test(txt||'')], [`Uses topic words (${o.wl})`, wCount(txt||'', o.words)>=2], ['Written as facts, not about yourself (no "I")', !/\bI\b/.test(txt||'')]])}); };
 const bBank = (id, bank) => { const f=bank?{bank}:WFRAME[id]; return f ? `<div class="bbankw"><b>${bIc('🧩')} Word bank</b>${f.bank.map(x=>`<span>${pE(x)}</span>`).join('')}</div>` : ''; };
-function bModel(m){ return `<div class="bmodel"><div class="bmodh">${bIc('⭐')}<b>A good example to aim for</b><small>${pE(m.type||m.title)}</small></div><div class="bmodg"><div class="bmodt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>p===''?'<p class="mstz"></p>':`<p>${pE(p)}</p>`).join('')}</div><div class="bmodn"><b>What makes it good</b><ul>${(m.notes||[]).slice(0,4).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`; }
+function bModel(m){
+  return `<div class="bmodel"><div class="bmodh">${bIc('⭐')}<b>${m.by?`${crewOf(m.by).n}'s example`:'A good example to aim for'}</b><small>${pE(m.type||m.title)}</small></div><div class="bmodg"><div class="bmodt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>p===''?'<p class="mstz"></p>':`<p>${pE(p)}</p>`).join('')}</div><div class="bmodn"><b>What makes it good</b><ul>${(m.notes||[]).slice(0,4).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`; }
 const gModel = m => `<div class="gscript">${bSec('model',`Model text: ${pE(m.title.toLowerCase())}`,'it is in the learner book: read it together')}<div class="bmodc"><div class="bmt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>p===''?'<p class="mstz"></p>':`<p>${pE(p)}</p>`).join('')}</div><div class="bmn"><b>Point out</b><ul>${(m.notes||[]).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`;
 function bPlanTable(t, w, diagOK){ const diag=diagOK && WRITE_DIAG[YEAR[w-1].write];
   if (BK()) return `<div class="bkeep ${diag?'bcols b55 bplanw':''}"><div><p class="bmini">${bIc('💡')} Plan it in your writing book</p>${bPlanT(t.plan.map(pE))}${diag?'<p class="small">You can draw the planner on the right in your writing book.</p>':''}</div>${diag?`<div class="pdiag">${WRITE_DIAG[YEAR[w-1].write]()}</div>`:''}</div>`;
   return `<div class="bkeep ${diag?'bcols b55 bplanw':''}"><div><p class="bmini">${bIc('💡')} Plan it</p>${diag?`${bPlanT(t.plan.map(pE))}`:`<table class="ptab pplan bplan bplan2">${Array.from({length:Math.ceil(t.plan.length/2)},(_,r)=>{ const a=t.plan[2*r], b=t.plan[2*r+1]; return `<tr><th>${pE(a)}</th><td${b?'':' colspan="3"'}></td>${b?`<th>${pE(b)}</th><td></td>`:''}</tr>`; }).join('')}</table>`}</div>${diag?`<div class="pdiag">${WRITE_DIAG[YEAR[w-1].write]()}</div>`:''}</div>`; }
 const bChecks = t => { try { return t.checks('', ['']).map(c=>c[0]); } catch(e){ return []; } };
 const bTick = xs => BK() ? `<ul class="bchk">${xs.map(c=>`<li>${bIc('✅')}<span>${c}</span></li>`).join('')}</ul>` : `<div class="pcheck">${xs.map(c=>`<span><span class="pbox"></span>${c}</span>`).join('')}</div>`;
-function bWrite(w, keys, guide){ const y=YEAR[w-1], t=wtFor(w), prompt=y.prompt||t.prompt, m=modelForW(w), cyc=WCYCLE(w), checks=bChecks(t).slice(0,5).map(pE);
+function bWrite(w, keys, guide){ const y=YEAR[w-1], t=wtFor(w), prompt=y.prompt||t.prompt, m=qModel(modelForW(w)), cyc=WCYCLE(w), checks=bChecks(t).slice(0,5).map(pE);
   const task=`<div class="bkeep"><div class="pxprompt"><b>Your task ${tlTag('create')}</b>${pE(prompt)}</div></div>`;
   if (cyc==='revise'){ const qw=LIGHT()<2, p=YEAR[w-2], t0=wtFor(w-1), A=bActNext(), B=qw?bActNext():'', qm=qwMin(t), c0=bChecks(t0).slice(0,5).map(pE), F=isFormal('write', w);   // Term 1 has no quick write
     B_LAB.write=qw?B:A; B_LAB.publish=A;
@@ -11280,8 +11316,276 @@ function bFriday(w, keys, guide){ const sw=SPELL_WEEKS[w-1], all=spellAll(sw), l
   keys.push(pKeyBlock(`${A}: Spelling test (${all.length} marks, formal assessment: spelling, grammar and punctuation)`, `<p>1 mark for each word spelt correctly. The words and sentences to read are in this week's teacher notes.</p>`));
   guide.push(`<div class="gscript">${bSec('test',`${A}: Spelling test. Read each word, the sentence, then the word again`,`${all.length} words`)}<ol class="pkeyl">${all.map(([wd,s])=>`<li><b>${pE(wd)}</b> · <i>${pE(s)}</i></li>`).join('')}</ol></div>`);
   return pBlk('spelltest', bKeep(bSec('test',`${bActT(A)}Spelling test`, bTotF(all.length, '', 'lang'))+`<p class="pinst">Number your page 1 to ${all.length}.</p>`))
-    +bLook(w)+(B_TRIM>=7?'':pBlk('spelltest', bEarly(`<p class="bep">How many words can you make from the letters in <b class="bbig">${pE(long.toUpperCase())}</b>? Each word needs at least 3 letters. Write them in your language book.</p>`)));
+    +bLook(w)+(QWK(w)&&QWK(w).joke?bFun(w, keys):'')+(B_TRIM>=7?'':pBlk('spelltest', bEarly(`<p class="bep">How many words can you make from the letters in <b class="bbig">${pE(long.toUpperCase())}</b>? Each word needs at least 3 letters. Write them in your language book.</p>`)));
 }
+/* ===== The quest look of the books: a photo quest map for each term, a crew of four Grade 5 characters, a riddle to open
+   every week, a question to talk about before reading, a crew puzzle in the language lesson and Thabo's joke on Friday.
+   It uses real photographs, not drawings, credited at the back of the learner book. It is switched on while the term books
+   are built (B_QUEST). Every puzzle is done in the book by circling, matching or joining, so no activity is split between
+   the book and an exercise book. ===== */
+let B_QUEST = false;
+const CREW = [
+  {id:'naledi', n:'Naledi', loves:'animals', pic:'m_puppies_sleep', bio:'Asks a hundred questions a day. Wants to be a vet one day.'},
+  {id:'thabo', n:'Thabo', loves:'soccer', pic:'pp_goal', bio:'Tells the worst jokes in Grade 5. Never misses a soccer game.'},
+  {id:'aisha', n:'Aisha', loves:'wild animals', pic:'m_chameleon', bio:'Draws every animal she sees, and chameleons are her favourite.'},
+  {id:'liam', n:'Liam', loves:'books', pic:'m_book_stack', bio:'Reads under the covers with a torch. Knows a fact about everything.'},
+];
+const crewOf = id => CREW.find(c=>c.id===id);
+/* a real photo; data-q lets the book list its credit at the back */
+const qPic = (id, cls='') => PIC[id] ? `<img class="${cls}" data-q="${id}" src="${picLocal(id)}"${picPos(id)} alt="${escH(PIC[id][3]||'')}">` : '';
+/* a crew member speaking */
+const bSay = (id, html, cls='') => `<div class="bsay ${cls}"><div class="bsayb"><b>${crewOf(id).n}</b>${html}</div></div>`;
+
+/* Each week of the year:
+   hook   the riddle on the week's first page: [who, riddle, answer]
+   before a question to talk about before reading: [who, question]
+   puz    the crew puzzle in the language lesson: who wrote the message, what to circle, the message, the answers,
+          and fix:1 when the circled words are mistakes to correct
+   joke   Thabo's joke in the Fun corner: [photo, joke, answer] */
+const QUEST_WEEKS = {
+ 1:{hook:['thabo','What has a lid and a handle, goes to school every day, but never learns a thing?','A lunchbox!'],
+    before:['naledi','Before you read, tell a partner: have you ever opened your lunchbox and found a surprise? What was it?'],
+    puz:{who:'thabo', fix:1, ask:'Circle the 5 words that need a capital letter.', text:'my gran packed vetkoek today. it is my favourite! i will share it with naledi on friday.', key:'my, it, i, naledi, friday'},
+    joke:['m_snail','What do you call a snail on a ship?','A snailor!']},
+ 2:{hook:['aisha','I stand as still as a statue, sometimes on one leg. I catch fish without a rod or a net. What am I?','A heron!'],
+    before:['liam','Before you read, tell a partner: what is the most patient animal you have ever watched? What was it doing?'],
+    puz:{who:'naledi', fix:1, ask:'Naledi forgot 4 commas. Circle the 4 words that need a comma after them.', text:'Gran and I saw herons ducks geese and a fish eagle at the vlei. A heron caught a fish shook it and swallowed it whole! I packed apples biscuits and juice for our picnic.', key:'herons, ducks, fish, apples (herons, ducks, geese and a fish eagle · caught a fish, shook it · apples, biscuits and juice)'},
+    joke:['m_owl_stare','What do you call an owl that does magic tricks?','Hoo-dini!']},
+ 3:{hook:['thabo','I have a ring but no finger, and a net but I never catch a fish. What am I?','A netball hoop!'],
+    before:['aisha','Before you read, tell a partner about a time you had to wait for your turn. How did it feel?'],
+    puz:{who:'liam', ask:'Circle the 5 adjectives (describing words) in Liam\'s message.', text:'I am reading a new book about a brave girl. She is clever and kind, and she has a loud laugh.', key:'new, brave, clever, kind, loud'},
+    joke:['m_trophy','What does the winner of a race lose?','Their breath!']},
+ 4:{hook:['liam','I come out at night without being called, and I am lost in the day without being stolen. What am I?','A star!'],
+    before:['naledi','Before you read, tell a partner one thing you already know about space, and one thing you want to find out.'],
+    puz:{who:'thabo', ask:'Circle the 5 words that start with a prefix (un-, mis- or re-).', text:'I was unhappy because I misplaced my soccer boots. I had to redo my bag and recheck my room. Then my sister found them, so I was not unlucky after all!', key:'unhappy, misplaced, redo, recheck, unlucky'},
+    joke:['m_rocket','What is an astronaut\'s favourite key on a computer?','The space bar!']},
+ 5:{hook:['naledi','What is black and white and read all over?','A newspaper!'],
+    before:['thabo','Before you read, look at the headline. Tell a partner what you think the learners did.'],
+    puz:{who:'aisha', ask:'Circle the subject (who or what the sentence is about) in each of Aisha\'s 4 sentences.', text:'Our class cleaned the park on Saturday. The rubbish filled ten bags. A duck swam past us. Mr Daniels gave everyone a sticker.', key:'Our class · The rubbish · A duck · Mr Daniels'},
+    joke:['w_fall','What did the river say to the sea?','Long time no sea!']},
+ 6:{hook:['thabo','I am tall when I am young, and short when I am old. What am I?','A candle!'],
+    before:['naledi','Before you read, tell a partner what your family does when the lights go out.'],
+    puz:{who:'liam', ask:'Two of Liam\'s sentences are in the passive voice. Circle them.', text:'The lights went out at six. The candles were lit by Mom. We played cards by torchlight. The last game was won by my little sister!', key:'The candles were lit by Mom. · The last game was won by my little sister!'},
+    joke:['m_candles','What did one candle say to the other candle?','Are you going out tonight?']},
+ 7:{hook:['aisha','I carry my house on my back, I am never in a hurry, and some of us live for more than 100 years. What am I?','A tortoise!'],
+    before:['thabo','Before you read, tell a partner: who would win a race, a hare or a tortoise? Why?'],
+    puz:{who:'naledi', fix:1, ask:'Circle the 4 verbs that do not agree with their subjects.', text:'My dog Bruno love the park. He run after every ball. The other dogs is scared of him, but he are very gentle.', key:'love → loves · run → runs · is → are · are → is'},
+    joke:['m_tortoise','What do you call a tortoise that takes photos of itself?','A shellfie!']},
+ 8:{hook:['liam','I have lines, but I am not a road. I have rhythm, but I am not a drum. What am I?','A poem!'],
+    before:['aisha','Before you read, picture a heron standing very still in the water. Tell a partner three words that describe it.'],
+    puz:{who:'thabo', ask:'Circle the 3 similes in Thabo\'s message.', text:'Our coach is as tough as nails, but she is kind. Yesterday I ran like a cheetah and scored a goal. The crowd roared like thunder!', key:'as tough as nails · like a cheetah · like thunder'},
+    joke:['m_bat','What is a bat\'s favourite part of school?','The alpha-bat!']},
+ 9:{hook:['naledi','I have scales, but I cannot weigh anything. I fall from a tree, and birds love me with peanut butter! What am I?','A pine cone!'],
+    before:['liam','Before you read, tell a partner which birds visit your garden or school. What do you think they eat?'],
+    puz:{who:'aisha', fix:1, ask:'Aisha\'s message is about yesterday. Circle the 4 verbs that should be in the past tense.', text:'Yesterday I go to the dam with my dad. We see a fish eagle. It catch a big fish and fly away with it!', key:'go → went · see → saw · catch → caught · fly → flew'},
+    joke:['m_rooster','Why did the rooster cross the road?','To prove he was not chicken!']},
+ 10:{hook:['liam','I fly without wings, and I cry without eyes. What am I?','A cloud!'],
+    before:['thabo','Before you read, tell a partner: where does rain come from, and where does it go after it falls?'],
+    puz:{who:'naledi', ask:'Circle the 5 words that mean the same as big.', text:'The vet showed me a huge dog with enormous paws. It lives on a gigantic farm with a massive barn and a large dam.', key:'huge, enormous, gigantic, massive, large'},
+    joke:['m_rain_window','What do you call it when it rains ducks and chickens?','Fowl weather!']},
+ 11:{hook:['thabo','Which word becomes shorter when you add two letters to it?','Short!'],
+    before:['liam','Before you read, tell a partner about a word you always find hard to spell. How do you remember it?'],
+    puz:{who:'aisha', ask:'Circle the 5 joining words (conjunctions).', text:'I wanted to draw a leopard, but I could not find one, so I went to the zoo. I drew one while it slept, and I drew its cub because it was very cute!', key:'but, so, while, and, because'},
+    joke:['m_giant_duck','What do you call a duck that gets top marks?','A wise quacker!']},
+ 12:{hook:['aisha','You can hear me but never see me, and I always arrive after the flash. What am I?','Thunder!'],
+    before:['naledi','Before you read, tell a partner what a Highveld storm sounds like. Make the sounds together!'],
+    puz:{who:'thabo', ask:'Circle the 5 sound words (onomatopoeia).', text:'Crash! Boom! The storm woke me up. The rain went pitter-patter, the wind went whoosh and my dog went woof!', key:'Crash, Boom, pitter-patter, whoosh, woof'},
+    joke:['m_broken_umbrella','What goes up when the rain comes down?','An umbrella!']},
+ 13:{hook:['naledi','What starts with T, ends with T and has T in it?','A teapot!'],
+    before:['aisha','Before you read, tell a partner how it feels to be new in a class. What helps a new person?'],
+    puz:{who:'liam', fix:1, ask:'Circle the 5 spelling mistakes in Liam\'s message.', text:'I was afrade of the spelling test, but I did not complane. My best freind helped me practise, and I beleive it worked. My teacher said my result was beautifull!', key:'afrade → afraid · complane → complain · freind → friend · beleive → believe · beautifull → beautiful'},
+    joke:['m_cat_keyboard','Why did the cat sit on the computer?','To keep an eye on the mouse!']},
+ 14:{hook:['thabo','What has to be broken before you can use it?','An egg!'],
+    before:['liam','Before you read, tell a partner about a dish that someone in your family makes best.'],
+    puz:{who:'naledi', fix:1, ask:'Circle the 5 spelling mistakes. Clue: each one breaks the rule "change y to i".', text:'Last Saturday I helped my gogo in the kitchen. I carryed the flour, and she hurryed to the stove. We made enough vetkoek for three familys! My little brother cryed when it was all gone, but he was the happyest boy at lunch.', key:'carryed → carried · hurryed → hurried · familys → families · cryed → cried · happyest → happiest'},
+    joke:['m_fried_eggs','Why did the egg hide?','It was a little chicken!']},
+ 15:{hook:['liam','What belongs to you, but other people use it more than you do?','Your name!'],
+    before:['thabo','Before you read, tell a partner one thing you know about Nelson Mandela.'],
+    puz:{who:'aisha', ask:'Circle the 5 collective nouns (words for a group).', text:'At the game reserve we saw a herd of elephants and a pride of lions. A flock of birds flew over a troop of baboons. Then a swarm of bees chased us back to the car!', key:'herd, pride, flock, troop, swarm'},
+    joke:['m_book_shelves','Why did the book join the police?','It wanted to go undercover!']},
+ 16:{hook:['naledi','What has a thumb and four fingers, but is not a hand?','A glove!'],
+    before:['aisha','Before you read, think of an older person you love. Tell a partner one thing their hands have done for you.'],
+    puz:{who:'liam', ask:'Circle the 3 metaphors in Liam\'s message.', text:'My gran is a walking dictionary. Her garden is a jungle of mielies and pumpkins. When she sings, her voice is a warm blanket.', key:'a walking dictionary · a jungle of mielies and pumpkins · a warm blanket'},
+    joke:['m_hedgehog','What did the hedgehog say to the cactus?','Is that you, Mom?']},
+ 17:{hook:['aisha','I have a trunk, but I am not an elephant, and I can live for more than 1 000 years. What am I?','A baobab tree!'],
+    before:['liam','Before you read, look at the title. How could a tree be upside down? Tell a partner your best guess.'],
+    puz:{who:'thabo', ask:'Circle the 5 words that compare (like taller or tallest).', text:'The baobab is older than my school. It is the biggest tree I have ever seen. Its trunk is wider than a car, and its fruit is tastier than sweets. It is the most amazing tree in Limpopo!', key:'older, biggest, wider, tastier, most amazing'},
+    joke:['m_giraffe_tongue','Why do giraffes take so long to say sorry?','It takes them ages to swallow their pride!']},
+ 18:{hook:['liam','Which invention lets you see right through a wall?','A window!'],
+    before:['aisha','Before you read, tell a partner about an invention you could not live without.'],
+    puz:{who:'naledi', fix:1, ask:'Circle the 4 words that need an apostrophe to show who owns something.', text:'Kabelos bike had a flat tyre. Thabos dad fixed it with Mrs Smiths pump. Now Kabelo rides to Liams house every day.', key:'Kabelos → Kabelo\'s · Thabos → Thabo\'s · Smiths → Smith\'s · Liams → Liam\'s'},
+    joke:['m_alarm_clock','Why did the boy throw his alarm clock out of the window?','He wanted to see time fly!']},
+ 19:{hook:['aisha','I have a stage but no steps, and a cast but no broken bones. What am I?','A play!'],
+    before:['naledi','Before you read, tell a partner the funniest excuse you have heard for missing homework.'],
+    puz:{who:'thabo', ask:'Circle the 4 joining words that make these complex sentences.', text:'I could not hand in my homework because my dog chewed it. Although I said sorry, my teacher was not happy. When I got home, I did it again. If the dog eats it this time, I give up!', key:'because, Although, When, If'},
+    joke:['m_dog_tilt','What do you call a dog that can tell the time?','A watchdog!']},
+ 20:{hook:['naledi','I stand by the road and talk to every driver, but I never say a word. What am I?','A billboard!'],
+    before:['thabo','Before you read, tell a partner about an advert you remember. Why do you think it stuck in your head?'],
+    puz:{who:'liam', ask:'Three of these sentences are opinions. Circle them.', text:'SuperCrunch cereal has 12 vitamins. It is the tastiest cereal in the world. A box costs R45. Everyone loves it! It is the best breakfast ever.', key:'It is the tastiest cereal in the world. · Everyone loves it! · It is the best breakfast ever.'},
+    joke:['m_icecream_drop','What is an ice cream\'s favourite day of the week?','Sundae!']},
+ 21:{hook:['liam','I am called the king of the jungle, but I do not live in a jungle at all. What am I?','A lion!'],
+    before:['naledi','Before you read, tell a partner a story you know where a small animal tricks a big one.'],
+    puz:{who:'aisha', ask:'Circle the 4 helping verbs.', text:'I am drawing a jackal for my project. I have finished its ears. Tomorrow I will colour its coat. My friends were watching me all morning!', key:'am (drawing) · have (finished) · will (colour) · were (watching)'},
+    joke:['m_lion_yawn','Why did the lion spit out the clown?','Because he tasted funny!']},
+ 22:{hook:['naledi','I have ears, but I cannot hear, and I grow tall in the sun. What am I?','A mielie!'],
+    before:['aisha','Before you read, tell a partner what a seed needs to grow.'],
+    puz:{who:'thabo', ask:'Circle the 5 pronouns.', text:'The bean in the jar grew two leaves. It looks happy. Liam laughed when he saw it, but I think he is jealous!', key:'It, he, it, I, he'},
+    joke:['m_paper_plane','What do you call a paper plane that will not fly?','Stationery!']},
+ 23:{hook:['liam','I have cities but no houses, forests but no trees, and rivers but no water. What am I?','A map!'],
+    before:['thabo','Before you read, tell a partner what you would do if you found an old map with an X on it.'],
+    puz:{who:'aisha', ask:'Aisha forgot the speech marks. Circle the 3 things that someone said.', text:'Look at this old map! shouted Liam. Is it real? asked Naledi. Let\'s dig at the X, said Thabo.', key:'“Look at this old map!” · “Is it real?” · “Let\'s dig at the X,”'},
+    joke:['m_octopus','How does an octopus go into battle?','Well armed!']},
+ 24:{hook:['thabo','I have three eyes, but I only open one at a time. When my red eye looks at you, you stop. What am I?','A robot!'],
+    before:['aisha','Before you read, tell a partner who helps to keep you safe on the way to school.'],
+    puz:{who:'naledi', ask:'Circle the 5 verbs (doing words).', text:'Every morning Mr Dube waves at us. He holds up his sign, and the cars stop. We cross the road and smile at him.', key:'waves, holds, stop, cross, smile'},
+    joke:['m_robot','What did the traffic light say to the car?','Don\'t look, I\'m changing!']},
+ 25:{hook:['aisha','You cannot see me, but you can see what I do. I can bend a tree, but I have no hands. What am I?','The wind!'],
+    before:['liam','Before you read, look outside. Tell a partner today\'s weather in three words.'],
+    puz:{who:'thabo', ask:'Circle the 4 verbs in the future tense.', text:'Tomorrow will be cold and windy. I will wear my thick jacket to soccer, and Gran will make soup. Maybe it will snow!', key:'will be · will wear · will make · will snow'},
+    joke:['m_snowman','What do you call a snowman in summer?','A puddle!']},
+ 26:{hook:['liam','I have a spine but no bones, and I can take you anywhere without moving. What am I?','A book!'],
+    before:['naledi','Before you read, tell a partner about the best book you read this term.'],
+    puz:{who:'aisha', ask:'Circle the one sentence that tells you what the whole message is about.', text:'This term, our class became a team of super readers. Liam read 42 books. Naledi read 30 books about animals. Even Thabo finished a whole joke book!', key:'This term, our class became a team of super readers.'},
+    joke:['m_cat_box','What do cats eat for breakfast?','Mice Krispies!']},
+ 27:{hook:['naledi','I was alive long, long ago. Now I am made of stone, and scientists dig me up. What am I?','A fossil!'],
+    before:['thabo','Before you read, tell a partner about the best school trip you have ever been on.'],
+    puz:{who:'liam', ask:'Scan Liam\'s message. Circle the place, the date, the time and the cost.', text:'Our trip to the Cradle of Humankind is on Tuesday 14 September. The bus leaves school at 07:30. Bring R50 for the museum shop, a hat and a packed lunch.', key:'place: the Cradle of Humankind · date: Tuesday 14 September · time: 07:30 · cost: R50'},
+    joke:['m_baboons','Why don\'t baboons play cards in the bush?','There are too many cheetahs!']},
+ 28:{hook:['aisha','Some nights I am round, some nights I am thin like a smile, and some nights I hide. What am I?','The moon!'],
+    before:['liam','Before you read, tell a partner why you think the moon shines at night.'],
+    puz:{who:'naledi', ask:'Circle the 4 interjections.', text:'Wow! The moon is so bright tonight. Oh no, I left my telescope at school! Hooray, Dad has binoculars. Shh, Kabelo is asleep.', key:'Wow, Oh no, Hooray, Shh'},
+    joke:['m_moon','How does the moon cut its hair?','Eclipse it!']},
+ 29:{hook:['thabo','What runs all the way around the field, but never moves?','The fence!'],
+    before:['naledi','Before you read, tell a partner which sports day race you would choose, and which one scares you.'],
+    puz:{who:'aisha', fix:1, ask:'Circle the 6 words that need a capital letter.', text:'on saturday I ran the 800 metres at sports day. my cousin zola cheered for me, and mr jacobs gave me a medal!', key:'on → On · saturday → Saturday · my → My · zola → Zola · mr → Mr · jacobs → Jacobs'},
+    joke:['m_rugby_balls','Why did the rugby ball quit the team?','It was tired of being kicked around!']},
+ 30:{hook:['aisha','I am one of the Big Five. I have a horn on my nose, but I cannot play a single note. What am I?','A rhino!'],
+    before:['liam','Before you read, name the Big Five with your partner. Which one would you most like to see?'],
+    puz:{who:'thabo', ask:'Circle the 3 idioms in Thabo\'s message.', text:'I was over the moon when we saw a leopard. Spotting it was not a piece of cake! Naledi let the cat out of the bag and told the whole class.', key:'over the moon · a piece of cake · let the cat out of the bag'},
+    joke:['m_zebras','What is black and white, black and white, black and white?','A zebra rolling down a hill!']},
+ 31:{hook:['liam','I light up summer nights, but I have no plug and no batteries. What am I?','A firefly!'],
+    before:['aisha','Before you read, tell a partner about something you have seen that glows in the dark.'],
+    puz:{who:'naledi', ask:'Circle the 4 pairs of opposites (antonyms).', text:'Some animals glow in the dark, but others hide in the light. Fireflies are small, but their glow looks big. Some glowing fish are fast, and some are slow. They live deep in the sea, far from the shallow beach.', key:'dark and light · small and big · fast and slow · deep and shallow'},
+    joke:['m_seal_flop','Where do seals go to watch films?','The dive-in!']},
+ 32:{hook:['naledi','I always wear a black-and-white suit, but I never go to a party. I cannot fly in the air, but I fly under the water! What am I?','A penguin!'],
+    before:['liam','Before you read, tell a partner what you know about penguins. Can penguins live in Africa?'],
+    puz:{who:'thabo', fix:1, ask:'Circle the 4 homophones that are used wrongly.', text:'We went to Boulders Beach to sea the penguins. There nests are under the bushes. I herd one bray like a donkey! It was the best weak of the holiday.', key:'sea → see · There → Their · herd → heard · weak → week'},
+    joke:['m_penguin_walk','What do penguins wear on their heads?','Ice caps!']},
+ 33:{hook:['thabo','I have a lid, but I am not a pot. I eat rubbish all day, but I never get a tummy ache. What am I?','A rubbish bin!'],
+    before:['aisha','Before you read, tell a partner three things your family throws away every day.'],
+    puz:{who:'naledi', fix:1, ask:'Circle the 4 verbs that do not agree with their subjects.', text:'Every Friday Mr Daniels collect the paper. Thabo sort the cans, and the girls carries the bottles. The bins is full by lunch time!', key:'collect → collects · sort → sorts · carries → carry · is → are'},
+    joke:['m_raccoon_bin','Why did the raccoon climb into the bin?','It heard the food was rubbish!']},
+ 34:{hook:['aisha','I fall from the sky, but I never get hurt. In the Kruger, the animals are happy when I come. What am I?','Rain!'],
+    before:['naledi','Before you read, tell a partner what animals in a game reserve might do on a very hot day.'],
+    puz:{who:'liam', fix:1, ask:'Circle the 4 times Liam used the wrong article (a or an).', text:'We saw a elephant, an lion and a ostrich in the Kruger. It was an hot day, but we had an umbrella!', key:'a elephant → an elephant · an lion → a lion · a ostrich → an ostrich · an hot → a hot (an umbrella is right)'},
+    joke:['m_cheetah_cub','Why can\'t a cheetah hide?','Because it is always spotted!']},
+ 35:{hook:['liam','I have wings, I breathe fire, and I only live in stories. What am I?','A dragon!'],
+    before:['thabo','Before you read, tell a partner how you choose a new book to read.'],
+    puz:{who:'aisha', ask:'Circle the 3 -ing words that are used as nouns (gerunds). Careful: one -ing word is a verb!', text:'Reading is my favourite hobby. I also love drawing and swimming. Right now I am reading a book about dragons.', key:'Reading, drawing, swimming (am reading is a verb)'},
+    joke:['m_volcano','What did the volcano say to its best friend?','I lava you!']},
+ 36:{hook:['naledi','I can jump higher than a car, and I have a big M on my bottom. What am I?','An impala!'],
+    before:['aisha','Before you read, tell a partner what a game ranger does.'],
+    puz:{who:'thabo', fix:1, ask:'Circle the 4 spelling mistakes. Clue: look at the word endings.', text:'Last Aprel we went to a game farm. We drove through a long tunnal and visited a hospitle for animals. I found a fossel near the river!', key:'Aprel → April · tunnal → tunnel · hospitle → hospital · fossel → fossil'},
+    joke:['m_pig_mud','What do you call a pig that does karate?','A pork chop!']},
+ 37:{hook:['aisha','I have eyes, but I cannot see, and I grow under the ground. What am I?','A potato!'],
+    before:['liam','Before you read, tell a partner what you would grow if your school had a vegetable garden.'],
+    puz:{who:'naledi', fix:1, ask:'Circle the 4 contractions that are missing an apostrophe.', text:'Our garden isnt big, but its full of spinach. We cant wait to pick it. Thabo says hes going to eat it all!', key:'isnt → isn\'t · its → it\'s · cant → can\'t · hes → he\'s'},
+    joke:['m_sunflowers','What kind of flower grows on your face?','Tulips! (Two lips!)']},
+ 38:{hook:['thabo','I am red and sweet, and I wear my seeds on the outside. What am I?','A strawberry!'],
+    before:['naledi','Before you read, tell a partner your favourite fruit. Can you name a fruit for every colour of the rainbow?'],
+    puz:{who:'liam', ask:'Circle the 5 order words.', text:'First, wash the fruit. Next, cut it into chunks. Then push the pieces onto a stick. After that, put the kebabs in the fridge. Finally, eat them!', key:'First, Next, Then, After that, Finally'},
+    joke:['m_doughnuts','Why did the doughnut go to the dentist?','It needed a filling!']},
+ 39:{hook:['liam','What goes up every year, but never comes down?','Your age! Hello, Grade 6!'],
+    before:['aisha','Before you read, tell a partner your best memory of Grade 5.'],
+    puz:{who:'naledi', title:"The crew's goodbye", fix:1, ask:'Circle the 4 mistakes in the crew\'s goodbye message.', text:'What a fantastik year! We red lots of books, we wrote storys and we laughed every day. Thank you for joining our quest. See you in grade 6!', key:'fantastik → fantastic · red → read · storys → stories · grade → Grade'},
+    joke:['m_panda_eat','Why do pandas love old films?','Because they are in black and white!']},
+};
+/* Week 1 (the baseline week) has a sentence match-up instead of the usual practice */
+const QUEST_MATCH = {1:[['Zanele opened her lunchbox','under the jacaranda tree.'],['A dozen heads','turned to look at her.'],["Priya's mum wrote a note",'in purple ink.'],['The two girls shared','the samoosas at break.'],['Fractions were the one thing','Zanele was always good at.']]};
+/* The weeks with ABC order: the photo the stepping stones sit on, and the place Plume crosses */
+const QUEST_STONES = {1:['w_vlei','the vlei'], 27:['jukskei','the Jukskei River'], 30:['w_pond','the pond'], 33:['rockpools','the rock pools'], 36:['w_swamp','the Okavango Delta'], 39:['w_fall','the river']};
+/* Who in the crew wrote each model text (the letters keep their own writers) */
+const QUEST_MODELS = {'m-about':'naledi', 'm-advert':'thabo', 'm-poster':'aisha', 'm-story':'liam', 'm-folk':'aisha', 'm-story2':'thabo', 'm-persuade':'naledi', 'm-report':'aisha', 'm-describe':'thabo', 'm-instr':'liam', 'm-recount':'liam', 'm-poem':'aisha', 'm-diary':'naledi', 'm-review':'liam', 'm-news':'naledi', 'm-story3':'liam', 'm-poem2':'naledi', 'm-advert2':'thabo', 'm-instr2':'liam', 'm-review2':'aisha', 'm-persuade2':'thabo'};
+const QUEST_MODEL_TEXT = {'m-about':["All About Me","Hello! My name is Naledi Mokoena, and I am ten years old. I live in Soweto with my mom, my gogo and my little brother, Kabelo, who copies everything I do. In my free time, I love looking after animals. Last holiday, I helped the vet next door feed six hungry puppies! Something surprising about me is that I can name every bird in our garden just by its call. I am proud of who I am, and I can't wait to make new friends this year."]};
+const QUEST_MODEL_SWAP = {'m-diary':[['Ayanda','Naledi']], 'm-news':[['By Lebo Khumalo','By Naledi Mokoena']]};
+const QWK = w => B_QUEST ? QUEST_WEEKS[w] : null;   // the week's quest extras, while the books are built
+/* the model text as the books show it: written by one of the crew */
+const qModel = m => { if (!B_QUEST || !m || !QUEST_MODELS[m.id]) return m; const sw=QUEST_MODEL_SWAP[m.id]||[];
+  return Object.assign({}, m, {by:QUEST_MODELS[m.id], text:QUEST_MODEL_TEXT[m.id]||m.text.map(p=>sw.reduce((s,[a,b])=>s.split(a).join(b), p))}); };
+/* the photo on each stop of the quest map: the week's reading photo, or a real photo instead of a diagram */
+const QMAP_PIC = {matchday:'sportsday', solarsystem:'m_moon', watercycle:'m_rain_window'};
+
+/* The term's quest map: a trail of photos, one stop a week, with a star to colour when the week is done */
+function bQuestMap(t){ const ws=YEAR.filter(y=>y.term===t);
+  const P=[[22,172],[66,172],[112,172],[158,172],[158,120],[112,120],[66,120],[22,120],[22,68],[66,68],[112,68],[158,68],[158,20],[100,20],[38,20]];
+  const star=`<svg class="qss" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.9 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="#fff" stroke="#1f2937" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+  const node=(i, pic, num, title, extra='', cls='')=>{ const [x,y]=P[i]; return `<div class="qs ${cls}" style="left:${x}mm;top:${y}mm"><div class="qsph">${qPic(pic)}</div>${num!=null?`<b class="qsn">${num}</b>${star}`:''}<span class="qst">${title}</span>${extra}</div>`; };
+  const stops=ws.map((y,i)=>{ const ps=PS(y.passage); return node(i+1, QMAP_PIC[ps.id]||ps.id, y.tw, pE(ps.title), y.tw===TEST_WEEK?'<em class="qtw">Test week</em>':''); }).join('');
+  const line='M22,172 L158,172 C178,172 178,120 158,120 L22,120 C2,120 2,68 22,68 L158,68 C178,68 178,20 158,20 L38,20';
+  return `<div class="qpage"><div class="qhead"><h2>My Term ${t} Quest</h2><p>Every week is a stop on your quest. When you finish a week, colour its star. Can you reach the medal?</p></div>
+    <div class="qtrail"><svg class="qline" viewBox="0 0 180 198" preserveAspectRatio="none" aria-hidden="true"><path d="${line}" fill="none" stroke="#efe4c6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#b08a3e" stroke-width=".8" stroke-dasharray="2 2.2" stroke-linecap="round"/></svg>
+      ${node(0, 'hero', null, 'Start here, with Plume', '', 'qstart')}${stops}${node(14, 'm_medal', null, t===3?'Grade 5 done!':`Term ${t} done!`, '', 'qend')}</div></div>`;
+}
+
+/* Meet the crew: the Grade 5s who go on the quest with you, and the things they love */
+function bCrewPage(){
+  return `<div class="qpage qcrew"><div class="qhead"><h2>Meet the crew</h2><p>These Grade 5s are on the quest with you. You will bump into them all through the book.</p></div>
+    <div class="qplm">${qPic('hero','qplmi')}<div><b>Plume the heron</b> is your guide. Like all herons, Plume is very patient, and will give you hints when you need them.</div></div>
+    <div class="qgrid">${CREW.map(c=>`<div class="qcrw">${qPic(c.pic,'qcp')}<div class="qcrt"><b>${c.n}</b><small>Loves ${pE(c.loves)}</small><p>${pE(c.bio)}</p></div></div>`).join('')}</div>
+    <div class="qme"><div class="qmec"><small>Draw yourself here</small></div><div><b>And you!</b><p>You are part of the crew now. Draw yourself in the frame.</p><div class="qmen">My name:</div><div class="qmen">I love:</div></div></div>
+    <div class="qtip">${bIc('⭐')}<span>Every week, look out for the crew: a riddle on the first page, a question before you read, a puzzle message to solve and Thabo's joke on Friday.</span></div></div>`;
+}
+
+/* The weekly riddle, with its answer upside down */
+const bHook = ([who, q, a]) => `<div class="bhook"><b class="bhkq">?</b><div class="bhkb"><b>${crewOf(who).n}'s riddle</b><span>${pE(q)}</span></div><div class="bhka">${pE(a)}</div></div>`;
+
+/* Draw a line from each start to its ending */
+function bMatchUp(pairs){ const R=shuffle(pairs.map((p,i)=>[p[1],i])), L=pairs.map((p,i)=>[p[0],i]);
+  return { h:`<div class="bmatch">${L.map(([s],i)=>`<div class="bml"><span>${pE(s)}</span><i></i></div><div class="bmr"><i></i><span>${pE(R[i][0])}</span></div>`).join('')}</div>`,
+    k:`<ol class="pkeyl">${pairs.map(p=>`<li>${pE(p[0])} ${pE(p[1])}</li>`).join('')}</ol>` }; }
+
+/* The crew puzzle: a message to circle in */
+const qPuzName = p => p.title || `${crewOf(p.who).n}'s message`;
+const bNote = p => `<div class="bnote"><div class="bnoteh"><b>${pE(qPuzName(p))}</b></div><p>${pE(p.text)}</p></div>`;
+const bCrewPuzzle = p => pBlk('gram', bKeep(bSec('lang', `Crew puzzle: ${p.fix?'Fix ':''}${pE(p.title?p.title.replace(/^The /,'the ')+' message':qPuzName(p))}`, `${bWh('book')}not marked`)+`<p class="pinst">${pE(p.ask)}</p>${bNote(p)}`));   // its own block, done in the book: the language practice before it is done in the language book
+const bPuzzle = (p, label='Puzzle') => `<div class="pblock2">${pSec(`${label}: ${p.fix?'Fix ':''}${pE(p.title?p.title.replace(/^The /,'the ')+' message':qPuzName(p))}`)}<p class="pinst">${pE(p.ask)}</p>${bNote(p)}</div>`;
+const kPuzzle = (p, label='Puzzle') => `<p class="pkh">${label}: ${pE(qPuzName(p))}</p><p>${pE(p.key)}</p>`;
+
+/* Stepping stones across a real photo: join the words in ABC order */
+function bStones(words, pic){ const ws=[...words], pos=[[12,66],[27,28],[36,70],[47,40],[58,77],[66,24],[77,50],[88,72]];   // % across and down the photo
+  const sorted=[...ws].sort((a,b)=>a.localeCompare(b)), mid=shuffle([1,2,3,4,5,6]), at=sorted.map((wd,i)=>[wd, pos[i===0?0:i===sorted.length-1?7:mid[i-1]]]);
+  return { h:`<div class="bstones">${qPic(pic,'bstph')}${at.map(([wd,[x,y]])=>`<span class="bstn" style="left:${x}%;top:${y}%">${pE(wd)}</span>`).join('')}<em class="bsts">Start</em><em class="bstf">Finish</em></div>`,
+    k:`<p>${sorted.map(pE).join(' → ')}</p>` }; }
+
+/* A small word search: the words go across or down */
+function bWordHunt(words, n=9){ const g=Array.from({length:n},()=>Array(n).fill('')), W=words.map(w=>w.toUpperCase()).sort((a,b)=>b.length-a.length), placed=[];
+  W.forEach(w=>{ for (let t=0; t<200; t++){ const d=Math.random()<.5, r=Math.floor(Math.random()*(d?n:n-w.length+1)), c=Math.floor(Math.random()*(d?n-w.length+1:n));
+      if ([...w].every((ch,i)=>{ const v=g[d?r:r+i][d?c+i:c]; return !v || v===ch; })){ [...w].forEach((ch,i)=>g[d?r:r+i][d?c+i:c]=ch); placed.push(w); break; } } });
+  const AB='ABCDEFGHIJKLMNOPRSTUVWY'; g.forEach(row=>row.forEach((v,i)=>{ if (!v) row[i]=AB[Math.floor(Math.random()*AB.length)]; }));
+  return { h:`<div class="bwhunt"><table class="bwhg">${g.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="bwhl"><b>Find these words:</b>${placed.map(w=>`<span>${bIc('🔎')}${w.toLowerCase()}</span>`).join('')}</div></div>`, words:placed }; }
+
+/* Week 1's language lesson: the lesson, a sentence match-up and a crew message */
+function bLangQuest(w, keys){ const y=YEAR[w-1], p=QWK(w).puz, A=bActNext(), k=SK(y.skills[0]); B_LAB.lang=A; LANG_USED[w]=new Set();
+  const m=bMatchUp(QUEST_MATCH[w]);
+  keys.push(pKeyBlock(`${A}: Language`, `<p class="pkh">Sentence match-up</p>${m.k}${kPuzzle(p, 'Puzzle 2')}`));
+  return pBlk('gram', bSec('lang',`${bActT(A)}Language: ${pE(pNoEmoji(k.name))}`, `${bWh('book')}${pE(y.lang||'')}`)
+    +`<div class="pblock2">${bLesson(k, false, false)}</div>`
+    +`<div class="pblock2">${pSec('Puzzle 1: Sentence match-up')}<p class="pinst">Draw a line from each start to its ending.</p>${m.h}</div>`
+    +bPuzzle(p, 'Puzzle 2')); }
+function bStonesAct(w, keys){ const sw=SPELL_WEEKS[w-1], [pic, place]=QUEST_STONES[w], A=bActNext(), ws=shuffle(sw.words.map(x=>x[0])).slice(0,8), s=bStones(ws, pic);
+  keys.push(pKeyBlock(`${A}: Stepping stones (ABC order)`, s.k));
+  return pBlk('spell', bKeep(bSec('spell',`${bActT(A)}Stepping stones: ABC order`, `${bWh('book')}not marked`)+`<p class="pinst">Help Plume cross ${pE(place)}. Join the stones in ABC order, from <b>a</b> to <b>z</b>.</p>${s.h}`)); }
+/* Friday's Fun corner: Thabo's joke with a photo, and a word search of the week's spelling words. It is not numbered: it is a treat, not another activity */
+function bFun(w, keys){ const [pic, q, a]=QWK(w).joke, ws=bWordHunt(shuffle(SPELL_WEEKS[w-1].words.map(x=>x[0]).filter(x=>x.length<=9)).slice(0,6));
+  keys.push(pKeyBlock('Fun corner (after the spelling test)', `<p>Word search: ${ws.words.map(x=>pE(x.toLowerCase())).join(', ')}. Joke: ${pE(a)}</p>`));
+  return pBlk('fun', bKeep(bSec('puzzle','Fun corner', `${bWh('book')}for everyone`)+`<div class="bfun"><div class="bfunj">${qPic(pic,'bfunp')}${bSay('thabo', `<span>${pE(q)}</span><span class="bhka2">${pE(a)}</span>`)}</div>${ws.h}</div>`)); }
+
+/* Picture credits at the back of the learner book: every photo outside the reading texts (those are credited under the picture) */
+const bQuestCredits = html => { const ids=[...new Set([...html.matchAll(/data-q="([^"]+)"/g)].map(m=>m[1]))].filter(id=>PIC[id]);
+  return pBlk('log', `<div class="qcredw">${bSec('check','Picture credits','Wikimedia Commons')}<p class="pinst">The photos in this book come from Wikimedia Commons. The photo with each reading text is credited under it. These are the others.</p><ul class="qcred">${ids.map(id=>`<li><b>${pE(PIC[id][3]||id)}:</b> ${pE(PIC[id][1])} · ${pE(PIC[id][2])}</li>`).join('')}</ul></div>`); };
+/* the credit for Plume's photo, on the covers */
+const plumeCredit = () => `Plume: ${pE(PIC.hero[1])} · ${pE(PIC.hero[2])} · Wikimedia Commons.`;
+
 function bWeek(w, guideOut){ const y=YEAR[w-1], keys=[], guide=[]; B_ACT={w:y.tw, n:0}; B_LAB={};
   let body;
   try { body=`${bOpener(w)}${bSpell(w, keys)}${bRead(w, keys, guide)}${bImagine(w, keys, guide)}${bLang(w, keys)}${inqPhase(w)?bInquiry(w, inqPhase(w), guide, keys):hatsWeek(w)?bHats(w, keys, guide):bookMap(w)?bMap(w, keys):''}${bookListen(w)?bListen(w, keys, guide):''}${bookDraw(w)?bListenDraw(w, guide):''}${bWrite(w, keys, guide)}${bOral(w, guide)}${isFormal('uoral', w)?bUnprepOral(w, keys, guide):''}${isFormal('unprep', w)?bUnprepRead(w, keys, guide):''}${(sp=>`${sp.sw?bSpellWork(w, keys, guide):''}${sp.rem?bRemember(w, keys):''}`)(LIGHT() ? (SPELL_WORK[(y.tw-1)%3]==='dict'||w<2 ? {sw:1} : {rem:1}) : {sw:1, rem:1})}${bFriday(w, keys, guide)}`; }
@@ -11298,7 +11602,7 @@ function bTalk(w, keys){ const ps=PS(YEAR[w-1].passage), A=bActNext();
   return pBlk('read', `<div class="btalk"><div class="btalkh">${bIc('🤝')}<b>${bActT(A)}Talk partner</b>${bIc(SIXC.collab[0])}${bIc(SIXC.comm[0])}<span class="btalkw">${bWh('book')}</span></div><p><b>1.</b> Read the first part of the text aloud to your partner, then swap. Tick for your partner<b class="pmkr"> (1 mark each)</b>:</p><div class="pcheck">${['Clear voice','Good speed','Expression','Pauses at full stops'].map(x=>`<span><span class="pbox"></span>${x}</span>`).join('')}</div><p><b>2.</b> ${pE(TALK_Q[DEEP_KIND(ps.type)]||TALK_Q.info)}</p></div>`); }
 function bLook(w){ const h=habitOf(w), items=['Spelling','Reading','Language','Writing', bookListen(w)?'Listening':'Listen and draw'];
   return `<div class="blook">${bSec('look','Look back','not marked: just for me')}<div class="blookg"><div><table class="bfaces"><tr>${items.map(x=>`<td><small>${x}</small><div>${bIc('😃')}${bIc('🙂')}${bIc('😐')}</div></td>`).join('')}</tr></table>
-    <div class="bhabq">${bIc(h.ic)}<span><b>${pE(h.n)}.</b> How did I show this habit this week? Tell your partner.</span></div></div>
+    <div class="bhabq">${bIc(h.ic)}<span><b>${pE(h.n)}.</b> How did I show this habit this week? Tell your partner.</span></div>${B_QUEST?`<div class="bqstamp">${bIc('⭐')}<span><b>Quest stop ${YEAR[w-1].tw} done!</b> Colour star ${YEAR[w-1].tw} on your quest map.</span></div>`:''}</div>
     <div class="bsticky"><small>${bIc('📌')} My wonder for the learning wall</small><span class="bstkt">Write one thing you still wonder about on a sticky note.</span></div></div></div>`; }
 const bWall = s => `<div class="bwall">${bIc('📌')}<span><b>For the learning wall:</b> ${s}</span></div>`;
 const bStickies = (n, label) => BK() ? `<div class="bstkn">${bIc('📌')}<span>Write ${n===1?'one idea':n===2?'two ideas':'three ideas'} on sticky notes: <b>${label}</b></span></div>` : `<div class="bstk">${Array.from({length:n},()=>`<div class="bsticky"><small>${label}</small>${pLines(2)}</div>`).join('')}</div>`;
@@ -11453,11 +11757,11 @@ function bExtWeek(w, ekeys){ const y=YEAR[w-1], sw=SPELL_WEEKS[w-1], ps=PS(y.pas
 /* ----- Covers and front pages ----- */
 function bCover(t, kind){ const ws=YEAR.filter(y=>y.term===t), pics=ws.map(y=>y.passage).filter(id=>PIC[id]).slice(0,6), sup=kind==='sup', ext=kind==='ext'||sup;
   return pSheet({kind:sup?'Support book':ext?'Extension book':'Learner book', info:`Term ${t} · ${pTermDates(t)}`, cls:'bbook bcover', sec:'cover',
-    body:`<div class="bcv">${heronSVG(Object.assign({}, PLUME_LOOK, {hat:sup?'round':ext?'wizard':'grad'}), 'bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>${sup?'Support book: help with the main activities':ext?'Extension book: challenges for when you finish early':pE(TERM_THEMES[t-1])}</span></div></div>
+    body:`<div class="bcv"><div class="bcvph">${qPic('hero')}</div><div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>${sup?'Support book: help with the main activities':ext?'Extension book: challenges for when you finish early':pE(TERM_THEMES[t-1])}</span></div></div>
       ${ext?`<div class="bcvicons">${ws.map(y=>hdIcon(y.icon)).join('')}</div>`:`<div class="bcvpics">${pics.map(id=>`<img src="${picLocal(id)}"${picPos(id)} alt="" onerror="this.remove()">`).join('')}</div>`}
       <div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>
       <div class="bcvfoot">${bDood('star','bcvd')}${bIc('📚')} Reading · ${bIc('✍️')} Writing · ${bIc('🎧')} Listening · ${bIc('🎤')} Speaking · ${bIc('🎨')} Drawing${bDood('heart','bcvd')}</div>
-      <p class="bcredit">Photos: Wikimedia Commons, credited under each picture. Plume, the icons and the doodles were drawn for this book.</p>`});
+      <p class="bcredit">${ext?`Photos: Wikimedia Commons, credited under each picture. ${plumeCredit()}`:'Photos: Wikimedia Commons. The photo with each reading text is credited under it, and all the others at the back of the book.'} The icons and doodles were drawn for this book.</p>`});
 }
 function bHello(){ return `<div class="bhello">${bPlume(`<b>Hi! I'm Plume.</b> This book is full of reading, writing, spelling, listening and drawing. Every week has the same parts, so you will always know what comes next. When you finish early, look for the ${bIc('🚀')} <b>Finished early?</b> boxes. Look out for these signs:`, 'grad')}
   <div class="bkeyrow"><span>The colour of each activity shows its skill:</span>${Object.entries(SKILLS).map(([k,n])=>`<span class="bkey bstr-${k}">${n}</span>`).join('')}</div><div class="blegend">${[['listen','Listening','Hear it twice, jot key words'],['draw','Listen and draw','Where? How many? What colour?'],['read','Reading','Read it twice, then answer'],...(LIGHT()?[]:[['words','Word work','Use the key words']]),['map','Thinking map','Copy it out, big'],LIGHT()>=2?['talk','Reading aloud','Read to your teacher']:['talk','Talk partner','Read aloud and talk'],['write','Writing','Plan, write, check'],['idea','Imagine','Dream up something new'],['spell','Spelling','New words to learn'],['lang','Language','Learn it, then practise it'],['rem','Remember?','Quick quiz. No looking back!'],['test','Spelling test','Every Friday'],['inq','Inquiry','Wonder, find out, share'],['hats','Thinking hats','Six ways to think'],['look','Look back','Think about my week']].map(([k,n,d])=>`<div class="b-${k} bstr-${SEC_STRAND[k]||'th'}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div><div class="bwhere"><b>Where do I write?</b> Every activity is done in one place, shown next to its title: ${bWh('lang')} ${bWh('write')} ${bWh('book')} In this book you only circle, tick, match and draw. In your exercise books, write the date, the activity number and the question numbers each time. For multiple choice, write the letter. For matching, write the number and its letter.</div><div class="bmarks"><b>Activities and marks.</b> Every activity has a number in the colour of its skill, like <i class="bactn bex bstr-rv">Activity 3.2</i> for reading. Most activities are practice, so they have no marks. Only <span class="bformal">Formal assessment</span> tasks are marked, and they show their total, like <b class="btot">Total: 25 marks</b>. ${bIc('🚀')} <b>Finished early?</b> boxes are bonus work, and <b>Look back</b> is just for you.</div><div class="blevels"><b>How deep is my thinking?</b> Every question has a label.<div>${TLV.map(L=>`<span>${tlTag(L.k)}<small>${TL_SAY[L.k]}</small></span>`).join('')}</div></div><div class="b6c"><b>Skills for life.</b> Every week you practise ${(n=>n.slice(0,-1).join(', ')+' and '+n[n.length-1])(Object.values(SIXC).map(([e,n])=>n.toLowerCase()))}.</div><div class="bhabit">${bIc('🧠')}<span><b>Habits of mind.</b> Each week has a habit, such as persisting or asking good questions. Look for it on the first page of the week, and think about it on Friday.</span></div></div>`; }
@@ -11470,7 +11774,7 @@ const bPages = (P, t, kind) => P.pages.map((h,i)=>pSheet({kind, cls:'bbook bpg'+
 let B_TERM=null;
 const qHash = x => { let h=5381; for (const c of String(x)) h=((h<<5)+h+c.charCodeAt(0))|0; return Math.abs(h); };
 const inTermThird = q => !B_TERM || qHash(qKeyAny(q))%3===B_TERM-1;
-function pTermDoc(t, seed){ seed=seed||((DB.bookSeed||{})[t])||t*1009; const was=B_TERM; B_TERM=t; try { return withSeed(seed, ()=>pTermBuild(t, seed)); } finally { B_TERM=was; } }
+function pTermDoc(t, seed){ seed=seed||((DB.bookSeed||{})[t])||t*1009; const was=B_TERM, wq=B_QUEST; B_TERM=t; B_QUEST=true; try { return withSeed(seed, ()=>pTermBuild(t, seed)); } finally { B_TERM=was; B_QUEST=wq; } }
 function pTermBuild(t, seed){
   // the jokes in a term's books run on from one book to the next, and each term starts on its own third of the list
   let JK=(t-1)*Math.floor(B_JOKES.length/3); const tPag=(h, w0, hd, ft, n0, o={})=>{ const r=bPaginate(h, w0, hd, ft, n0, Object.assign({}, o, {jk:JK})); JK=B_JK; return r; };
@@ -11490,9 +11794,11 @@ function pTermBuild(t, seed){
     fits.forEach(({P:Q})=>{ Object.entries(Q.weekPage).forEach(([k,v])=>P.weekPage[k]=P.pages.length+v); P.pages.push(...Q.pages); P.pageWeek.push(...Q.pageWeek); }); return P; };
   let fits, xfits, XP, sfits, SP; const rkeys=[], rguide=[], shead=bHead(t, 0, 'Support'); PRT.book=true;
   let RL, WP, hbox; try { hbox=bPageH(head, foot); const imgH=w=>{ if (!IMG[w]) return 0; const before=pBlk('read','<p>.</p>'); return bMeasureH(before+bImagineHTML(w, 'Activity 1.1'))-bMeasureH(before); };   // the task's height, with the gap above it
-    fits=fitFlow(bWeek, 8, w=>B_BUDGET*hbox*0.94+imgH(w), 0.2*hbox);
+    // the quest extras (riddle, bigger photo, puzzle, Fun corner) get room of their own, so the core work is trimmed exactly as much as before
+    const qRoom=w=>{ if (!B_QUEST) return 0; const L=B_TRIM; B_TRIM=0; try { const hq=q=>{ B_QUEST=q; B_TLC={}; return bMeasureH(withSeed(seed*31+w*977, ()=>bWeek(w, []))); }, h0=hq(false); return Math.max(0, hq(true)-h0); } finally { B_QUEST=true; B_TRIM=L; B_TLC=null; } };
+    fits=fitFlow(bWeek, 8, w=>B_BUDGET*hbox*0.94+imgH(w)+qRoom(w), 0.2*hbox);
     // the term review and the reading log follow straight on from the last week, so no paper is lost
-    const RV=withSeed(seed*7+t, ()=>bReview(t, rkeys, rguide)+bReadingLog());
+    const RV=withSeed(seed*7+t, ()=>bReview(t, rkeys, rguide)+bReadingLog()+bQuestCredits(fits.map(f=>f.h).join('')+bHello()+bQuestMap(t)+bCrewPage()));
     WP=tPag(fits.map(f=>f.h).join('')+RV, ws[0].w, head, foot, 3, {float:true, relabel:true});
     const ri=WP.pages.findIndex(h=>h.includes('class="breview"')); RL={pages:WP.pages.slice(ri)}; WP.weekPage[99]=ri; for (let i=ri+1; i<WP.pages.length; i++) WP.pageWeek[i]=0; if (!WP.pages[ri].includes('class="bwnum"') && WP.pages[ri].indexOf('class="breview"')<400) WP.pageWeek[ri]=0; Object.assign(R, WP.relabel); fits.forEach(f=>f.g=fixG(f.g));
     // extension book: the weeks flow on from each other, with nothing trimmed
@@ -11507,7 +11813,8 @@ function pTermBuild(t, seed){
     SP=tPag(sfits.map(f=>f.h).join(''), ws[0].w, shead, foot, 7); } finally { PRT.book=false; B_TRIM=0; B_TLC=null; B_CLS=''; }
   const gw=fits.flatMap(f=>f.g), ekeys=xfits.flatMap(f=>f.g);
   const goals=`<div class="bgoals">${bSec('check','My goals for this term', bWh('lang'))}<p class="pinst">On the first page of your language book, write three things you want to get better at this term, and three books you want to read.</p></div>`;
-  const P=join(tPag(`<div class="bfront">${bHello()}${goals}${bContents(t)}</div>`, ws[0].w, head, foot, 1), [{P:WP}]);
+  const qpage=h=>{ const Q=tPag(`<div class="bfront">${h}</div>`, ws[0].w, head, foot, 1); return {P:Object.assign(Q, {pageWeek:Q.pages.map(()=>0), weekPage:{}})}; };   // a page of its own
+  const P=join(tPag(`<div class="bfront">${bHello()}${goals}${bContents(t)}</div>`, ws[0].w, head, foot, 1), [qpage(bQuestMap(t)), qpage(bCrewPage()), {P:WP}]);
   const lvc={}; fits.forEach(f=>Object.entries(f.tlc||{}).forEach(([k,v])=>lvc[k]=(lvc[k]||0)+v));
   const tqs=(q=>q?buildTest(q).filter(x=>x.sec==='C'):[])(TESTS.find(x=>x.term===t && !x.check)), tlv={}; tqs.forEach(q=>{ const k=thinkLevel(q); tlv[k]=(tlv[k]||0)+1; });
   const E=join(tPag(`<div class="bfront">${bPlume('<b>You finished early? Brilliant!</b> Each week has about two pages of challenges. Do them in any order, and ask your teacher to check your work.', 'wizard', 'bintro')}${bContents(t, true)}</div>`, ws[0].w, xhead, foot, 2), [{P:XP}]);
@@ -11515,9 +11822,10 @@ function pTermBuild(t, seed){
   const book=bPages(P, t, 'Learner book'), xbook=bPages(E, t, 'Extension book'), sbook=bPages(S, t, 'Support book');
   const guide=gw.flatMap(({w, plan, guide, keys})=>{ const y=YEAR[w-1]; return [plan, pSheet({kind:"Teacher's guide", info:pWk(w), key:true, cls:'bguide', title:`Week ${y.tw}: scripts, discussion and answers`, sub:pE(y.theme),
     body:`${guide.join('')}<div class="psec"><span>Answers: learner book</span></div>${keys.join('')}`})]; });
-  const gcover=pSheet({kind:"Teacher's guide", info:`Term ${t} · ${pTermDates(t)}`, key:true, cls:'bbook bcover', body:`<div class="bcv">${heronSVG(Object.assign({}, PLUME_LOOK, {hat:'crown'}), 'bcvplume')}<div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>Teacher's guide</span></div></div>
-    <div class="pxprompt"><b>How to use this guide</b>The learner book is a textbook. Learners write in their language book or writing book, and each activity shows which one. Only circling, ticking, matching and drawing are done in the book itself. Marks appear only on formal assessments, which carry a Formal assessment badge. The Formal assessment page lists this term's tasks, weeks and weightings, and the mark sheet after it records each learner's marks. Writing runs over two weeks: model, plan and draft, then feedback, revise and publish. The extension book (quick finishers) and the support book (learners who need help) follow the same weeks. The term review and reading log are at the back of the learner book. After the weekly plans, scripts and answers, this guide has the answers for the review, extension and support books, the term test and memo, the oral sheets and the unseen reading texts.</div>
-    <div class="pxprompt"><b>A typical week</b><table class="ptab"><tr><th>Mon</th><td>Week opener, spelling list, read the text together</td></tr><tr><th>Tue</th><td>Reading questions; talk about the text; make your own questions</td></tr><tr><th>Wed</th><td>Language lesson and practice; thinking map</td></tr><tr><th>Thu</th><td>Listening; Listen and draw (odd weeks); thinking map, inquiry or thinking hats; model text and plan, or partner feedback</td></tr><tr><th>Fri</th><td>${LIGHT()>=2?'First draft, or revise and publish; Remember? or dictation':'First draft, or revise, publish and quick write; Remember?'}; spelling test; Look back and add wonders to the learning wall</td></tr></table></div>
+  const gcover=pSheet({kind:"Teacher's guide", info:`Term ${t} · ${pTermDates(t)}`, key:true, cls:'bbook bcover', body:`<div class="bcv"><div class="bcvph sm">${qPic('hero')}</div><div class="bcvt"><small>Grade 5 English</small><b>Term ${t}</b><span>Teacher's guide</span></div></div>
+    <div class="pxprompt"><b>How to use this guide</b>The learner book is a textbook. Learners write in their language book or writing book, and each activity shows which one. Only circling, ticking, matching and drawing are done in the book itself. Marks appear only on formal assessments, which carry a Formal assessment badge. The Formal assessment page lists this term's tasks, weeks and weightings, and the mark sheet after it records each learner's marks. Writing runs over two weeks: model, plan and draft, then feedback, revise and publish. The extension book (quick finishers) and the support book (learners who need help) follow the same weeks. The term review and reading log are at the back of the learner book. The learner book opens with a quest map (learners colour a star for each week they finish) and the crew: four characters who bring a riddle, a question, a puzzle and a joke every week. After the weekly plans, scripts and answers, this guide has the answers for the review, extension and support books, the term test and memo, the oral sheets and the unseen reading texts.</div>
+    <div class="pxprompt"><b>A typical week</b><table class="ptab"><tr><th>Mon</th><td>Week opener and riddle, spelling list, read the text together</td></tr><tr><th>Tue</th><td>Reading questions; talk about the text; make your own questions</td></tr><tr><th>Wed</th><td>Language lesson and practice; thinking map</td></tr><tr><th>Thu</th><td>Listening; Listen and draw (odd weeks); thinking map, inquiry or thinking hats; model text and plan, or partner feedback</td></tr><tr><th>Fri</th><td>${LIGHT()>=2?'First draft, or revise and publish; Remember? or dictation':'First draft, or revise, publish and quick write; Remember?'}; spelling test; Look back and the quest star; Fun corner</td></tr></table></div>
+    <p class="bcredit">${plumeCredit()}</p>
 `});
   const planner=pTermPlanner(t).sheets.map(s=>Object.assign(s,{key:true, h:s.h.replace('class="psheet','class="psheet pkey')}));
   const xkey=pSheet({kind:"Teacher's guide", info:`Term ${t} · Extension book`, key:true, cls:'bguide', title:'Extension book: answers', body:ekeys.join('')});
@@ -11549,14 +11857,14 @@ const B_JOKES = [
  ["What kind of tree fits in your hand?","A palm tree!"],["What has many keys but cannot open a door?","A piano!"],["Why are fish so clever?","Because they live in schools!"],
  ["What do you call a dog that does magic?","A labracadabrador!"],["How do you make the number one disappear?","Add a G and it's gone!"],["What did the pencil say to the paper?","Write on!"]
 ,
- ["What has to be broken before you can use it?", "An egg!"],["What has one eye but cannot see?", "A needle!"],["What can you catch but never throw?", "A cold!"],["What goes up but never comes down?", "Your age!"],
- ["What has a thumb and four fingers but is not alive?", "A glove!"],["What is full of words but never says a thing?", "A book!"],["Which building has the most stories?", "The library!"],["Why did the cow cross the road?", "To get to the udder side!"],
+ ["What has one eye but cannot see?", "A needle!"],["What can you catch but never throw?", "A cold!"],
+ ["What is full of words but never says a thing?", "A book!"],["Which building has the most stories?", "The library!"],["Why did the cow cross the road?", "To get to the udder side!"],
  ["What do you call a sleeping bull?", "A bulldozer!"],["Why don't eggs tell jokes?", "They would crack each other up!"],["What did the ocean say to the beach?", "Nothing. It just waved!"],["Why did the golfer bring two pairs of trousers?", "In case he got a hole in one!"],
- ["Why did the scarecrow win a prize?", "Because he was outstanding in his field!"],["What has four wheels and flies?", "A rubbish truck!"],["What starts with T, ends with T and has T in it?", "A teapot!"],["Which word becomes shorter when you add two letters to it?", "Short!"],
+ ["Why did the scarecrow win a prize?", "Because he was outstanding in his field!"],["What has four wheels and flies?", "A rubbish truck!"],
  ["What has a head and a tail but no body?", "A coin!"],["What kind of band never plays any music?", "A rubber band!"],["Why did the computer go to the doctor?", "It had a virus!"],["What do you call a train that sneezes?", "An achoo-choo train!"],
  ["What do you call a fake noodle?", "An impasta!"],["What did the big flower say to the little flower?", "Hi, bud!"],["What do you call a bear in the rain?", "A drizzly bear!"],["Why did the music teacher need a ladder?", "To reach the high notes!"],
  ["What has lots of teeth but cannot bite?", "A comb!"],["What can travel around the world while staying in a corner?", "A stamp!"],["What has four legs but cannot walk?", "A table!"],["What kind of room has no doors or windows?", "A mushroom!"],
- ["Why did the boy take a ladder to school?", "He wanted to go to high school!"],["What is black and white and read all over?", "A newspaper!"],["How does a penguin build its house?", "Igloos it together!"],["Why do bees have sticky hair?", "Because they use honeycombs!"],
+ ["Why did the boy take a ladder to school?", "He wanted to go to high school!"],["How does a penguin build its house?", "Igloos it together!"],["Why do bees have sticky hair?", "Because they use honeycombs!"],
  ["What do you call an alligator in a vest?", "An investigator!"],["Why was the broom late?", "It over-swept!"],["What do you call a lazy kangaroo?", "A pouch potato!"],["What did zero say to eight?", "Nice belt!"],
  ["Why did the banana go to the doctor?", "It wasn't peeling well!"],["What is a cat's favourite colour?", "Purr-ple!"],["Why are ghosts bad at telling lies?", "You can see right through them!"],["Why did the elephant paint its toenails red?", "So it could hide in the strawberry patch!"],
  ["What do you call a dinosaur that knows lots of words?", "A thesaurus!"],["What kind of key opens a banana?", "A monkey!"],["What did the left eye say to the right eye?", "Between you and me, something smells!"],["What is full of holes but still holds water?", "A sponge!"],
@@ -11565,7 +11873,7 @@ const B_JOKES = [
  ["Which letter of the alphabet is a drink?", "T!"],["Which letter of the alphabet is full of water?", "C!"],["Which letter of the alphabet is a vegetable?", "P!"],["Which is the strongest day of the week?", "Sunday. The rest are weekdays!"],
  ["Why do some birds fly to warmer places in winter?", "Because it is too far to walk!"],["What do you call a boomerang that does not come back?", "A stick!"],["What did one plate say to the other plate?", "Lunch is on me!"],["What do you call a cow on a trampoline?", "A milkshake!"],
  ["Why did the picture go to jail?", "Because it was framed!"],["What do you call a rabbit that tells jokes?", "A funny bunny!"],["Why was the calendar so worried?", "Its days were numbered!"],["Why don't oysters share their pearls?", "Because they are shellfish!"],
- ["What does a house wear?", "Address!"],["What has a ring but no finger?", "A telephone!"],["What has one head, one foot and four legs?", "A bed!"],["Why was six afraid of seven?", "Because seven eight nine!"],
+ ["What does a house wear?", "Address!"],["What has one head, one foot and four legs?", "A bed!"],["Why was six afraid of seven?", "Because seven eight nine!"],
  ["Why did the bird go to hospital?", "To get tweetment!"],["What do you call a crocodile at the North Pole?", "Lost!"],["Which side of a lion has the most hair?", "The outside!"],["What is the best time to go to the dentist?", "Tooth-hurty! (2:30)"],
  ["What gets bigger the more you take away from it?", "A hole!"],["What can you hold without ever touching it?", "Your breath!"],["What do you call a bee that cannot make up its mind?", "A maybe!"],["Why did the zebra cross the road?", "Because it was a zebra crossing!"],
  ["What starts with E, ends with E and has only one letter in it?", "An envelope!"],["Which two words have thousands of letters in them?", "Post office!"],["Why is the letter E so important?", "Because it is the start of everything!"],["What do you call a dog that loves bubble baths?", "A shampoodle!"],
