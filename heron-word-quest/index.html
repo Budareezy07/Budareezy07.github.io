@@ -11357,7 +11357,7 @@ const QUEST_WEEKS = {
     joke:['m_trophy','What does the winner of a race lose?','Their breath!']},
  4:{hook:['liam','I come out at night without being called, and I am lost in the day without being stolen. What am I?','A star!'],
     before:['naledi','Before you read, tell a partner one thing you already know about space, and one thing you want to find out.'],
-    puz:{who:'thabo', ask:'Circle the 5 words that start with a prefix (un-, mis- or re-).', text:'I was unhappy because I misplaced my soccer boots. I had to redo my bag and recheck my room. Then my sister found them, so I was not unlucky after all!', key:'unhappy, misplaced, redo, recheck, unlucky'},
+    puz:{who:'thabo', ask:'Circle the 5 words that start with a prefix (un-, mis- or re-).', text:'I was unhappy because I misplaced my soccer boots. I had to repack my bag and recheck my room. Then my sister found them, so I was not unlucky after all!', key:'unhappy, misplaced, repack, recheck, unlucky'},
     joke:['m_rocket','What is an astronaut\'s favourite key on a computer?','The space bar!']},
  5:{hook:['naledi','What is black and white and read all over?','A newspaper!'],
     before:['thabo','Before you read, look at the headline. Tell a partner what you think the learners did.'],
@@ -11382,7 +11382,7 @@ const QUEST_WEEKS = {
  10:{hook:['liam','I fly without wings, and I cry without eyes. What am I?','A cloud!'],
     before:['thabo','Before you read, tell a partner: where does rain come from, and where does it go after it falls?'],
     puz:{who:'naledi', ask:'Circle the 5 words that mean the same as big.', text:'The vet showed me a huge dog with enormous paws. It lives on a gigantic farm with a massive barn and a large dam.', key:'huge, enormous, gigantic, massive, large'},
-    joke:['m_rain_window','What do you call it when it rains ducks and chickens?','Fowl weather!']},
+    joke:['m_ducklings','What do you call it when it rains ducks and chickens?','Fowl weather!']},
  11:{hook:['thabo','Which word becomes shorter when you add two letters to it?','Short!'],
     before:['liam','Before you read, tell a partner about a word you always find hard to spell. How do you remember it?'],
     puz:{who:'aisha', ask:'Circle the 5 joining words (conjunctions).', text:'I wanted to draw a leopard, but I could not find one, so I went to the zoo. I drew one while it slept, and I drew its cub because it was very cute!', key:'but, so, while, and, because'},
@@ -11465,7 +11465,7 @@ const QUEST_WEEKS = {
     joke:['m_zebras','What is black and white, black and white, black and white?','A zebra rolling down a hill!']},
  31:{hook:['liam','I light up summer nights, but I have no plug and no batteries. What am I?','A firefly!'],
     before:['aisha','Before you read, tell a partner about something you have seen that glows in the dark.'],
-    puz:{who:'naledi', ask:'Circle the 4 pairs of opposites (antonyms).', text:'Some animals glow in the dark, but others hide in the light. Fireflies are small, but their glow looks big. Some glowing fish are fast, and some are slow. They live deep in the sea, far from the shallow beach.', key:'dark and light · small and big · fast and slow · deep and shallow'},
+    puz:{who:'naledi', ask:'Circle the 4 pairs of opposites (antonyms).', text:'Some animals glow in the dark, but others hide in the light. Fireflies are small, but their glow looks big. Some glowing fish are fast, and some are slow. They live deep in the sea, far from the shallow water.', key:'dark and light · small and big · fast and slow · deep and shallow'},
     joke:['m_seal_flop','Where do seals go to watch films?','The dive-in!']},
  32:{hook:['naledi','I always wear a black-and-white suit, but I never go to a party. I cannot fly in the air, but I fly under the water! What am I?','A penguin!'],
     before:['liam','Before you read, tell a partner what you know about penguins. Can penguins live in Africa?'],
@@ -11486,7 +11486,7 @@ const QUEST_WEEKS = {
  36:{hook:['naledi','I can jump higher than a car, and I have a big M on my bottom. What am I?','An impala!'],
     before:['aisha','Before you read, tell a partner what a game ranger does.'],
     puz:{who:'thabo', fix:1, ask:'Circle the 4 spelling mistakes. Clue: look at the word endings.', text:'Last Aprel we went to a game farm. We drove through a long tunnal and visited a hospitle for animals. I found a fossel near the river!', key:'Aprel → April · tunnal → tunnel · hospitle → hospital · fossel → fossil'},
-    joke:['m_pig_mud','What do you call a pig that does karate?','A pork chop!']},
+    joke:['m_cow_face','Where do cows go on a Saturday night?','To the moo-vies!']},
  37:{hook:['aisha','I have eyes, but I cannot see, and I grow under the ground. What am I?','A potato!'],
     before:['liam','Before you read, tell a partner what you would grow if your school had a vegetable garden.'],
     puz:{who:'naledi', fix:1, ask:'Circle the 4 contractions that are missing an apostrophe.', text:'Our garden isnt big, but its full of spinach. We cant wait to pick it. Thabo says hes going to eat it all!', key:'isnt → isn\'t · its → it\'s · cant → can\'t · hes → he\'s'},
@@ -11558,17 +11558,20 @@ function bStones(words, pic){ const ws=[...words], pos=[[12,66],[27,28],[36,70],
     k:`<p>${sorted.map(pE).join(' → ')}</p>` }; }
 
 /* A small word search: the words go across or down */
-function bWordHunt(words, n=9){ const g=Array.from({length:n},()=>Array(n).fill('')), W=words.map(w=>w.toUpperCase()).sort((a,b)=>b.length-a.length), placed=[];
-  W.forEach(w=>{ for (let t=0; t<200; t++){ const d=Math.random()<.5, r=Math.floor(Math.random()*(d?n:n-w.length+1)), c=Math.floor(Math.random()*(d?n-w.length+1:n));
-      if ([...w].every((ch,i)=>{ const v=g[d?r:r+i][d?c+i:c]; return !v || v===ch; })){ [...w].forEach((ch,i)=>g[d?r:r+i][d?c+i:c]=ch); placed.push(w); break; } } });
-  const AB='ABCDEFGHIJKLMNOPRSTUVWY'; g.forEach(row=>row.forEach((v,i)=>{ if (!v) row[i]=AB[Math.floor(Math.random()*AB.length)]; }));
+function bWordHunt(words, n=9){ const W=words.map(w=>w.toUpperCase()).sort((a,b)=>b.length-a.length), AB='ABCDEFGHIJKLMNOPRSTUVWY'; let g, placed, clean=false;
+  for (let tries=0; tries<80; tries++){ g=Array.from({length:n},()=>Array(n).fill('')); placed=[]; const cells=[];
+    W.forEach(w=>{ for (let t=0; t<200; t++){ const d=Math.random()<.5, r=Math.floor(Math.random()*(d?n:n-w.length+1)), c=Math.floor(Math.random()*(d?n-w.length+1:n));
+        if ([...w].every((ch,i)=>{ const v=g[d?r:r+i][d?c+i:c]; return !v || v===ch; })){ const own=new Set(); [...w].forEach((ch,i)=>{ g[d?r:r+i][d?c+i:c]=ch; own.add((d?r:r+i)*n+(d?c+i:c)); }); cells.push(own); placed.push(w); break; } } });
+    g.forEach(row=>row.forEach((v,i)=>{ if (!v) row[i]=AB[Math.floor(Math.random()*AB.length)]; }));
+    if (wsClean(g, cells, AB)){ clean=true; break; } }
+  if (!clean) WS_FAIL++;
   return { h:`<div class="bwhunt"><table class="bwhg">${g.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="bwhl"><b>Find these words:</b>${placed.map(w=>`<span>${bIc('🔎')}${w.toLowerCase()}</span>`).join('')}</div></div>`, words:placed }; }
 
 /* Week 1's language lesson: the lesson, a sentence match-up and a crew message */
 function bLangQuest(w, keys){ const y=YEAR[w-1], p=QWK(w).puz, A=bActNext(), k=SK(y.skills[0]); B_LAB.lang=A; LANG_USED[w]=new Set();
   const m=bMatchUp(QUEST_MATCH[w]);
   keys.push(pKeyBlock(`${A}: Language`, `<p class="pkh">Sentence match-up</p>${m.k}${kPuzzle(p, 'Puzzle 2')}`));
-  return pBlk('gram', bSec('lang',`${bActT(A)}Language: ${pE(pNoEmoji(k.name))}`, `${bWh('book')}${pE(y.lang||'')}`)
+  return pBlk('gram', bSec('lang',`${bActT(A)}Language: ${pE(pNoEmoji(k.name))}`, `${bWh('book')}not marked`)
     +`<div class="pblock2">${bLesson(k, false, false)}</div>`
     +`<div class="pblock2">${pSec('Puzzle 1: Sentence match-up')}<p class="pinst">Draw a line from each start to its ending.</p>${m.h}</div>`
     +bPuzzle(p, 'Puzzle 2')); }
@@ -11709,15 +11712,34 @@ function gCaps(t, lv, tl){ const ws=YEAR.filter(y=>y.term===t), pct=(c,k)=>{ con
 }
 
 /* ----- One week of the extension book ----- */
+/* A word search must never hide a rude or hurtful word in its letters, in any direction (English, Afrikaans and isiZulu).
+   The random letters that make one are drawn again; if the hidden words themselves line up into one, the words are placed again.
+   A bad word that is just part of one real spelling word (like ASS in CLASS) is fine. */
+const WS_BAD = ['ASS','ARSE','BUM','BUTT','TIT','TITS','BOOB','DICK','COCK','CUNT','FUCK','FUK','FOK','SHIT','PISS','POO','POOP','PEE','WEE','FART','CRAP','DAMN','HELL','SLUT','HOE','WHORE','TWAT','WANK','PORN','NUDE','RAPE','KILL','DIE','DEAD','GUN','NAZI','NIG','FAG','GAY','HOMO','SUCK','BITCH','SPUNK','CUM','JIZZ','PUBE','PENIS','ANUS','ANAL','DRUG','BEER',
+  'POES','KAK','DOOS','GAT','NAAI','PIEL','TIET','MOER','KAFFIR','KAFIR','KAFFER','HOTNOT','NYO','SUNU','MSUNU','PIMP','DUMB','IDIOT','FAT','UGLY','HATE','STUPID'];
+let WS_FAIL = 0;   // grids that could not be made clean (must stay 0; the tests check it)
+const wsFind = (g, words) => { const n=g.length, D=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]], out=[];
+  for (const w of WS_BAD) for (const [dr,dc] of D) for (let r=0;r<n;r++) for (let c=0;c<n;c++){ const cells=[]; let ok=true;
+    for (let i=0;i<w.length;i++){ const rr=r+dr*i, cc=c+dc*i; if (rr<0||cc<0||rr>=n||cc>=n||g[rr][cc]!==w[i]){ ok=false; break; } cells.push(rr*n+cc); }
+    if (ok && !words.some(ws=>cells.every(x=>ws.has(x)))) out.push(cells); }
+  return out; };
+/* clean the random letters; false when the hidden words themselves make a bad word, so the grid must be made again */
+function wsClean(g, words, AB){ const n=g.length, fixed=new Set(words.flatMap(ws=>[...ws]));
+  for (let round=0; round<500; round++){ const bad=wsFind(g, words); if (!bad.length) return true;
+    const redo=new Set(bad.flatMap(cells=>cells.filter(x=>!fixed.has(x)))); if (!redo.size) return false;
+    redo.forEach(x=>{ g[Math.floor(x/n)][x%n]=AB[Math.floor(Math.random()*AB.length)]; }); }
+  return false; }
 function bWordSearch(words, size=12){
-  const W=uniq(words.map(x=>String(x).toUpperCase().replace(/[^A-Z]/g,''))).filter(x=>x.length>=3 && x.length<=size).slice(0,9), g=Array.from({length:size},()=>Array(size).fill('')), placed=[];
-  const dirs=[[0,1],[1,0],[1,1]];
+  const W=uniq(words.map(x=>String(x).toUpperCase().replace(/[^A-Z]/g,''))).filter(x=>x.length>=3 && x.length<=size).slice(0,9), dirs=[[0,1],[1,0],[1,1]], AB='ABCDEFGHIJKLMNOPRSTUW'; let g, placed, on, clean=false;
+  for (let tries=0; tries<80; tries++){ g=Array.from({length:size},()=>Array(size).fill('')); placed=[];
   W.sort((a,b)=>b.length-a.length).forEach(wd=>{ for (let t=0;t<200;t++){ const [dr,dc]=rnd(dirs), r=Math.floor(Math.random()*size), c=Math.floor(Math.random()*size);
     if (r+dr*(wd.length-1)>=size || c+dc*(wd.length-1)>=size) continue; let ok=true;
     for (let i=0;i<wd.length;i++){ const x=g[r+dr*i][c+dc*i]; if (x && x!==wd[i]){ ok=false; break; } }
     if (!ok) continue; const cells=[]; for (let i=0;i<wd.length;i++){ g[r+dr*i][c+dc*i]=wd[i]; cells.push((r+dr*i)*size+c+dc*i); } placed.push({wd, cells}); break; } });
-  const AB='ABCDEFGHIJKLMNOPRSTUW', on=new Set(placed.flatMap(p=>p.cells));
+  on=new Set(placed.flatMap(p=>p.cells));
   for (let r=0;r<size;r++) for (let c=0;c<size;c++) if (!g[r][c]) g[r][c]=AB[Math.floor(Math.random()*AB.length)];
+  if (wsClean(g, placed.map(p=>new Set(p.cells)), AB)){ clean=true; break; } }
+  if (!clean) WS_FAIL++;
   const grid=key=>`<table class="bws${key?' key':''}">${g.map((row,r)=>`<tr>${row.map((ch,c)=>`<td${key&&on.has(r*size+c)?' class="on"':''}>${ch}</td>`).join('')}</tr>`).join('')}</table>`;
   return {h:grid(false), k:grid(true), words:placed.map(p=>p.wd).sort()};
 }
