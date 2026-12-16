@@ -1090,7 +1090,7 @@ img.bplhp{border-radius:50%;object-fit:cover;border:.7mm solid #fff;box-shadow:0
 .qtw{font:700 7.4pt 'Lexend',sans-serif;font-style:normal;background:#fde68a;border:.3mm solid #c9a227;border-radius:1mm;padding:.2mm 1.6mm;margin-top:.8mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qstart .qsph,.qend .qsph{width:29mm;height:29mm;border-color:#fde68a}.qend .qst{color:#92400e;font-size:10pt}.qstart .qst{color:#1f2756}
 .qplm{display:flex;align-items:center;gap:4mm;border:1.3px solid #e2d6b8;background:#fbf6e9;border-radius:3mm;padding:3mm;margin:0 0 5mm;font:400 12pt/1.45 'Lexend',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qplm .qplmi{width:44mm;height:28mm;object-fit:cover;border-radius:2mm;flex:none}.qplm b{color:#1f2756}
-.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.qcrw{border:1.3px solid #d5dae3;border-radius:3mm;overflow:hidden;background:#fff}.qcrw .qcp{display:block;width:100%;height:31mm;object-fit:cover}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.qcrw{border:1.3px solid #d5dae3;border-radius:3mm;overflow:hidden;background:#fff}.qcrw{display:flex}.qcpw{width:30mm;flex:none;display:flex;align-items:flex-end;justify-content:center;padding-top:2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qcp{display:block;width:30mm;height:36mm;object-fit:contain;object-position:bottom}.qface{width:12mm;height:12mm;border-radius:50%;object-fit:cover;flex:none;border:.7mm solid #fff;box-shadow:0 0 0 .3mm #cbd5e1;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qface.sm{width:8mm;height:8mm;border-width:.5mm}.qfaces{display:inline-flex}.qfaces .qface+.qface{margin-left:-2mm}.bsay{display:flex;align-items:flex-start;gap:2.4mm}.bsay .bsayb{flex:1}.bsay>.qface{margin-top:.4mm}.bhkf{position:relative;flex:none;display:block}.bhkf .qface{width:13mm;height:13mm;display:block}.bhkf .bhkq{position:absolute;right:-1.8mm;bottom:-1.2mm;width:6mm;height:6mm;font:700 10pt/6mm 'Lexend',sans-serif;border:.5mm solid #fff}.bnoteh{display:flex;align-items:center;gap:1.8mm}.bmodh .qface{vertical-align:middle}
 .qcrt{padding:2.4mm 3.4mm 3mm}.qcrt b{font:700 15pt 'Lexend',sans-serif;color:#1f2756}.qcrt small{display:inline-block;margin-left:2mm;font:700 8.6pt 'Lexend',sans-serif;color:#92400e;background:#fef3c7;border-radius:1mm;padding:.2mm 1.6mm;vertical-align:.6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qcrt p{font:400 10.8pt/1.4 'Lexend',sans-serif;margin:1mm 0 0;color:#374151}
 .qme{display:flex;gap:5mm;align-items:center;margin-top:5mm;border:1.6px dashed #94a3b8;border-radius:3mm;padding:4mm}.qmec{width:40mm;height:31mm;border-radius:2mm;border:1.4px solid #1f2937;background:#fff;flex:none;display:flex;align-items:flex-end;justify-content:center}.qmec small{font:500 7.5pt 'Lexend',sans-serif;color:#9ca3af;padding-bottom:1.2mm}
 .qme b{font:700 15pt 'Lexend',sans-serif;color:#1f2756}.qme p{font:400 11.5pt/1.45 'Lexend',sans-serif;margin:1mm 0 2.5mm}.qmen{font:600 11.5pt 'Lexend',sans-serif;border-bottom:1.2px solid #94a3b8;padding:2.5mm 0 3mm;width:90mm}
@@ -11110,7 +11110,7 @@ const wtFor = (w, id) => { const y=YEAR[w-1], t=WT(id||y.write), o=(!id||id===y.
   return Object.assign({}, t, {plan:o.plan, frame:o.s, bank:o.bank, nodiag:true, checks:o.ck || (txt=>[['Has a title', /^\s*\S[^\n]{0,70}\n/.test(txt||'')], ['A paragraph for each part of the plan', String(txt||'').split(/\n\s*\n/).filter(x=>x.trim()).length>=3], ['Includes a fact with a number or a date', /\d/.test(txt||'')], [`Uses topic words (${o.wl})`, wCount(txt||'', o.words)>=2], ['Written as facts, not about yourself (no "I")', !/\bI\b/.test(txt||'')]])}); };
 const bBank = (id, bank) => { const f=bank?{bank}:WFRAME[id]; return f ? `<div class="bbankw"><b>${bIc('🧩')} Word bank</b>${f.bank.map(x=>`<span>${pE(x)}</span>`).join('')}</div>` : ''; };
 function bModel(m){
-  return `<div class="bmodel"><div class="bmodh">${bIc('⭐')}<b>${m.by?`${crewOf(m.by).n}'s example`:'A good example to aim for'}</b><small>${pE(m.type||m.title)}</small></div><div class="bmodg"><div class="bmodt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>p===''?'<p class="mstz"></p>':`<p>${pE(p)}</p>`).join('')}</div><div class="bmodn"><b>What makes it good</b><ul>${(m.notes||[]).slice(0,4).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`; }
+  return `<div class="bmodel"><div class="bmodh">${m.by?crewFace(m.by,'sm'):bIc('⭐')}<b>${m.by?`${crewOf(m.by).n}'s example`:'A good example to aim for'}</b><small>${pE(m.type||m.title)}</small></div><div class="bmodg"><div class="bmodt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>p===''?'<p class="mstz"></p>':`<p>${pE(p)}</p>`).join('')}</div><div class="bmodn"><b>What makes it good</b><ul>${(m.notes||[]).slice(0,4).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`; }
 const gModel = m => `<div class="gscript">${bSec('model',`Model text: ${pE(m.title.toLowerCase())}`,'it is in the learner book: read it together')}<div class="bmodc"><div class="bmt"><b>${pE(m.text[0])}</b>${m.text.slice(1).map(p=>p===''?'<p class="mstz"></p>':`<p>${pE(p)}</p>`).join('')}</div><div class="bmn"><b>Point out</b><ul>${(m.notes||[]).map(([k,v])=>`<li><b>${pE(k)}:</b> ${pE(v)}</li>`).join('')}</ul></div></div></div>`;
 function bPlanTable(t, w, diagOK){ const diag=diagOK && WRITE_DIAG[YEAR[w-1].write];
   if (BK()) return `<div class="bkeep ${diag?'bcols b55 bplanw':''}"><div><p class="bmini">${bIc('💡')} Plan it in your writing book</p>${bPlanT(t.plan.map(pE))}${diag?'<p class="small">You can draw the planner on the right in your writing book.</p>':''}</div>${diag?`<div class="pdiag">${WRITE_DIAG[YEAR[w-1].write]()}</div>`:''}</div>`;
@@ -11324,17 +11324,20 @@ function bFriday(w, keys, guide){ const sw=SPELL_WEEKS[w-1], all=spellAll(sw), l
    are built (B_QUEST). Every puzzle is done in the book by circling, matching or joining, so no activity is split between
    the book and an exercise book. ===== */
 let B_QUEST = false;
+/* The crew are drawn by hand (pics/crew_<id>.png, and crew_<id>_face.png for the round faces), in the same ink-and-marker style as the doodle icons.
+   Real photos stay for animals, places and things. */
 const CREW = [
-  {id:'naledi', n:'Naledi', loves:'animals', pic:'m_puppies_sleep', bio:'Asks a hundred questions a day. Wants to be a vet one day.'},
-  {id:'thabo', n:'Thabo', loves:'soccer', pic:'pp_goal', bio:'Tells the worst jokes in Grade 5. Never misses a soccer game.'},
-  {id:'aisha', n:'Aisha', loves:'wild animals', pic:'m_chameleon', bio:'Draws every animal she sees, and chameleons are her favourite.'},
-  {id:'liam', n:'Liam', loves:'books', pic:'m_book_stack', bio:'Reads under the covers with a torch. Knows a fact about everything.'},
+  {id:'naledi', n:'Naledi', loves:'animals', bg:'#fce7f3', bio:'Asks a hundred questions a day. Wants to be a vet one day.'},
+  {id:'thabo', n:'Thabo', loves:'soccer', bg:'#fef9c3', bio:'Tells the worst jokes in Grade 5. Never misses a soccer game.'},
+  {id:'aisha', n:'Aisha', loves:'drawing', bg:'#ede9fe', bio:'Draws every animal she sees, and chameleons are her favourite.'},
+  {id:'liam', n:'Liam', loves:'books', bg:'#dbeafe', bio:'Reads under the covers with a torch. Knows a fact about everything.'},
 ];
 const crewOf = id => CREW.find(c=>c.id===id);
+const crewFace = (id, cls='') => `<img class="qface ${cls}" src="pics/crew_${id}_face.png" alt="${crewOf(id).n}" style="background:${crewOf(id).bg}">`;
 /* a real photo; data-q lets the book list its credit at the back */
 const qPic = (id, cls='') => PIC[id] ? `<img class="${cls}" data-q="${id}" src="${picLocal(id)}"${picPos(id)} alt="${escH(PIC[id][3]||'')}">` : '';
 /* a crew member speaking */
-const bSay = (id, html, cls='') => `<div class="bsay ${cls}"><div class="bsayb"><b>${crewOf(id).n}</b>${html}</div></div>`;
+const bSay = (id, html, cls='') => `<div class="bsay ${cls}">${crewFace(id)}<div class="bsayb"><b>${crewOf(id).n}</b>${html}</div></div>`;
 
 /* Each week of the year:
    hook   the riddle on the week's first page: [who, riddle, answer]
@@ -11531,13 +11534,13 @@ function bQuestMap(t){ const ws=YEAR.filter(y=>y.term===t);
 function bCrewPage(){
   return `<div class="qpage qcrew"><div class="qhead"><h2>Meet the crew</h2><p>These Grade 5s are on the quest with you. You will bump into them all through the book.</p></div>
     <div class="qplm">${qPic('hero','qplmi')}<div><b>Plume the heron</b> is your guide. Like all herons, Plume is very patient, and will give you hints when you need them.</div></div>
-    <div class="qgrid">${CREW.map(c=>`<div class="qcrw">${qPic(c.pic,'qcp')}<div class="qcrt"><b>${c.n}</b><small>Loves ${pE(c.loves)}</small><p>${pE(c.bio)}</p></div></div>`).join('')}</div>
+    <div class="qgrid">${CREW.map(c=>`<div class="qcrw"><div class="qcpw" style="background:${c.bg}"><img class="qcp" src="pics/crew_${c.id}.png" alt="${c.n}"></div><div class="qcrt"><b>${c.n}</b><small>Loves ${pE(c.loves)}</small><p>${pE(c.bio)}</p></div></div>`).join('')}</div>
     <div class="qme"><div class="qmec"><small>Draw yourself here</small></div><div><b>And you!</b><p>You are part of the crew now. Draw yourself in the frame.</p><div class="qmen">My name:</div><div class="qmen">I love:</div></div></div>
     <div class="qtip">${bIc('⭐')}<span>Every week, look out for the crew: a riddle on the first page, a question before you read, a puzzle message to solve and Thabo's joke on Friday.</span></div></div>`;
 }
 
 /* The weekly riddle, with its answer upside down */
-const bHook = ([who, q, a]) => `<div class="bhook"><b class="bhkq">?</b><div class="bhkb"><b>${crewOf(who).n}'s riddle</b><span>${pE(q)}</span></div><div class="bhka">${pE(a)}</div></div>`;
+const bHook = ([who, q, a]) => `<div class="bhook"><span class="bhkf">${crewFace(who)}<b class="bhkq">?</b></span><div class="bhkb"><b>${crewOf(who).n}'s riddle</b><span>${pE(q)}</span></div><div class="bhka">${pE(a)}</div></div>`;
 
 /* Draw a line from each start to its ending */
 function bMatchUp(pairs){ const R=shuffle(pairs.map((p,i)=>[p[1],i])), L=pairs.map((p,i)=>[p[0],i]);
@@ -11546,7 +11549,7 @@ function bMatchUp(pairs){ const R=shuffle(pairs.map((p,i)=>[p[1],i])), L=pairs.m
 
 /* The crew puzzle: a message to circle in */
 const qPuzName = p => p.title || `${crewOf(p.who).n}'s message`;
-const bNote = p => `<div class="bnote"><div class="bnoteh"><b>${pE(qPuzName(p))}</b></div><p>${pE(p.text)}</p></div>`;
+const bNote = p => `<div class="bnote"><div class="bnoteh">${p.title?`<span class="qfaces">${CREW.map(c=>crewFace(c.id,'sm')).join('')}</span>`:crewFace(p.who,'sm')}<b>${pE(qPuzName(p))}</b></div><p>${pE(p.text)}</p></div>`;
 const bCrewPuzzle = p => pBlk('gram', bKeep(bSec('lang', `Crew puzzle: ${p.fix?'Fix ':''}${pE(p.title?p.title.replace(/^The /,'the ')+' message':qPuzName(p))}`, `${bWh('book')}not marked`)+`<p class="pinst">${pE(p.ask)}</p>${bNote(p)}`));   // its own block, done in the book: the language practice before it is done in the language book
 const bPuzzle = (p, label='Puzzle') => `<div class="pblock2">${pSec(`${label}: ${p.fix?'Fix ':''}${pE(p.title?p.title.replace(/^The /,'the ')+' message':qPuzName(p))}`)}<p class="pinst">${pE(p.ask)}</p>${bNote(p)}</div>`;
 const kPuzzle = (p, label='Puzzle') => `<p class="pkh">${label}: ${pE(qPuzName(p))}</p><p>${pE(p.key)}</p>`;
@@ -11783,7 +11786,7 @@ function bCover(t, kind){ const ws=YEAR.filter(y=>y.term===t), pics=ws.map(y=>y.
       ${ext?`<div class="bcvicons">${ws.map(y=>hdIcon(y.icon)).join('')}</div>`:`<div class="bcvpics">${pics.map(id=>`<img src="${picLocal(id)}"${picPos(id)} alt="" onerror="this.remove()">`).join('')}</div>`}
       <div class="pbookname"><span>Name<i></i></span><span>Class<i></i></span></div>
       <div class="bcvfoot">${bDood('star','bcvd')}${bIc('📚')} Reading · ${bIc('✍️')} Writing · ${bIc('🎧')} Listening · ${bIc('🎤')} Speaking · ${bIc('🎨')} Drawing${bDood('heart','bcvd')}</div>
-      <p class="bcredit">${ext?`Photos: Wikimedia Commons, credited under each picture. ${plumeCredit()}`:'Photos: Wikimedia Commons. The photo with each reading text is credited under it, and all the others at the back of the book.'} The icons and doodles were drawn for this book.</p>`});
+      <p class="bcredit">${ext?`Photos: Wikimedia Commons, credited under each picture. ${plumeCredit()} The icons and doodles were drawn for this book.`:'Photos: Wikimedia Commons. The photo with each reading text is credited under it, and all the others at the back of the book. The crew, the icons and the doodles were drawn for this book.'}</p>`});
 }
 function bHello(){ return `<div class="bhello">${bPlume(`<b>Hi! I'm Plume.</b> This book is full of reading, writing, spelling, listening and drawing. Every week has the same parts, so you will always know what comes next. When you finish early, look for the ${bIc('🚀')} <b>Finished early?</b> boxes. Look out for these signs:`, 'grad')}
   <div class="bkeyrow"><span>The colour of each activity shows its skill:</span>${Object.entries(SKILLS).map(([k,n])=>`<span class="bkey bstr-${k}">${n}</span>`).join('')}</div><div class="blegend">${[['listen','Listening','Hear it twice, jot key words'],['draw','Listen and draw','Where? How many? What colour?'],['read','Reading','Read it twice, then answer'],...(LIGHT()?[]:[['words','Word work','Use the key words']]),['map','Thinking map','Copy it out, big'],LIGHT()>=2?['talk','Reading aloud','Read to your teacher']:['talk','Talk partner','Read aloud and talk'],['write','Writing','Plan, write, check'],['idea','Imagine','Dream up something new'],['spell','Spelling','New words to learn'],['lang','Language','Learn it, then practise it'],['rem','Remember?','Quick quiz. No looking back!'],['test','Spelling test','Every Friday'],['inq','Inquiry','Wonder, find out, share'],['hats','Thinking hats','Six ways to think'],['look','Look back','Think about my week']].map(([k,n,d])=>`<div class="b-${k} bstr-${SEC_STRAND[k]||'th'}">${bIc(BSECS[k])}<b>${n}</b><small>${d}</small></div>`).join('')}</div><div class="bwhere"><b>Where do I write?</b> Every activity is done in one place, shown next to its title: ${bWh('lang')} ${bWh('write')} ${bWh('book')} In this book you only circle, tick, match and draw. In your exercise books, write the date, the activity number and the question numbers each time. For multiple choice, write the letter. For matching, write the number and its letter.</div><div class="bmarks"><b>Activities and marks.</b> Every activity has a number in the colour of its skill, like <i class="bactn bex bstr-rv">Activity 3.2</i> for reading. Most activities are practice, so they have no marks. Only <span class="bformal">Formal assessment</span> tasks are marked, and they show their total, like <b class="btot">Total: 25 marks</b>. ${bIc('🚀')} <b>Finished early?</b> boxes are bonus work, and <b>Look back</b> is just for you.</div><div class="blevels"><b>How deep is my thinking?</b> Every question has a label.<div>${TLV.map(L=>`<span>${tlTag(L.k)}<small>${TL_SAY[L.k]}</small></span>`).join('')}</div></div><div class="b6c"><b>Skills for life.</b> Every week you practise ${(n=>n.slice(0,-1).join(', ')+' and '+n[n.length-1])(Object.values(SIXC).map(([e,n])=>n.toLowerCase()))}.</div><div class="bhabit">${bIc('🧠')}<span><b>Habits of mind.</b> Each week has a habit, such as persisting or asking good questions. Look for it on the first page of the week, and think about it on Friday.</span></div></div>`; }
